@@ -48,28 +48,23 @@
               Фалшива награда? Подозрителен чат? Разпознай капана, направи своя
               избор и се научи да пазиш себе си онлайн.
             </p>
-            <a class="button primary" href="#mission" data-i18n="start"
+            <a class="button primary" href="#mission" id="hero-start" data-i18n="start"
               >Започни мисия</a
             >
             <p class="small hero-note" data-i18n="heroNote">
               Безопасни симулации. Истински полезни умения.
             </p>
           </div>
-          <div class="radar-art" aria-hidden="true">
-            <div class="radar-circle outer"></div>
-            <div class="radar-circle middle"></div>
-            <div class="radar-circle inner"></div>
-            <div class="scan-line"></div>
-            <div class="shield">✓</div>
-            <div class="floating-tag tag-top">
-              ● &nbsp; THINK BEFORE YOU CLICK
+          <div class="hero-visual">
+            <div class="orbital-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="hero-orbit" id="hero-orbit" role="img" aria-labelledby="hero-orbit-label hero-orbit-count hero-orbit-total">
+              <div class="orbit-core"><span class="orbit-symbol" aria-hidden="true">⌁</span>
+                <div><strong id="hero-orbit-count">00</strong><span id="hero-orbit-total">/ 09</span></div>
+                <span id="hero-orbit-label">завършени мисии</span>
+              </div>
             </div>
-            <div class="floating-tag tag-bottom">
-              CONNECTION SECURED <span>↗</span>
-            </div>
-            <span class="radar-dot dot-one"></span
-            ><span class="radar-dot dot-two"></span
-            ><span class="art-label">SAFENET / TRAINING ZONE</span>
+            <span class="visual-chip chip-a" aria-hidden="true">SAFENET / ACADEMY</span>
+            <span class="visual-chip chip-b" aria-hidden="true">◆ SECURITY OPERATIONS</span>
           </div>
         </div>
         <div class="stats">
@@ -89,13 +84,6 @@
             Всяко добро решение е крачка към по-сигурен интернет.
           </p>
         </div>
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="training">ТРЕНИРОВЪЧНА ЗОНА</p>
-            <h2 data-i18n="chooseMission">Избери следващата си мисия</h2>
-          </div>
-          <span class="pill" data-i18n="beginner">За начинаещи</span>
-        </div>
         <div id="mission-cards" class="mission-grid" aria-live="polite"></div>
         <aside class="tip">
           <span class="tip-icon">!</span>
@@ -112,11 +100,12 @@
         <a class="back-link" href="#home" data-i18n="back"
           >Обратно към началото</a
         >
+        <div class="mission-toolbar"><span id="mission-step" class="eyebrow"></span><div id="mission-path" class="mission-path"></div></div>
         <div class="mission-heading">
           <div>
             <p class="eyebrow" id="mission-category"></p>
             <h1 id="mission-title" tabindex="-1"></h1>
-            <p id="mission-description"></p>
+            <p id="mission-description"></p><details class="disclosure mission-brief"><summary id="mission-brief-title"></summary><p id="mission-brief-text"></p></details>
           </div>
           <span class="pill" data-i18n="simulation">БЕЗОПАСНА СИМУЛАЦИЯ</span>
         </div>
@@ -146,7 +135,7 @@
             <p class="muted" data-i18n="chooseHint">
               Избери най-безопасното действие.
             </p>
-            <div id="choices" class="choices"></div>
+            <div id="choices" class="choices"></div><p id="keyboard-hint" class="small keyboard-hint"></p>
             <div id="feedback" class="feedback" role="status" hidden></div>
             <button
               id="next"
@@ -162,12 +151,6 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-      <span
-        >SafeNet Academy <span class="muted">/</span>
-        <span data-i18n="footer">Учи. Разпознавай. Защитавай се.</span></span
-      ><span data-i18n="project">Ученически проект · Етап 2</span>
-    </footer>
     <script type="module" src="js/app.js"></script>
   </body>
 </html>
