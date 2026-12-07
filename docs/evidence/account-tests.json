@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-23T20:01:10.217Z",
+  "passed": [
+    "New account starts empty",
+    "Level 2 locked before nine missions",
+    "Nine attempts saved",
+    "Other account cannot see attempts",
+    "Newsroom save succeeds",
+    "Other account cannot see newsroom",
+    "Stale save rejected",
+    "Invalid decisions rejected",
+    "Direct insert denied",
+    "Password login restores same account",
+    "Progress persists across login",
+    "Reset succeeds",
+    "Reset clears own missions",
+    "Reset clears own newsroom",
+    "Reset leaves other user intact",
+    "Demo account created empty"
+  ]
+}
