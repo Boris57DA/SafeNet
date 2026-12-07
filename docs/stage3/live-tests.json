@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-06T21:11:53.416Z",
+  "checks": [
+    {
+      "name": "Stage 3 migration available",
+      "passed": true
+    },
+    {
+      "name": "New account starts empty",
+      "passed": true
+    },
+    {
+      "name": "Chapter 2 cannot be skipped",
+      "passed": true
+    },
+    {
+      "name": "Invalid answer rejected",
+      "passed": true
+    },
+    {
+      "name": "Incomplete campaign cannot restart",
+      "passed": true
+    },
+    {
+      "name": "Repeated click does not change result",
+      "passed": true
+    },
+    {
+      "name": "Nine results persist",
+      "passed": true
+    },
+    {
+      "name": "New attempt archives results",
+      "passed": true
+    },
+    {
+      "name": "Archive contains server score and nine answers",
+      "passed": true
+    },
+    {
+      "name": "Current campaign starts empty",
+      "passed": true
+    },
+    {
+      "name": "Repeated restart preserves new progress",
+      "passed": true
+    },
+    {
+      "name": "Other user cannot read history",
+      "passed": true
+    },
+    {
+      "name": "Other user cannot replay archive token",
+      "passed": true
+    },
+    {
+      "name": "Direct archive insert denied",
+      "passed": true
+    },
+    {
+      "name": "Direct archive update denied",
+      "passed": true
+    },
+    {
+      "name": "History survives new login",
+      "passed": true
+    }
+  ]
+}
