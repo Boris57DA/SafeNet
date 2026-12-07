@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-23T20:25:53.280Z",
+  "checks": [
+    "Level 3 locked before newsroom",
+    "Level 4 locked before firewall",
+    "Wrong firewall move does not advance",
+    "Stale version rejected",
+    "Six firewall connections saved",
+    "Wrong recovery order does not advance",
+    "Final unlocked only after all actions",
+    "Final persisted in database",
+    "Reset succeeds",
+    "Reset clears both new levels"
+  ]
+}
