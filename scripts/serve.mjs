@@ -9,6 +9,8 @@ const types = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
 };
 http
   .createServer(async (req, res) => {
@@ -17,7 +19,7 @@ http
         new URL(req.url, "http://localhost").pathname,
       );
       const file = resolve(root, "." + (path === "/" ? "/index.html" : path));
-      if (!file.startsWith(root + sep) || path.includes("/.")) {
+      if (!file.startsWith(root + sep) || path.includes("/.") || /\.local\.|\/private\//i.test(path)) {
         res.writeHead(403);
         res.end();
         return;
