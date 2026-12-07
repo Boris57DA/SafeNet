@@ -1,0 +1,109 @@
+# Качване на актуалната версия
+
+Дата: 07.12.2026. Акаунт: Boris57DA. Промените са оформени с помощ от ИИ, с отделен commit за всеки файл или преместване на същия файл. Историята преди Етап 3 е запазена. Не са създавани commits от името на Кристиан.
+
+Проектът вече е в основната директория на хранилището. Ненужната вложена папка SafeNet-main и старите изображения са премахнати от текущото дърво. Публикуването в Netlify остава ръчно; GitHub качването не обновява автоматично сайта.
+
+## Commits
+
+- [1b46a7e](https://github.com/Boris57DA/SafeNet/commit/1b46a7e9859caedc28523553f990161c559cc2d4) — docs: update README.md
+- [2aaf884](https://github.com/Boris57DA/SafeNet/commit/2aaf884ca0219326fc030251e67d06864e5cbb3a) — docs: move and update PROJECT_PLAN.md
+- [02b6a15](https://github.com/Boris57DA/SafeNet/commit/02b6a15bd8ec6baf9c2516404287cf9c584f0f41) — chore: remove obsolete SafeNet-main/README.md
+- [525b940](https://github.com/Boris57DA/SafeNet/commit/525b9402a03a7e44f6f2b057fc14e47cfe299fb9) — docs: move and update RESEARCH.md
+- [efa59bb](https://github.com/Boris57DA/SafeNet/commit/efa59bbbfd79206ed6f8fa476d1c983728e9ef47) — docs: move and update START_HERE.md
+- [e8d10a1](https://github.com/Boris57DA/SafeNet/commit/e8d10a1b8ed21469975bca1d7fe78b39ec071d07) — docs: move and update TARGET_AUDIENCE.md
+- [5e9c7b9](https://github.com/Boris57DA/SafeNet/commit/5e9c7b9e0cb6a40faa259d8feb020ee654184ac0) — chore: remove obsolete SafeNet-main/TEAM_CONTRIBUTIONS.md
+- [d744cff](https://github.com/Boris57DA/SafeNet/commit/d744cffdca1ff7d28ce098aa49d26fedbf3f6efe) — docs: move and update TECH_STACK.md
+- [010e192](https://github.com/Boris57DA/SafeNet/commit/010e192ae668cddf612ef68b137ce119fd5ea9d9) — docs: move and update WEEK_1_REPORT.md
+- [9211ea3](https://github.com/Boris57DA/SafeNet/commit/9211ea3392a5c38604d7895a023f8cc8fe867db0) — docs: move and update WEEK_2_REPORT.md
+- [d1cd483](https://github.com/Boris57DA/SafeNet/commit/d1cd4830a8c860df37eaaea18c4c754dcdd6fbbb) — style: move and update css/style.css
+- [616ca23](https://github.com/Boris57DA/SafeNet/commit/616ca2355e4035674d2a431bc3db56f768140e37) — docs: move and update docs/CAMPAIGN_UPDATE.md
+- [d2c5d2e](https://github.com/Boris57DA/SafeNet/commit/d2c5d2e9791ce0075a2c35b3a84c677f3970c7b8) — docs: move and update docs/COMMITS_AND_ROLES.md
+- [a5e2e2a](https://github.com/Boris57DA/SafeNet/commit/a5e2e2af7117eddcc1ce0c5fddd4eb9a7c7d89d6) — docs: move and update docs/ER_DIAGRAM.md
+- [3f71fb1](https://github.com/Boris57DA/SafeNet/commit/3f71fb1b3cf13704436c60fbc82a6ba41511f40a) — docs: move and update docs/ER_DIAGRAM.svg
+- [af3ef91](https://github.com/Boris57DA/SafeNet/commit/af3ef9103aae72df86e987e73291ffd2a8d71a95) — docs: move and update docs/GITHUB_ISSUES.md
+- [ffc16a4](https://github.com/Boris57DA/SafeNet/commit/ffc16a45bf399f88813862721c43052d75cdad4a) — docs: move and update docs/LEVEL_2.md
+- [9455232](https://github.com/Boris57DA/SafeNet/commit/94552321e8f5003c87a7dd1aa10364ca67a77a62) — docs: move and update docs/SOURCES.md
+- [c1f6fc3](https://github.com/Boris57DA/SafeNet/commit/c1f6fc3e51b3f6ee2f406790fead927c44d7f55b) — docs: move and update docs/SUBMISSION_CHECKLIST.md
+- [837b2b8](https://github.com/Boris57DA/SafeNet/commit/837b2b8b2f707ba90c95b27256cb19fb5c1a73e2) — docs: move and update docs/SUPABASE_SETUP.md
+- [b7c63f2](https://github.com/Boris57DA/SafeNet/commit/b7c63f29c370853b6959b0aeb353c4fa29aebd49) — docs: move and update docs/TEACHER_TEST.md
+- [1b57125](https://github.com/Boris57DA/SafeNet/commit/1b571250c469670e49fc5ea7a7399ff03e7570b0) — docs: move and update docs/TEST_RESULTS.md
+- [7035874](https://github.com/Boris57DA/SafeNet/commit/70358747f8ef56d96c6c42675e570a8319773680) — chore: remove obsolete SafeNet-main/docs/evidence/01-home-bg-desktop.jpg
+- [291b9e0](https://github.com/Boris57DA/SafeNet/commit/291b9e0988985f26c7157a46f5d9c0d4c2dda0e8) — chore: remove obsolete SafeNet-main/docs/evidence/02-mission-bg.jpg
+- [8c2fca5](https://github.com/Boris57DA/SafeNet/commit/8c2fca59d229a77ea0b4daed8207442b015803af) — chore: remove obsolete SafeNet-main/docs/evidence/03-mission-en-result.jpg
+- [1e29d5a](https://github.com/Boris57DA/SafeNet/commit/1e29d5a7afb2023046155db03630a1f1b684f0e3) — chore: remove obsolete SafeNet-main/docs/evidence/04-home-en-progress.jpg
+- [40ac374](https://github.com/Boris57DA/SafeNet/commit/40ac3741cee056d64a2321dca3296d20479f8a50) — chore: remove obsolete SafeNet-main/docs/evidence/05-home-bg-mobile.jpg
+- [5f7f592](https://github.com/Boris57DA/SafeNet/commit/5f7f5927c8c8e7e7b7948db85e99be1f4943b5d2) — chore: remove obsolete SafeNet-main/docs/evidence/06-anonymous-auth-enabled.jpg
+- [970a298](https://github.com/Boris57DA/SafeNet/commit/970a298536fd9532f2ca42512a7034bb5d92c62a) — chore: remove obsolete SafeNet-main/docs/evidence/07-live-supabase-result.jpg
+- [764881a](https://github.com/Boris57DA/SafeNet/commit/764881a33f0d6c02737c5c7bffe36072107d0629) — chore: remove obsolete SafeNet-main/docs/evidence/08-supabase-table-counts.jpg
+- [d6569df](https://github.com/Boris57DA/SafeNet/commit/d6569df21fe02eb8616b650344f0f572c1078b9a) — chore: remove obsolete SafeNet-main/docs/evidence/09-campaign.jpg
+- [416f0a4](https://github.com/Boris57DA/SafeNet/commit/416f0a47eb40f65927aa81f4d73b35cf12fd92a2) — chore: remove obsolete SafeNet-main/docs/evidence/10-newsroom-test.jpg
+- [ed12d77](https://github.com/Boris57DA/SafeNet/commit/ed12d770ab546d27a242ff4646e8cabb947d7dd9) — chore: remove obsolete SafeNet-main/docs/evidence/11-real-news-comparison.jpg
+- [21a7238](https://github.com/Boris57DA/SafeNet/commit/21a7238014848a5d1f29cbfe41e6ff5103525c77) — docs: move and update docs/evidence/README.md
+- [f5520fa](https://github.com/Boris57DA/SafeNet/commit/f5520fa5ba4f95321da0c7b35c5be3bc41ca5274) — docs: move and update docs/evidence/live-security-checks.json
+- [7f51b91](https://github.com/Boris57DA/SafeNet/commit/7f51b91e9955dce24f4e9f0634581d8f38621549) — docs: move and update docs/evidence/supabase-structure.csv
+- [15c6f48](https://github.com/Boris57DA/SafeNet/commit/15c6f484f4ac7320fe8270b8e06d197b7594de39) — docs: move and update docs/stage1-originals/initial-er.png
+- [bde4ba2](https://github.com/Boris57DA/SafeNet/commit/bde4ba2d0ef15f1d2b2e3ee85ced889efb463dd0) — feat: move and update index.html
+- [19f0cb9](https://github.com/Boris57DA/SafeNet/commit/19f0cb95ea77cd7a9a92371ee07034a5630b263c) — feat: move and update js/app.js
+- [e73810b](https://github.com/Boris57DA/SafeNet/commit/e73810b65c5837d6c7e78bf20a550912417b3a96) — feat: move and update js/campaign-data.js
+- [cd50c28](https://github.com/Boris57DA/SafeNet/commit/cd50c282de28b2076c205fb02b42c648ce23b1d7) — feat: move and update js/config.js
+- [957a66b](https://github.com/Boris57DA/SafeNet/commit/957a66bb3a87235d8dc8c980e1b4120e0b71de8d) — feat: move and update js/demo-data.js
+- [d4f7649](https://github.com/Boris57DA/SafeNet/commit/d4f7649dddc9b95ad3c555457f94f726a1c8310a) — feat: move and update js/game.js
+- [16e7ff9](https://github.com/Boris57DA/SafeNet/commit/16e7ff9d852c6f8ad571fb8d09fad7bce7d1e3ce) — feat: move and update js/news-sources.js
+- [0e87952](https://github.com/Boris57DA/SafeNet/commit/0e8795281c8b9caa499c506d03f602ab51402502) — feat: move and update js/newsroom.js
+- [beb7dfb](https://github.com/Boris57DA/SafeNet/commit/beb7dfb494ec505de53302ab8d46208956933618) — feat: move and update js/supabase-client.js
+- [4044ee3](https://github.com/Boris57DA/SafeNet/commit/4044ee373898e3fb90fca3301fd276b36d98d26f) — feat: move and update js/translations.js
+- [8ce7119](https://github.com/Boris57DA/SafeNet/commit/8ce71195f142e3206158f84541200d8b639bca68) — feat: move and update package.json
+- [32c539e](https://github.com/Boris57DA/SafeNet/commit/32c539ec708586968882e45e363ee08c8291f971) — chore: remove obsolete SafeNet-main/scripts/generate-er.mjs
+- [603b4db](https://github.com/Boris57DA/SafeNet/commit/603b4db8eead1227f9759ad7a9ac35f2278c6deb) — feat: move and update scripts/generate-seed.mjs
+- [aa214b0](https://github.com/Boris57DA/SafeNet/commit/aa214b0498cd31dea9f2926d45a9f5a697ee6079) — feat: move and update scripts/serve.mjs
+- [3ce22d8](https://github.com/Boris57DA/SafeNet/commit/3ce22d81771510654986efb57d8eb7f74288a2f8) — feat: move and update scripts/verify-live.mjs
+- [2b03d2f](https://github.com/Boris57DA/SafeNet/commit/2b03d2f4fe750d10822035b9f11b9c2b87ebc7c6) — db: move and update supabase/schema.sql
+- [40467a4](https://github.com/Boris57DA/SafeNet/commit/40467a4f0c781736ba98aedbb085ddea6429e088) — db: move and update supabase/seed.sql
+- [56c100a](https://github.com/Boris57DA/SafeNet/commit/56c100ac51dd50302b8da52e925d4a51e59fd5fd) — db: move and update supabase/verify.sql
+- [e3c76b5](https://github.com/Boris57DA/SafeNet/commit/e3c76b57aca86ddd26e21a4f94b4a808726a42c6) — test: move and update tests/game.test.mjs
+- [f27c860](https://github.com/Boris57DA/SafeNet/commit/f27c8606fd6d0828799976157511ca9482d3e77c) — chore: remove obsolete SafeNet-main/tests/newsroom-preview.html
+- [ec04877](https://github.com/Boris57DA/SafeNet/commit/ec048776bc99f2499f832fff91f5878f40bfd352) — test: move and update tests/newsroom.test.mjs
+- [6d78653](https://github.com/Boris57DA/SafeNet/commit/6d786532328a3865e73d328ff8fc331667efb45e) — docs: move and update docs/stage1-originals/research-original.docx
+- [04e8aa1](https://github.com/Boris57DA/SafeNet/commit/04e8aa1ea43e06204aab51483657953a3eca9745) — chore: remove obsolete image (1).png
+- [0cb3f63](https://github.com/Boris57DA/SafeNet/commit/0cb3f63f86176c5d14c111d359f22438aada5893) — chore: remove obsolete Проучване и анализ — SafeNet Academy (1).docx
+- [6b9f4fa](https://github.com/Boris57DA/SafeNet/commit/6b9f4fa26c53838193c73d5710f43e1069675910) — feat: add .gitignore
+- [b16170d](https://github.com/Boris57DA/SafeNet/commit/b16170d518feacd0f3d594c1f22c3666b2a9ebed) — docs: add ACCOUNTS.md
+- [f2d6dc7](https://github.com/Boris57DA/SafeNet/commit/f2d6dc7779823431544386145ff1ab6696fe2d44) — docs: add docs/DEPLOYMENT.md
+- [a169952](https://github.com/Boris57DA/SafeNet/commit/a169952a2007b0bf710219bc9ea408e8e520b0eb) — docs: add docs/evidence/account-tests.json
+- [60c4295](https://github.com/Boris57DA/SafeNet/commit/60c42955e67200c75444c598432be726fc54bcbf) — docs: add docs/evidence/levels-tests.json
+- [b420dbe](https://github.com/Boris57DA/SafeNet/commit/b420dbe6f6873bfd80e916b16db4366f776b7c9b) — docs: add docs/LEVELS_3_4.md
+- [5af5681](https://github.com/Boris57DA/SafeNet/commit/5af56815010cfe901743c238a6e3fd06d03b9520) — docs: add docs/stage3/live-tests.json
+- [ba1114e](https://github.com/Boris57DA/SafeNet/commit/ba1114e7e4a99cb2db3b25f1fb159fcff15200b1) — docs: add docs/stage3/README.md
+- [0a306c9](https://github.com/Boris57DA/SafeNet/commit/0a306c92acf3f35da24e3bb411e97fd2982b6603) — docs: add docs/stage3/unit-tests.txt
+- [c9da2c9](https://github.com/Boris57DA/SafeNet/commit/c9da2c91043597bc021f63b21bd88de856f6ef26) — docs: add docs/STAGE3_ISSUES.md
+- [9d0a3b9](https://github.com/Boris57DA/SafeNet/commit/9d0a3b9c2acb900488353237e04e23f341a171bf) — docs: add docs/TEST_GUIDE_STAGE3.md
+- [6bcf3e8](https://github.com/Boris57DA/SafeNet/commit/6bcf3e8fa19bc7f0ac9406f78062439349355036) — feat: add js/accounts.js
+- [113e9be](https://github.com/Boris57DA/SafeNet/commit/113e9beae2de4f99bd15166e93a799bdbcc6d26a) — feat: add js/adventure.js
+- [76016a5](https://github.com/Boris57DA/SafeNet/commit/76016a53cd157e1379f40c288a363783f24ea835) — feat: add js/design.js
+- [698bfa2](https://github.com/Boris57DA/SafeNet/commit/698bfa2bee18cfbbfee7fdea5f34bcd0594ce165) — feat: add js/progress-panel.js
+- [4ec0f4c](https://github.com/Boris57DA/SafeNet/commit/4ec0f4cd07341e67bc1c941921e6f85274377f25) — feat: add js/progress-translations.js
+- [0d13855](https://github.com/Boris57DA/SafeNet/commit/0d1385585dc0602211f6e0352285ad3aa32384a8) — feat: add js/risk.js
+- [74fa82f](https://github.com/Boris57DA/SafeNet/commit/74fa82f960aef5e3ea8e073f41d396974635057b) — feat: add netlify.toml
+- [91b7135](https://github.com/Boris57DA/SafeNet/commit/91b71358b635894a32872cb43cb3c019786d7a2a) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/01-login-bg.jpg
+- [dfcad8c](https://github.com/Boris57DA/SafeNet/commit/dfcad8c12c48e7514d9df5379843b2d79bc320e5) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/02-home-bg.jpg
+- [d77b50c](https://github.com/Boris57DA/SafeNet/commit/d77b50c1669dfb49b98720bb1cc352caa31d1bc2) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/03-mission-saved-bg.jpg
+- [9c03d20](https://github.com/Boris57DA/SafeNet/commit/9c03d2075b0736f0a7e00e312c7d20f2bfcfc8e1) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/04-mission-en-mobile.jpg
+- [872e50a](https://github.com/Boris57DA/SafeNet/commit/872e50a9603382e053db805f423301d4a19c7ac5) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/05-risk-history-bg.jpg
+- [0ada28e](https://github.com/Boris57DA/SafeNet/commit/0ada28e52ed2d26478869949d2792f3f4357d128) — docs: add SCREENSHOTS_STAGE_3_PUBLIC/06-register-en-mobile.jpg
+- [c8f67de](https://github.com/Boris57DA/SafeNet/commit/c8f67de611a9a10cb11bdcf2c7440d6b71571e5d) — feat: add scripts/build.mjs
+- [ea9cfa0](https://github.com/Boris57DA/SafeNet/commit/ea9cfa000733fcc0d31445a4e4495d02b55d80b7) — feat: add scripts/generate-schema.mjs
+- [e9535ea](https://github.com/Boris57DA/SafeNet/commit/e9535ea0eef1608c8d8534b3697b0e54b2c7d9e6) — feat: add scripts/verify-accounts.mjs
+- [e5d328c](https://github.com/Boris57DA/SafeNet/commit/e5d328c3b6631ab46e38306ccf80dee83b11846f) — feat: add scripts/verify-levels.mjs
+- [772b381](https://github.com/Boris57DA/SafeNet/commit/772b381b8e4a3926192d55a74bea836a4a8bae41) — feat: add scripts/verify-stage3.mjs
+- [ff9da83](https://github.com/Boris57DA/SafeNet/commit/ff9da8359817f448e834b52b6b4516ecee235fd2) — db: add supabase/accounts.sql
+- [2a025f6](https://github.com/Boris57DA/SafeNet/commit/2a025f63c7730a2e8528688113d8b50d5909b381) — db: add supabase/levels-3-4.sql
+- [7680f40](https://github.com/Boris57DA/SafeNet/commit/7680f4031d5a9ff023f70bc03aeb1ab03ddeefd3) — db: add supabase/migrations/001-stage2.sql
+- [9f1405b](https://github.com/Boris57DA/SafeNet/commit/9f1405bbd971bd78f8fee8030c4ca757b153c03e) — db: add supabase/stage3.sql
+- [4b3ebcb](https://github.com/Boris57DA/SafeNet/commit/4b3ebcbd6a28e5a3ad34bad6c810720901cafa05) — test: add tests/adventure.test.mjs
+- [260eab1](https://github.com/Boris57DA/SafeNet/commit/260eab150978e2ca4fd0c78588d0598cff739acb) — test: add tests/risk.test.mjs
+- [5aa8cb1](https://github.com/Boris57DA/SafeNet/commit/5aa8cb13629c26eb7a42ad27dbb787fa37697781) — docs: add WEEK_3_REPORT.md
+- [e6cd2df](https://github.com/Boris57DA/SafeNet/commit/e6cd2df62d9b105d04a4d60a39f26759c521eca9) — docs: add captions for published screenshots
+- [9382ee5](https://github.com/Boris57DA/SafeNet/commit/9382ee5cdf93f9221aa66a117a27ddd868535b73) — docs: add published screenshot gallery
+- [eaead25](https://github.com/Boris57DA/SafeNet/commit/eaead25df221f53f8cf3048d924bdcedc9283478) — docs: replace obsolete screenshot references with current evidence
+- [18dbc2e](https://github.com/Boris57DA/SafeNet/commit/18dbc2e2b1ddf6ba17e1119fa241cc60333e0bd2) — docs: link actual file commits in week 3 report
