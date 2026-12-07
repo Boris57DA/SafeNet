@@ -3,7 +3,7 @@ import { gradeDemo } from "./game.js";
 export const isLive = Boolean(config.url && config.publicKey);
 const demoKey = "safenet.demo.attempts.v1";
 let client;
-async function getClient() {
+export async function getClient() {
   if (client) return client;
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url))
     throw Error("Invalid Supabase URL");
@@ -13,12 +13,6 @@ async function getClient() {
     "https://esm.sh/@supabase/supabase-js@2.49.1"
   );
   client = createClient(config.url, config.publicKey);
-  const { data, error } = await client.auth.getSession();
-  if (error) throw error;
-  if (!data.session) {
-    const result = await client.auth.signInAnonymously();
-    if (result.error) throw result.error;
-  }
   return client;
 }
 export async function loadData() {
@@ -70,4 +64,50 @@ export async function getPlayerId(){
   const {data,error}=await db.auth.getSession();
   if(error||!data.session)throw Error('Missing session');
   return data.session.user.id;
+}
+export async function getAccount() {
+  if (!isLive) return null;
+  const db=await getClient();
+  const {data:{session},error}=await db.auth.getSession();
+  if(error)throw error;
+  if(!session)return null;
+  const {data,error:failure}=await db.auth.getUser();
+  if(failure)throw failure;
+  return data.user && !data.user.is_anonymous ? data.user : null;
+}
+export async function authenticate(email,password,signup=false) {
+  const db=await getClient();
+  // New accounts must not inherit the previous anonymous session.
+  const {data:{session}}=await db.auth.getSession();
+  if(session?.user.is_anonymous) await signOut();
+  const {data,error}=await (signup ? db.auth.signUp({email,password}) : db.auth.signInWithPassword({email,password}));
+  if(error)throw error;
+  return data;
+}
+export async function signOut(){const db=await getClient();const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}
+export async function resetProgress(){const db=await getClient();const {error}=await db.rpc('reset_my_progress');if(error)throw error;}
+export async function loadNewsroom(){
+  const db=await getClient(); const {data,error}=await db.from('newsroom_progress').select('state,revision,adventure').maybeSingle();
+  if(error)throw error;return data||{state:{decisions:{},checks:{},submitted:false},revision:0};
+}
+export async function saveNewsroom(state,revision){
+ const db=await getClient();const {data,error}=await db.rpc('save_newsroom',{p_state:state,p_revision:revision});
+ if(error)throw error;return data;
+}
+
+export async function adventureAction(level,id,value,revision){const db=await getClient();const {data,error}=await db.rpc('adventure_action',{p_level:level,p_id:id,p_value:value,p_revision:revision});if(error)throw error;return data;}
+
+export async function loadCampaignHistory() {
+  const db = await getClient();
+  const {data, error} = await db.from('campaign_runs')
+    .select('id,completed_at,points,correct_count,mission_count')
+    .order('completed_at', {ascending:false}).limit(20);
+  if (error) throw error;
+  return data;
+}
+export async function restartCampaign(lastAttemptId) {
+  const db = await getClient();
+  const {data, error} = await db.rpc('restart_campaign', {p_last_attempt_id:lastAttemptId});
+  if (error) throw error;
+  return data;
 }
