@@ -1,0 +1,29 @@
+
+> safenet-academy@0.3.0 test
+> node --test tests/*.test.mjs
+
+✔ final requires correct firewall and ordered recovery (1.3915ms)
+✔ chapters unlock only after all previous missions, including wrong answers (1.4373ms)
+✔ all missions have three choices and exactly one correct answer (0.1662ms)
+✔ correct and incorrect answers earn expected points (1.6395ms)
+✔ progress and next mission skip already completed scenarios (1.0978ms)
+✔ both languages contain the same UI keys and all scenario translations (0.3192ms)
+✔ demo saves once and survives reload without awarding duplicate points (6.973ms)
+✔ newsroom requires all nine distinct missions (1.3938ms)
+✔ fictional feed covers true, false and uncertain stories in both languages (0.4791ms)
+✔ editor scoring distinguishes uncertain news from false news (0.3478ms)
+✔ example 1: a hard mistake gives risk 50 and mission 3 for review (2.1038ms)
+✔ example 2: two easier mistakes also give risk 50; hardest first (0.2283ms)
+✔ empty progress is unknown, not zero risk; partial result is provisional (0.2197ms)
+✔ duplicates, unknown scenarios and invalid attempts do not inflate risk (0.1467ms)
+✔ recommendations are deterministic, capped at three and do not mutate inputs (0.2005ms)
+✔ invalid scenario weights and duplicate ids are rejected (0.2721ms)
+✔ all progress messages exist in both languages (0.2058ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.14
