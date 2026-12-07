@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {packets,recovery,emptyAdventure,firewallComplete,adventureComplete} from '../js/adventure.js';
+test('final requires correct firewall and ordered recovery',()=>{const s=emptyAdventure();assert.equal(adventureComplete(s),false);s.packets=Object.fromEntries(packets.map(([id,,,v])=>[id,v]));assert.ok(firewallComplete(s));assert.equal(adventureComplete(s),false);s.steps=recovery.map(r=>r[0]).reverse();assert.equal(adventureComplete(s),false);s.steps.reverse();assert.ok(adventureComplete(s));});
