@@ -24,7 +24,7 @@ npm test
 npm run build
 ```
 
-Отвори http://127.0.0.1:4173. Не е нужно npm install: няма npm зависимости. Нужен е интернет за Supabase и SDK. Build създава dist/ само с публичните HTML, CSS и JS файлове.
+Под Windows можеш да стартираш и с `START_SAFENET.cmd`. Отвори адреса, показан в терминала. Не е нужно npm install: няма npm зависимости. Нужен е интернет за Supabase и SDK. Build създава dist/ само с публичните HTML, CSS и JS файлове.
 
 ## Версия за Етап 3
 
@@ -52,7 +52,7 @@ npm run build
 
 [Отчет за седмица 3](WEEK_3_REPORT.md) · [Сценарий за учителя](docs/TEST_GUIDE_STAGE3.md) · [ER диаграма](docs/ER_DIAGRAM.md) · [Задачи за GitHub](docs/STAGE3_ISSUES.md) · [Доказателства](docs/stage3/README.md) · [Стек](TECH_STACK.md) · [Източници](docs/SOURCES.md).
 
-Паролите за демонстрационния акаунт се предават **отделно в Classroom**. Частните файлове са извън папката на проекта: съседната SafeNet-private. Не я качвай в GitHub или публичен ZIP. Двата Word файла със заданието и отчетите за миналите седмици са запазени.
+Паролите за демонстрационния акаунт се предават **отделно в Classroom**. Частните файлове са извън папката на проекта: съседната SafeNet-private. Не я качвай в GitHub или публичен ZIP.
 
 Публични снимки с пояснения: [SCREENSHOTS_STAGE_3_PUBLIC/gallery.html](SCREENSHOTS_STAGE_3_PUBLIC/gallery.html). При промяна на кода изпълнете npm run build и качете отново dist в същия Netlify проект. Качването е ръчно; GitHub още не е свързан за автоматични обновления.
 

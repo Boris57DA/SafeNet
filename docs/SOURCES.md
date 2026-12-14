@@ -1,6 +1,6 @@
 # Източници и лицензи
 
-- Оригиналните материали на проекта: проучването DOCX и ER PNG в корена. Запазени без промени.
+- Оригиналните материали на проекта: проучването DOCX и ER PNG в `docs/stage1-originals/`. Запазени без промени.
 - Supabase anonymous sign-ins: https://supabase.com/docs/guides/auth/auth-anonymous
 - Supabase RLS: https://supabase.com/docs/guides/database/postgres/row-level-security
 - Supabase API keys: https://supabase.com/docs/guides/api/api-keys
