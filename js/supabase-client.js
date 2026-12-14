@@ -9,9 +9,7 @@ export async function getClient() {
     throw Error("Invalid Supabase URL");
   if (config.publicKey.startsWith("sb_secret_"))
     throw Error("Secret keys must never be used in a browser");
-  const { createClient } = await import(
-    "https://esm.sh/@supabase/supabase-js@2.49.1"
-  );
+  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
   client = createClient(config.url, config.publicKey);
   return client;
 }
@@ -28,18 +26,25 @@ export async function loadData() {
     };
   }
   const db = await getClient();
-  const results = await Promise.all([
+  const [scenarios, choices, attempts] = await Promise.all([
     db.from("scenarios").select("*").order("id"),
     db.from("choices").select("id,scenario_id,position,text").order("position"),
     db.from("attempts").select("*").order("attempted_at"),
   ]);
-  for (const result of results) if (result.error) throw result.error;
-  return {
-    scenarios: results[0].data,
-    choices: results[1].data,
-    attempts: results[2].data,
-  };
+  return { scenarios: checked(scenarios), choices: checked(choices), attempts: checked(attempts) };
 }
+
+function checked(result) {
+  if (result.error) throw result.error;
+  return result.data;
+}
+
+// Всички промени в играта минават през функции в Supabase.
+async function callDatabase(name, parameters) {
+  const db = await getClient();
+  return checked(await db.rpc(name, parameters));
+}
+
 export async function submitAnswer(choice) {
   if (!isLive) {
     const attempts = JSON.parse(localStorage.getItem(demoKey) || "[]");
@@ -50,64 +55,73 @@ export async function submitAnswer(choice) {
     localStorage.setItem(demoKey, JSON.stringify(attempts));
     return attempt;
   }
-  const db = await getClient();
-  // Изпращаме само ID на избора. SQL функцията определя потребителя и точките.
-  const { data, error } = await db.rpc("submit_answer", {
-    p_choice_id: choice.id,
-  });
-  if (error) throw error;
-  return data;
-}
-export async function getPlayerId(){
-  if(!isLive)return 'demo';
-  const db=await getClient();
-  const {data,error}=await db.auth.getSession();
-  if(error||!data.session)throw Error('Missing session');
-  return data.session.user.id;
+  // Сървърът определя точките по номера на избрания отговор.
+  return callDatabase("submit_answer", { p_choice_id: choice.id });
 }
 export async function getAccount() {
   if (!isLive) return null;
-  const db=await getClient();
-  const {data:{session},error}=await db.auth.getSession();
-  if(error)throw error;
-  if(!session)return null;
-  const {data,error:failure}=await db.auth.getUser();
-  if(failure)throw failure;
+  const db = await getClient();
+  const {
+    data: { session },
+    error,
+  } = await db.auth.getSession();
+  if (error) throw error;
+  if (!session) return null;
+  const { data, error: failure } = await db.auth.getUser();
+  if (failure) throw failure;
   return data.user && !data.user.is_anonymous ? data.user : null;
 }
-export async function authenticate(email,password,signup=false) {
-  const db=await getClient();
+export async function authenticate(email, password, signup = false) {
+  const db = await getClient();
   // New accounts must not inherit the previous anonymous session.
-  const {data:{session}}=await db.auth.getSession();
-  if(session?.user.is_anonymous) await signOut();
-  const {data,error}=await (signup ? db.auth.signUp({email,password}) : db.auth.signInWithPassword({email,password}));
-  if(error)throw error;
+  const {
+    data: { session },
+  } = await db.auth.getSession();
+  if (session?.user.is_anonymous) await signOut();
+  const { data, error } = await (signup
+    ? db.auth.signUp({ email, password })
+    : db.auth.signInWithPassword({ email, password }));
+  if (error) throw error;
   return data;
 }
-export async function signOut(){const db=await getClient();const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}
-export async function resetProgress(){const db=await getClient();const {error}=await db.rpc('reset_my_progress');if(error)throw error;}
-export async function loadNewsroom(){
-  const db=await getClient(); const {data,error}=await db.from('newsroom_progress').select('state,revision,adventure').maybeSingle();
-  if(error)throw error;return data||{state:{decisions:{},checks:{},submitted:false},revision:0};
+export async function signOut() {
+  const db = await getClient();
+  const { error } = await db.auth.signOut({ scope: "local" });
+  if (error) throw error;
 }
-export async function saveNewsroom(state,revision){
- const db=await getClient();const {data,error}=await db.rpc('save_newsroom',{p_state:state,p_revision:revision});
- if(error)throw error;return data;
+export function resetProgress() {
+  return callDatabase("reset_my_progress");
 }
-
-export async function adventureAction(level,id,value,revision){const db=await getClient();const {data,error}=await db.rpc('adventure_action',{p_level:level,p_id:id,p_value:value,p_revision:revision});if(error)throw error;return data;}
-
+export async function loadNewsroom() {
+  const db = await getClient();
+  const { data, error } = await db
+    .from("newsroom_progress")
+    .select("state,revision,adventure")
+    .maybeSingle();
+  if (error) throw error;
+  return data || { state: { decisions: {}, checks: {}, submitted: false }, revision: 0 };
+}
+export function saveNewsroom(state, revision) {
+  return callDatabase("save_newsroom", { p_state: state, p_revision: revision });
+}
+export function adventureAction(level, id, value, revision) {
+  return callDatabase("adventure_action", {
+    p_level: level,
+    p_id: id,
+    p_value: value,
+    p_revision: revision,
+  });
+}
 export async function loadCampaignHistory() {
   const db = await getClient();
-  const {data, error} = await db.from('campaign_runs')
-    .select('id,completed_at,points,correct_count,mission_count')
-    .order('completed_at', {ascending:false}).limit(20);
+  const { data, error } = await db
+    .from("campaign_runs")
+    .select("id,completed_at,points,correct_count,mission_count")
+    .order("completed_at", { ascending: false })
+    .limit(20);
   if (error) throw error;
   return data;
 }
-export async function restartCampaign(lastAttemptId) {
-  const db = await getClient();
-  const {data, error} = await db.rpc('restart_campaign', {p_last_attempt_id:lastAttemptId});
-  if (error) throw error;
-  return data;
+export function restartCampaign(lastAttemptId) {
+  return callDatabase("restart_campaign", { p_last_attempt_id: lastAttemptId });
 }
