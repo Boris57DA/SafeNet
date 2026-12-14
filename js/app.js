@@ -79,23 +79,23 @@ function render() {
 }
 
 function renderHome() {
-  const stats = summarize(data.attempts, data.scenarios.length);
+  const total = missionIds.length;
+  const stats = summarize(data.attempts, total);
+  const percent = Math.round(100 * stats.completed / total) + "%";
   const activeLevel = canEnterNewsroom(data.attempts) ? newsroom.level() : 1;
   $("points").textContent = stats.points;
-  $("completed").textContent = `${stats.completed} / ${data.scenarios.length}`;
+  $("completed").textContent = `${stats.completed} / ${total}`;
   $("level").textContent = String(activeLevel).padStart(2, "0");
   const d = designText[lang];
-  const finished = data.scenarios.length > 0 && stats.completed === data.scenarios.length;
+  const finished = stats.completed === total;
 
   $("hero-start").textContent = finished ? d.review : d.continue;
   $("hero-start").href = "#mission/" + firstUnanswered();
-  $("hero-orbit-count").textContent = String(stats.completed).padStart(2, "0");
-  $("hero-orbit-total").textContent = "/ " + String(data.scenarios.length || missionIds.length).padStart(2, "0");
-  $("hero-orbit-label").textContent = t("completed");
-  $("hero-orbit").style.setProperty(
-    "--completion",
-    (stats.completed / (data.scenarios.length || missionIds.length)) * 100 + "%",
-  );
+  $("hero-orbit-count").textContent = percent;
+  $("hero-orbit-label").textContent = lang === "bg"
+    ? `${stats.completed} от ${total} мисии`
+    : `${stats.completed} of ${total} missions`;
+  $("hero-orbit").style.setProperty("--completion", percent);
   renderMap(d, activeLevel);
   renderChapters(d, finished);
   renderCards(d);
@@ -208,7 +208,7 @@ function renderMission() {
     " " +
     String(missionNumber(current)).padStart(2, "0") +
     " / " +
-    String(data.scenarios.length).padStart(2, "0");
+    String(missionIds.length);
   $("mission-brief-title").textContent = d.brief;
   $("mission-brief-text").textContent = d.briefText;
   $("keyboard-hint").textContent = d.keyboard;
