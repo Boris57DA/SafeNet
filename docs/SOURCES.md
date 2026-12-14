@@ -9,4 +9,7 @@
 - MDN JavaScript modules: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
 - Node.js test runner: https://nodejs.org/api/test.html
 
-Няма копирани снимки, икони или шрифтове от чужд дизайн. Декоративната илюстрация е CSS; символите са системни. Учебното съдържание и кодът са подготвени с OpenAI Codex и подлежат на преглед от екипа. Не е избран лиценз за самия ученически проект; екипът следва да го реши отделно.
+- Шрифтът [Manrope](https://github.com/googlefonts/manrope) е под [SIL Open Font License 1.1](../assets/Manrope-LICENSE.txt). Файловете за кирилица и латиница от `@fontsource-variable/manrope` се зареждат локално.
+- Логото, щитът и катинарът в `assets/` са SVG илюстрации за SafeNet. Орбитите и кубовете използват CSS трансформации. Кодът за движение и частици е в `js/motion.js`.
+
+Учебното съдържание и кодът са подготвени с OpenAI Codex и подлежат на преглед от екипа. Екипът все още не е избрал лиценз за самия проект.

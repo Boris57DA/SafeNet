@@ -1,4 +1,5 @@
 import { el } from "./ui.js";
+import { burst } from "./motion.js";
 import { icon, disclosure, designText } from "./design.js";
 export const packets = [
   [
@@ -94,8 +95,10 @@ export function createAdventure(host, { load, act, isBlocked }) {
     busy = true;
     message = tr("Запазване…", "Saving…");
     render();
+    let accepted = false;
     try {
       const result = await act(stage, id, value, revision);
+      accepted = result.accepted;
       state = result.adventure;
       revision = result.revision;
       if (result.accepted && stage === 3) activePacket = null;
@@ -113,6 +116,9 @@ export function createAdventure(host, { load, act, isBlocked }) {
     } finally {
       busy = false;
       render();
+    }
+    if (accepted && host.isConnected) {
+      burst(host.querySelector(".campaign, .packet-progress, ol"), adventureComplete(state));
     }
   }
   function render() {
@@ -146,6 +152,9 @@ export function createAdventure(host, { load, act, isBlocked }) {
         !firewallComplete(state),
       ),
     );
+    tabs.querySelectorAll("button").forEach((tab, i) => {
+      tab.setAttribute("aria-pressed", String(stage === 3 + i));
+    });
     host.append(tabs);
     if (stage === 3) renderFirewall();
     else renderRecovery();
@@ -264,16 +273,25 @@ export function createAdventure(host, { load, act, isBlocked }) {
         tr(`Изпълнени стъпки: ${state.steps.length}/6`, `Completed steps: ${state.steps.length}/6`),
       ),
     );
-    const controls = el("div", "", "desk-actions");
+    const meter = el("div", "", "recovery-meter");
+    meter.setAttribute("aria-hidden", "true");
+    recovery.forEach((_, i) => meter.append(el("span", "", i < state.steps.length ? "lit" : "")));
+    host.append(meter);
+    const controls = el("div", "", "desk-actions recovery-actions");
     [4, 2, 5, 0, 3, 1].forEach((i) => {
       const [id, bg, en] = recovery[i];
-      controls.append(button(tr(bg, en), () => move(id, "run"), state.steps.includes(id)));
+      const done = state.steps.includes(id);
+      const action = button(tr(bg, en), () => move(id, "run"), done);
+      action.prepend(icon([6, 2, 1, 5, 0, 3][i]));
+      action.classList.toggle("completed", done);
+      controls.append(action);
     });
     host.append(controls);
     if (adventureComplete(state)) {
       const final = el("section", "", "campaign");
       final.append(
-        el("h2", tr("🏁 Всичките четири нива са завършени!", "🏁 All four levels complete!")),
+        icon(8, "trophy"),
+        el("h2", tr("Всичките четири нива са завършени!", "All four levels complete!")),
         el(
           "p",
           tr(

@@ -1,4 +1,5 @@
 import { el } from "./ui.js";
+import { burst } from "./motion.js";
 import { hasAnswer, missionIds } from "./game.js";
 import { designText, disclosure } from "./design.js";
 import { createAdventure } from "./adventure.js";
@@ -36,6 +37,7 @@ export function createNewsroom(host, storage = null) {
     local = (p) => p[lang];
   const countChecks = () => Object.values(state.checks).reduce((sum, v) => sum + v.length, 0);
   const persist = async () => {
+    const finishedShift = state.submitted && !confirmed.submitted;
     saving = true;
     notice = tr("Запазване…", "Saving…");
     render();
@@ -58,6 +60,8 @@ export function createNewsroom(host, storage = null) {
       saving = false;
       render();
     }
+    if (finishedShift && state.submitted && !host.hidden)
+      burst(host.querySelector(".campaign"), true);
   };
   const button = (text, fn, disabled = false) => {
     const b = el("button", text, "button");
@@ -152,8 +156,12 @@ export function createNewsroom(host, storage = null) {
       inbox.append(b);
     });
     const item = news.find((n) => n.id === active);
+    const space = el("div", "", "space-scene");
+    space.setAttribute("aria-hidden", "true");
+    space.append(el("span", "", "planet"), el("span", "", "flight-path"));
     detail.append(
-      el("p", item.source, "eyebrow"),
+      space,
+      el("p", tr("SafeNet · Учебна версия", "SafeNet · Training version"), "eyebrow"),
       el("h2", local(item.title)),
       el("p", local(item.body)),
     );
@@ -243,9 +251,16 @@ export function createNewsroom(host, storage = null) {
       const tray = el("section", "", "news-tray");
       tray.dataset.verdict = v;
       tray.append(el("h3", label(v)));
-      tray.ondragover = (e) => e.preventDefault();
+      tray.ondragover = (e) => {
+        e.preventDefault();
+        tray.classList.add("drop-target");
+      };
+      tray.ondragleave = (e) => {
+        if (!tray.contains(e.relatedTarget)) tray.classList.remove("drop-target");
+      };
       tray.ondrop = (e) => {
         e.preventDefault();
+        tray.classList.remove("drop-target");
         assign(e.dataTransfer.getData("text/plain"), v);
       };
       news

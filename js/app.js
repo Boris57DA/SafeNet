@@ -1,4 +1,5 @@
 import { designText, icon } from "./design.js";
+import { setupMotion, burst } from "./motion.js";
 import { accountPanel } from "./accounts.js";
 import { createProgressPanel } from "./progress-panel.js";
 import { translations } from "./translations.js";
@@ -15,7 +16,16 @@ import {
 } from "./supabase-client.js";
 import { createNewsroom, canEnterNewsroom } from "./newsroom.js";
 import { el } from "./ui.js";
-import { chapterOf, chapters, missionIds, missionNumber, hasAnswer, summarize, nextMission, unlocked } from "./game.js";
+import {
+  chapterOf,
+  chapters,
+  missionIds,
+  missionNumber,
+  hasAnswer,
+  summarize,
+  nextMission,
+  unlocked,
+} from "./game.js";
 const $ = (id) => document.getElementById(id);
 const newsroomHost = $("newsroom-view");
 const newsroom = createNewsroom(
@@ -65,6 +75,10 @@ function showError(key) {
 }
 function render() {
   accounts.render(lang);
+  document.querySelector("nav").hidden = !account;
+  document.querySelector(".connection").hidden = !account;
+  $("motion-toggle").title = lang === "bg" ? "Анимации" : "Animations";
+  $("motion-toggle").setAttribute("aria-label", $("motion-toggle").title);
   progress.render(lang, data);
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((e) => (e.textContent = t(e.dataset.i18n)));
@@ -81,7 +95,7 @@ function render() {
 function renderHome() {
   const total = missionIds.length;
   const stats = summarize(data.attempts, total);
-  const percent = Math.round(100 * stats.completed / total) + "%";
+  const percent = Math.round((100 * stats.completed) / total) + "%";
   const activeLevel = canEnterNewsroom(data.attempts) ? newsroom.level() : 1;
   $("points").textContent = stats.points;
   $("completed").textContent = `${stats.completed} / ${total}`;
@@ -89,13 +103,19 @@ function renderHome() {
   const d = designText[lang];
   const finished = stats.completed === total;
 
-  $("hero-start").textContent = finished ? d.review : d.continue;
+  $("hero-start").textContent = finished
+    ? d.review
+    : stats.completed
+      ? d.continue
+      : t("start") + " →";
   $("hero-start").href = "#mission/" + firstUnanswered();
   $("hero-orbit-count").textContent = percent;
-  $("hero-orbit-label").textContent = lang === "bg"
-    ? `${stats.completed} от ${total} мисии`
-    : `${stats.completed} of ${total} missions`;
+  $("hero-orbit-label").textContent =
+    lang === "bg"
+      ? `${stats.completed} от ${total} мисии`
+      : `${stats.completed} of ${total} missions`;
   $("hero-orbit").style.setProperty("--completion", percent);
+  $("map-hint").textContent = lang === "bg" ? "Към картата ↓" : "Level map ↓";
   renderMap(d, activeLevel);
   renderChapters(d, finished);
   renderCards(d);
@@ -120,6 +140,7 @@ function renderMap(d, activeLevel) {
     );
     if (!locked) link.href = i === 0 ? "#mission" : "#newsroom/" + (i + 1);
     else link.setAttribute("aria-disabled", "true");
+    link.style.setProperty("--order", i);
     link.append(
       el("span", String(i + 1).padStart(2, "0"), "level-number"),
       icon([0, 2, 3, 8][i]),
@@ -178,9 +199,14 @@ function renderCards(d) {
     if (!locked) card.href = "#mission/" + scenario.id;
     else card.setAttribute("aria-disabled", "true");
     const art = el("div", "", "mission-art");
-    art.dataset.art = (scenario.id - 1) % 3;
+    art.dataset.art = (missionNumber(scenario.id) - 1) % 3;
+    card.style.setProperty("--order", $("mission-cards").childElementCount);
     art.append(
-      el("span", d.mission + " " + String(missionNumber(scenario.id)).padStart(2, "0"), "art-index"),
+      el(
+        "span",
+        d.mission + " " + String(missionNumber(scenario.id)).padStart(2, "0"),
+        "art-index",
+      ),
       icon(scenario.id - 1),
       el("span", locked ? "⌑" : attempt ? "✓" : "↗", "art-status"),
     );
@@ -213,18 +239,26 @@ function renderMission() {
   $("mission-brief-text").textContent = d.briefText;
   $("keyboard-hint").textContent = d.keyboard;
   $("mission-path").replaceChildren();
-  data.scenarios.filter(s => chapterOf(s.id) === chapterOf(current)).forEach((s) => {
-    const link = el("a", hasAnswer(data.attempts, s.id) ? "✓" : String(missionNumber(s.id)), "path-step");
-    link.setAttribute("aria-label", d.mission + " " + missionNumber(s.id));
-    if (hasAnswer(data.attempts, s.id) || unlocked(s.id, data.scenarios, data.attempts)) link.href = "#mission/" + s.id;
-    else link.setAttribute("aria-disabled", "true");
-    if (s.id === current) link.setAttribute("aria-current", "step");
-    $("mission-path").append(link);
-  });
+  data.scenarios
+    .filter((s) => chapterOf(s.id) === chapterOf(current))
+    .forEach((s) => {
+      const link = el(
+        "a",
+        hasAnswer(data.attempts, s.id) ? "✓" : String(missionNumber(s.id)),
+        "path-step",
+      );
+      link.setAttribute("aria-label", d.mission + " " + missionNumber(s.id));
+      if (hasAnswer(data.attempts, s.id) || unlocked(s.id, data.scenarios, data.attempts))
+        link.href = "#mission/" + s.id;
+      else link.setAttribute("aria-disabled", "true");
+      if (s.id === current) link.setAttribute("aria-current", "step");
+      $("mission-path").append(link);
+    });
   $("mission-category").textContent = local(scenario.category);
   $("mission-title").textContent = local(scenario.title);
   $("mission-description").textContent = local(scenario.description);
   $("sender").textContent = scenario.sender;
+  document.querySelector(".avatar").replaceChildren(icon(scenario.id - 1));
   $("message").textContent = local(scenario.message);
   $("fake-link").textContent = scenario.fake_link;
   $("choices").classList.toggle("result-wrong", Boolean(attempt && !attempt.is_correct));
@@ -247,6 +281,10 @@ function renderChoices(attempt) {
   });
 }
 
+function completedChapter() {
+  return chapters[chapterOf(current)].every((id) => hasAnswer(data.attempts, id));
+}
+
 function renderResult(attempt) {
   $("feedback").hidden = !attempt;
   if (attempt) {
@@ -258,6 +296,10 @@ function renderResult(attempt) {
       ),
       el("p", local(attempt.feedback)),
     );
+    if (completedChapter()) {
+      const last = chapterOf(current) === chapters.length - 1;
+      $("feedback").append(el("p", t(last ? "nextLevel" : "nextChapter"), "unlock"));
+    }
   }
   $("next").hidden = !attempt;
   $("next").textContent = t(
@@ -276,16 +318,25 @@ async function answer(choice) {
   busy = true;
   selected = choice.id;
   saveError = false;
+  let saved = false;
   renderMission();
   try {
     const attempt = await submitAnswer(choice);
     data.attempts = data.attempts.filter((a) => a.scenario_id !== attempt.scenario_id);
     data.attempts.push(attempt);
+    saved = true;
   } catch {
     saveError = true;
   } finally {
     busy = false;
     render();
+  }
+  if (saved && current === choice.scenario_id && !$("mission-view").hidden) {
+    if ($("next").getBoundingClientRect?.().bottom > window.innerHeight) {
+      $("next").scrollIntoView?.({ block: "nearest" });
+    }
+    const finishedChapter = completedChapter();
+    if (finishedChapter || activeAttempt()?.is_correct) burst($("feedback"), finishedChapter);
   }
 }
 // Адресът след # определя кой екран да се покаже без презареждане.
@@ -323,7 +374,10 @@ function route(focus = true) {
   const isMission = location.hash.startsWith("#mission");
   const id = Number(location.hash.split("/")[1]);
   const exists = data.scenarios.some((mission) => mission.id === id);
-  current = exists && (hasAnswer(data.attempts, id) || unlocked(id, data.scenarios, data.attempts)) ? id : firstUnanswered();
+  current =
+    exists && (hasAnswer(data.attempts, id) || unlocked(id, data.scenarios, data.attempts))
+      ? id
+      : firstUnanswered();
   chapter = chapterOf(current);
   selected = null;
   saveError = false;
@@ -347,6 +401,10 @@ document.querySelectorAll("[data-lang]").forEach((button) =>
     render();
   }),
 );
+$("hero-orbit").addEventListener("click", () => {
+  $("campaign").focus({ preventScroll: true });
+  $("campaign").scrollIntoView({ block: "start" });
+});
 $("next").addEventListener("click", () => {
   const id = nextMission(data.scenarios, data.attempts, current);
   location.hash = id ? `mission/${id}` : "home";
@@ -372,6 +430,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 window.addEventListener("hashchange", () => route());
+setupMotion();
 render();
 $("home-view").hidden = true;
 $("mission-view").hidden = true;

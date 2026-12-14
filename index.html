@@ -3,37 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10262b" />
+    <meta name="theme-color" content="#080b1b" />
     <meta
       name="description"
       content="SafeNet Academy — интерактивни мисии за безопасност в интернет."
     />
     <title>SafeNet Academy</title>
+    <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/scene.css" />
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="skip">Към съдържанието</a>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="SafeNet Academy"
-        ><span class="brand-icon">S<span>·</span></span
-        ><span>SafeNet<span class="brand-sub">ACADEMY</span></span></a
-      >
-      <nav aria-label="Main">
+      <a class="brand" href="#home" aria-label="SafeNet Academy">
+        <img src="assets/mark.svg" alt="" width="42" height="46" />
+        <span>SafeNet<span class="brand-sub">ACADEMY</span></span>
+      </a>
+      <nav aria-label="Main" hidden>
         <a href="#home" data-i18n="home">Начало</a
         ><a href="#mission" data-i18n="missions">Мисии</a>
       </nav>
+      <button id="motion-toggle" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop-bars" d="M8 5v14m8-14v14"/><path class="play-icon" d="M7 4v16l12-8z"/></svg>
+      </button>
       <div class="languages" role="group" aria-label="Language">
         <button type="button" data-lang="bg" aria-pressed="true">BG</button
         ><button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </header>
     <main id="main">
-      <div class="connection">
-        <span class="connection-dot"></span><span id="connection-label"></span>
+      <div class="player-bar">
+        <div class="connection" hidden>
+          <span class="connection-dot"></span><span id="connection-label"></span>
+        </div>
+        <section id="account"></section>
       </div>
       <p id="error" class="error" role="alert" hidden></p>
-      <section id="account"></section>
-      <section id="home-view" aria-labelledby="home-title">
+      <section id="home-view" aria-labelledby="home-title" hidden>
         <div class="hero">
           <div class="hero-copy">
             <p class="eyebrow" data-i18n="eyebrow">
@@ -58,14 +65,13 @@
           </div>
           <div class="hero-visual">
             <div class="orbital-grid" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="hero-orbit" id="hero-orbit" role="img" aria-labelledby="hero-orbit-count hero-orbit-label">
-              <div class="orbit-core"><span class="orbit-symbol" aria-hidden="true">⌁</span>
+            <button type="button" class="hero-orbit" id="hero-orbit">
+              <span class="orbit-core"><img src="assets/mark.svg" alt="" width="31" height="34">
                 <strong id="hero-orbit-count">0%</strong>
                 <span id="hero-orbit-label">0 от 30 мисии</span>
-              </div>
-            </div>
-            <span class="visual-chip chip-a" aria-hidden="true">SAFENET / ACADEMY</span>
-            <span class="visual-chip chip-b" aria-hidden="true">◆ SECURITY OPERATIONS</span>
+                <span id="map-hint"></span>
+              </span>
+            </button>
           </div>
         </div>
         <div class="stats">
@@ -85,7 +91,7 @@
             Всяко добро решение е крачка към по-сигурен интернет.
           </p>
         </div>
-        <section id="campaign" class="campaign-map"></section>
+        <section id="campaign" class="campaign-map" tabindex="-1"></section>
         <div id="mission-cards" class="mission-grid" aria-live="polite"></div>
         <section id="review-plan"></section>
         <aside class="tip">
@@ -115,7 +121,7 @@
         <div class="play-layout">
           <article class="simulation">
             <header>
-              <div class="avatar">S</div>
+              <div class="avatar" aria-hidden="true"></div>
               <div>
                 <strong id="sender"></strong
                 ><span class="small" data-i18n="incoming"
