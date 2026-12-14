@@ -12,7 +12,7 @@ const types = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
 };
-http
+const server = http
   .createServer(async (req, res) => {
     try {
       const path = decodeURIComponent(
@@ -34,7 +34,16 @@ http
       res.writeHead(404);
       res.end("Not found");
     }
-  })
-  .listen(4173, "127.0.0.1", () =>
-    console.log("SafeNet: http://127.0.0.1:4173"),
-  );
+  });
+
+let port = 4173;
+server.on("error", (error) => {
+  if (error.code !== "EADDRINUSE" || port !== 4173) throw error;
+  // Windows избира свободен локален порт, ако 4173 вече се използва.
+  port = 0;
+  server.listen(port, "127.0.0.1");
+});
+server.on("listening", () => {
+  console.log("SafeNet: http://127.0.0.1:" + server.address().port);
+});
+server.listen(port, "127.0.0.1");
