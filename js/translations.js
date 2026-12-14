@@ -1,6 +1,6 @@
 export const translations = {
   bg: {
-    tryGame: "Бърза игра", credits: "SafeNet Academy · Борис и Кристиан", closeTrial: "Затвори",
+    credits: "SafeNet Academy · Борис и Кристиан",
     skip: "Към съдържанието",
     home: "Начало",
     missions: "Мисии",
@@ -54,7 +54,7 @@ export const translations = {
       "Браузърът не разрешава локално съхранение. Разреши го и презареди.",
   },
   en: {
-    tryGame: "Quick play", credits: "SafeNet Academy · Boris and Kristian", closeTrial: "Close",
+    credits: "SafeNet Academy · Boris and Kristian",
     skip: "Skip to content",
     home: "Home",
     missions: "Missions",
