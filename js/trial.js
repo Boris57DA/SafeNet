@@ -1,11 +1,13 @@
 import { scenarios, choices } from "./demo-data.js";
-import { gradeDemo } from "./game.js";
+import { designText } from "./design.js";
+import { chapters, gradeDemo } from "./game.js";
 import { analyzeRisk } from "./risk.js";
 import { progressTranslations, riskText } from "./progress-translations.js";
 import { el } from "./ui.js";
 
 // По една мисия от всяка глава. Примерните отговори остават само тук.
-const missions = scenarios.filter(mission => [1, 4, 7].includes(mission.id));
+const preview = scenarios.filter(mission => [1, 4, 7].includes(mission.id));
+let missions = preview;
 const attempts = [];
 let current = 0;
 
@@ -24,10 +26,24 @@ export function openTrial(lang) {
     heading.id = "trial-title";
     heading.tabIndex = -1;
     body.replaceChildren(
-      el("p", tr("Без запис в профила", "Practice only") + " · " + (index + 1) + "/3", "eyebrow"),
+      el("p", tr("Без запис в профила", "Practice only") + " · " + (index + 1) + "/" + missions.length, "eyebrow"),
       heading,
       el("p", mission.message[lang]),
     );
+    const mode = el("select");
+    mode.setAttribute("aria-label", designText[lang].chapters);
+    const names = [tr("Бърза игра · 3 мисии","Quick play · 3 missions"), ...designText[lang].chapterNames];
+    for (const name of names) mode.append(el("option", name));
+    mode.selectedIndex = missions === preview ? 0 : chapters.findIndex(ids => ids.includes(missions[0].id)) + 1;
+    mode.onchange = () => {
+      const ids = chapters[mode.selectedIndex - 1];
+      missions = ids ? scenarios.filter(s => ids.includes(s.id)) : preview;
+      attempts.length = 0;
+      show(0);
+      heading.focus();
+    };
+    body.prepend(mode);
+
     const buttons = el("div", "", "choices");
     for (const choice of choices.filter(c => c.scenario_id === mission.id)) {
       const button = el("button", choice.text[lang], "choice");

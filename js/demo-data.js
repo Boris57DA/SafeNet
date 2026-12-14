@@ -185,5 +185,8 @@ export const choices = [
   },
 ];
 
-scenarios.push(...extraScenarios);
-choices.push(...extraChoices);
+import { newScenarios, newChoices } from "./new-missions.js";
+import { missionNumber } from "./game.js";
+scenarios.push(...extraScenarios, ...newScenarios);
+scenarios.sort((a,b) => missionNumber(a.id) - missionNumber(b.id));
+choices.push(...extraChoices, ...newChoices);

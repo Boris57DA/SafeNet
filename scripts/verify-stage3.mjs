@@ -1,3 +1,4 @@
+import {missionIds} from "../js/game.js";
 // Real Supabase checks. Creates two disposable synthetic QA accounts.
 // Requires the stage3.sql migration; uses only the public key.
 import assert from 'node:assert/strict';
@@ -31,14 +32,14 @@ try {
   const first=await rpc('submit_answer',{p_choice_id:11});
   const duplicate=await rpc('submit_answer',{p_choice_id:12});
   check('Repeated click does not change result',first.ok&&duplicate.data.id===first.data.id);
-  for(let id=2;id<=9;id++) assert.ok((await rpc('submit_answer',{p_choice_id:id*10+1})).ok);
+  for(const id of missionIds.slice(1)) assert.ok((await rpc('submit_answer',{p_choice_id:id*10+1})).ok);
   const attempts=(await read('attempts?select=*&order=attempted_at.asc,id.asc')).data;
-  check('Nine results persist',attempts.length===9);
+  check('30 results persist',attempts.length===30);
   const last=attempts.at(-1).id;
   const archive=await rpc('restart_campaign',{p_last_attempt_id:last});
   check('New attempt archives results',archive.ok);
   const history=await read('campaign_runs?select=*');
-  check('Archive contains server score and nine answers',history.data.length===1&&history.data[0].answers.length===9&&history.data[0].points===attempts.reduce((sum,a)=>sum+a.points_earned,0));
+  check('Archive contains server score and 30 answers',history.data.length===1&&history.data[0].answers.length===30&&history.data[0].points===attempts.reduce((sum,a)=>sum+a.points_earned,0));
   check('Current campaign starts empty',(await read('attempts?select=*')).data.length===0);
   await rpc('submit_answer',{p_choice_id:12});
   const retry=await rpc('restart_campaign',{p_last_attempt_id:last});

@@ -29,3 +29,14 @@ nav { align-items: center; flex-wrap: wrap; }
   .languages { margin-left: auto; }
   nav { order: 3; width: 100%; justify-content: center; gap: 14px; }
 }
+
+.mission-path { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 420px) {
+  .mission-path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .mission-path .path-step { width: 36px; height: 36px; }
+}
+
+#trial select {
+  max-width: 100%; margin: 0 0 18px; padding: 10px;
+  color: var(--green); background: var(--raised); border: 1px solid var(--line); border-radius: 10px;
+}

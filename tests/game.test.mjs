@@ -1,15 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { summarize, nextMission, gradeDemo, unlocked } from "../js/game.js";
+import { chapters, missionIds, chapterOf, summarize, nextMission, gradeDemo, unlocked } from "../js/game.js";
 import { scenarios, choices } from "../js/demo-data.js";
 import { translations } from "../js/translations.js";
-test('chapters unlock only after all previous missions, including wrong answers',()=>{
-  assert.equal(scenarios.length,9); assert.equal(choices.length,27);
-  assert.equal(unlocked(4,scenarios,[]),false);
-  const chapterOne=[1,2,3].map(scenario_id=>({scenario_id,is_correct:false}));
-  assert.equal(unlocked(4,scenarios,chapterOne),true);
-  assert.equal(unlocked(7,scenarios,chapterOne),false);
-  assert.equal(unlocked(9,scenarios,[1,2,3,4,5,6].map(scenario_id=>({scenario_id}))),true);
+test("three chapters of ten unlock only after the previous answers", () => {
+  assert.deepEqual(chapters.map(c => c.length), [10,10,10]);
+  assert.equal(new Set(missionIds).size,30);
+  assert.deepEqual(scenarios.map(s => s.id),missionIds);
+  assert.equal(choices.length,90);
+  assert.equal(new Set(choices.map(c => c.id)).size,90);
+  for (const s of scenarios) assert.equal(chapterOf(s.id)+1,s.difficulty_level);
+  const done = n => missionIds.slice(0,n).map(scenario_id=>({scenario_id,is_correct:false}));
+  for (const n of [10,20]) {
+    assert.equal(unlocked(missionIds[n],scenarios,done(n-1)),false);
+    assert.equal(unlocked(missionIds[n],scenarios,done(n)),true);
+    assert.equal(nextMission(scenarios,done(n)),missionIds[n]);
+  }
+  assert.equal(nextMission(scenarios,done(29)),9);
+  assert.equal(nextMission(scenarios,Array.from({length:9},(_,i)=>({scenario_id:i+1}))),10);
 });
 test("all missions have three choices and exactly one correct answer", () => {
   for (const s of scenarios) {

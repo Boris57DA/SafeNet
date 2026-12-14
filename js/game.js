@@ -1,6 +1,15 @@
-// Главите започват от 0, а номерата на мисиите започват от 1.
+// Номерата в базата остават същите, за да запазим старите отговори.
+export const chapters = [
+  [1, 2, 3, 10, 11, 12, 13, 14, 15, 16],
+  [4, 5, 6, 17, 18, 19, 20, 21, 22, 23],
+  [7, 8, 24, 25, 26, 27, 28, 29, 30, 9],
+];
+export const missionIds = chapters.flat();
+export function missionNumber(id) {
+  return missionIds.indexOf(id) + 1;
+}
 export function chapterOf(id) {
-  return Math.floor((id - 1) / 3);
+  return chapters.findIndex(chapter => chapter.includes(id));
 }
 
 export function hasAnswer(attempts, id) {

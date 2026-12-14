@@ -1,3 +1,4 @@
+import {missionIds} from "../js/game.js";
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {writeFile} from 'node:fs/promises';
@@ -10,7 +11,7 @@ const signup=await call('/auth/v1/signup',credentials);assert.ok(signup.ok&&sign
 const rpc=(name,body)=>call('/rest/v1/rpc/'+name,body);
 function check(name,ok){assert.ok(ok,name);checks.push(name);console.log('PASS '+name);}
 check('Level 3 locked before newsroom',!(await rpc('adventure_action',{p_level:3,p_id:'school',p_value:'allow',p_revision:0})).ok);
-for(let i=1;i<=9;i++)assert.ok((await rpc('submit_answer',{p_choice_id:i*10+1})).ok);
+for(const i of missionIds)assert.ok((await rpc('submit_answer',{p_choice_id:i*10+1})).ok);
 const state={decisions:Object.fromEntries(news.map(n=>[n.id,n.verdict])),checks:{},submitted:true};
 const saved=await rpc('save_newsroom',{p_state:state,p_revision:0});assert.ok(saved.ok);let revision=saved.data.revision;
 const act=(level,id,value,rev=revision)=>rpc('adventure_action',{p_level:level,p_id:id,p_value:value,p_revision:rev});
@@ -26,6 +27,6 @@ const read=await call('/rest/v1/newsroom_progress?select=adventure,revision');ch
 const reset=await fetch(config.url+'/rest/v1/rpc/reset_my_progress',{method:'POST',headers:{apikey:config.publicKey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:'{}'});check('Reset succeeds',reset.ok);
 const cleared=await call('/rest/v1/newsroom_progress?select=adventure,revision');check('Reset clears both new levels',Object.keys(cleared.data[0].adventure.packets).length===0&&cleared.data[0].adventure.steps.length===0);
 // Prepare this dedicated QA identity for a browser check without touching the demo account.
-for(let i=1;i<=9;i++)await rpc('submit_answer',{p_choice_id:i*10+1});
+for(const i of missionIds)await rpc('submit_answer',{p_choice_id:i*10+1});
 assert.ok((await rpc('save_newsroom',{p_state:state,p_revision:cleared.data[0].revision})).ok);
 await writeFile('docs/evidence/levels-tests.json',JSON.stringify({date:new Date().toISOString(),checks},null,2));

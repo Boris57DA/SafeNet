@@ -1,5 +1,5 @@
 import { el } from "./ui.js";
-import { hasAnswer } from "./game.js";
+import { hasAnswer, missionIds } from "./game.js";
 import { designText, disclosure } from "./design.js";
 import { createAdventure } from "./adventure.js";
 import { loadNewsroom, adventureAction } from "./supabase-client.js";
@@ -7,7 +7,7 @@ import { news } from "./news-sources.js";
 export { news };
 export const allowed = ["publish", "hold", "reject"];
 export function canEnterNewsroom(attempts) {
-  return [1, 2, 3, 4, 5, 6, 7, 8, 9].every((id) => hasAnswer(attempts, id));
+  return missionIds.every((id) => hasAnswer(attempts, id));
 }
 export function evaluateDesk(decisions) {
   return news.map((n) => ({ id: n.id, correct: decisions[n.id] === n.verdict }));

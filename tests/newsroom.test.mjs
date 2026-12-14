@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {news,allowed,canEnterNewsroom,evaluateDesk} from '../js/newsroom.js';
-test('newsroom requires all nine distinct missions',()=>{
- assert.equal(canEnterNewsroom(Array(9).fill({scenario_id:1})),false);
- assert.equal(canEnterNewsroom(Array.from({length:8},(_,i)=>({scenario_id:i+1}))),false);
- assert.equal(canEnterNewsroom(Array.from({length:9},(_,i)=>({scenario_id:i+1}))),true);
+test('newsroom requires all 30 distinct missions',()=>{
+ assert.equal(canEnterNewsroom(Array(30).fill({scenario_id:1})),false);
+ assert.equal(canEnterNewsroom(Array.from({length:29},(_,i)=>({scenario_id:i+1}))),false);
+ assert.equal(canEnterNewsroom(Array.from({length:30},(_,i)=>({scenario_id:i+1}))),true);
 });
 test('fictional feed covers true, false and uncertain stories in both languages',()=>{
  assert.equal(news.length,6);

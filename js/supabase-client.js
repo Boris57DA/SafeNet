@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { gradeDemo } from "./game.js";
+import { gradeDemo, missionNumber } from "./game.js";
 export const isLive = Boolean(config.url && config.publicKey);
 const demoKey = "safenet.demo.attempts.v1";
 let client;
@@ -31,7 +31,8 @@ export async function loadData() {
     db.from("choices").select("id,scenario_id,position,text").order("position"),
     db.from("attempts").select("*").order("attempted_at"),
   ]);
-  return { scenarios: checked(scenarios), choices: checked(choices), attempts: checked(attempts) };
+  const ordered = checked(scenarios).sort((a,b) => missionNumber(a.id) - missionNumber(b.id));
+  return { scenarios: ordered, choices: checked(choices), attempts: checked(attempts) };
 }
 
 function checked(result) {

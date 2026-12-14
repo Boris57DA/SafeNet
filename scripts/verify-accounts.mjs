@@ -1,3 +1,4 @@
+import {missionIds} from "../js/game.js";
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {writeFile,readFile} from 'node:fs/promises';
@@ -19,9 +20,9 @@ const token=a.access_token,other=b.access_token;
 const read=(path,t=token)=>api('/rest/v1/'+path,t);
 const rpc=(name,body={},t=token)=>api('/rest/v1/rpc/'+name,t,body);
 check('New account starts empty',(await read('attempts?select=*')).data.length===0);
-check('Level 2 locked before nine missions',!(await rpc('save_newsroom',{p_state:{decisions:{},checks:{},submitted:false},p_revision:0})).ok);
-for(let id=1;id<=9;id++){const r=await rpc('submit_answer',{p_choice_id:id*10+1});assert.ok(r.ok,JSON.stringify(r.data));}
-check('Nine attempts saved',(await read('attempts?select=*')).data.length===9);
+check('Level 2 locked before 30 missions',!(await rpc('save_newsroom',{p_state:{decisions:{},checks:{},submitted:false},p_revision:0})).ok);
+for(const id of missionIds){const r=await rpc('submit_answer',{p_choice_id:id*10+1});assert.ok(r.ok,JSON.stringify(r.data));}
+check('30 attempts saved',(await read('attempts?select=*')).data.length===30);
 check('Other account cannot see attempts',(await read('attempts?select=*',other)).data.length===0);
 const state={decisions:{festival:'reject'},checks:{festival:['source']},submitted:false};
 const saved=await rpc('save_newsroom',{p_state:state,p_revision:0});check('Newsroom save succeeds',saved.ok&&saved.data.revision===1);

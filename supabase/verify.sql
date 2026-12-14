@@ -2,7 +2,7 @@
 select 'scenarios' as table_name,count(*) as rows from public.scenarios
 union all select 'choices',count(*) from public.choices
 union all select 'attempts',count(*) from public.attempts;
--- Expect 3 scenarios, 9 choices; attempts appear after playing in live mode.
+-- Expect 30 scenarios, 90 choices; attempts appear after playing in live mode.
 select table_name,column_name,data_type,is_nullable
 from information_schema.columns
 where table_schema='public' and table_name in ('scenarios','choices','attempts')

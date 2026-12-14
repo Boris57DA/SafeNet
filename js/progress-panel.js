@@ -1,3 +1,4 @@
+import { missionIds } from "./game.js";
 import { el } from "./ui.js";
 import { designText, disclosure } from "./design.js";
 import { analyzeRisk } from "./risk.js";
@@ -96,7 +97,7 @@ export function createProgressPanel(host, { load, restart, isBlocked }) {
     copy.append(
       fold("history", d.history + " · " + (historyError ? "!" : history.length), archive),
     );
-    if (scenarios.length === 9 && risk.answered === 9) {
+    if (scenarios.length === missionIds.length && risk.answered === missionIds.length) {
       if (!confirming)
         copy.append(
           button(t.newRun, () => {

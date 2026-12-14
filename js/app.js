@@ -16,7 +16,7 @@ import {
 } from "./supabase-client.js";
 import { createNewsroom, canEnterNewsroom } from "./newsroom.js";
 import { el } from "./ui.js";
-import { chapterOf, hasAnswer, summarize, nextMission, unlocked } from "./game.js";
+import { chapterOf, chapters, missionIds, missionNumber, hasAnswer, summarize, nextMission, unlocked } from "./game.js";
 const $ = (id) => document.getElementById(id);
 const newsroomHost = $("newsroom-view");
 const newsroom = createNewsroom(
@@ -91,11 +91,11 @@ function renderHome() {
   $("hero-start").textContent = finished ? d.review : d.continue;
   $("hero-start").href = "#mission/" + firstUnanswered();
   $("hero-orbit-count").textContent = String(stats.completed).padStart(2, "0");
-  $("hero-orbit-total").textContent = "/ " + String(data.scenarios.length || 9).padStart(2, "0");
+  $("hero-orbit-total").textContent = "/ " + String(data.scenarios.length || missionIds.length).padStart(2, "0");
   $("hero-orbit-label").textContent = t("completed");
   $("hero-orbit").style.setProperty(
     "--completion",
-    (stats.completed / (data.scenarios.length || 9)) * 100 + "%",
+    (stats.completed / (data.scenarios.length || missionIds.length)) * 100 + "%",
   );
   renderMap(d, activeLevel);
   renderChapters(d, finished);
@@ -148,7 +148,7 @@ function renderChapters(d, finished) {
     const count = data.attempts.filter((a) => chapterOf(a.scenario_id) === i).length;
     const b = el(
       "button",
-      String(i + 1).padStart(2, "0") + "  " + name + "  · " + count + "/3",
+      String(i + 1).padStart(2, "0") + "  " + name + "  · " + count + "/" + chapters[i].length,
       "chapter-tab",
     );
     b.type = "button";
@@ -170,7 +170,7 @@ function renderCards(d) {
   $("mission-cards").replaceChildren();
   for (const scenario of data.scenarios.filter((s) => chapterOf(s.id) === chapter)) {
     const attempt = data.attempts.find((a) => a.scenario_id === scenario.id);
-    const locked = !unlocked(scenario.id, data.scenarios, data.attempts);
+    const locked = !attempt && !unlocked(scenario.id, data.scenarios, data.attempts);
     const card = el(
       "a",
       "",
@@ -181,7 +181,7 @@ function renderCards(d) {
     const art = el("div", "", "mission-art");
     art.dataset.art = (scenario.id - 1) % 3;
     art.append(
-      el("span", d.mission + " " + String(scenario.id).padStart(2, "0"), "art-index"),
+      el("span", d.mission + " " + String(missionNumber(scenario.id)).padStart(2, "0"), "art-index"),
       icon(scenario.id - 1),
       el("span", locked ? "⌑" : attempt ? "✓" : "↗", "art-status"),
     );
@@ -207,17 +207,17 @@ function renderMission() {
   $("mission-step").textContent =
     d.mission +
     " " +
-    String(current).padStart(2, "0") +
+    String(missionNumber(current)).padStart(2, "0") +
     " / " +
     String(data.scenarios.length).padStart(2, "0");
   $("mission-brief-title").textContent = d.brief;
   $("mission-brief-text").textContent = d.briefText;
   $("keyboard-hint").textContent = d.keyboard;
   $("mission-path").replaceChildren();
-  data.scenarios.forEach((s) => {
-    const link = el("a", hasAnswer(data.attempts, s.id) ? "✓" : String(s.id), "path-step");
-    link.setAttribute("aria-label", d.mission + " " + s.id);
-    if (unlocked(s.id, data.scenarios, data.attempts)) link.href = "#mission/" + s.id;
+  data.scenarios.filter(s => chapterOf(s.id) === chapterOf(current)).forEach((s) => {
+    const link = el("a", hasAnswer(data.attempts, s.id) ? "✓" : String(missionNumber(s.id)), "path-step");
+    link.setAttribute("aria-label", d.mission + " " + missionNumber(s.id));
+    if (hasAnswer(data.attempts, s.id) || unlocked(s.id, data.scenarios, data.attempts)) link.href = "#mission/" + s.id;
     else link.setAttribute("aria-disabled", "true");
     if (s.id === current) link.setAttribute("aria-current", "step");
     $("mission-path").append(link);
@@ -324,7 +324,8 @@ function route(focus = true) {
   const isMission = location.hash.startsWith("#mission");
   const id = Number(location.hash.split("/")[1]);
   const exists = data.scenarios.some((mission) => mission.id === id);
-  current = exists && unlocked(id, data.scenarios, data.attempts) ? id : firstUnanswered();
+  current = exists && (hasAnswer(data.attempts, id) || unlocked(id, data.scenarios, data.attempts)) ? id : firstUnanswered();
+  chapter = chapterOf(current);
   selected = null;
   saveError = false;
   $("home-view").hidden = isMission;

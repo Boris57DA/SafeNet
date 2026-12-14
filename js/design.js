@@ -1,10 +1,10 @@
 export const designText = {
   bg: {
-    chapterNames:['Първи сигнали','Пробив в клуба','Обратно в играта'],
+    chapterNames:['Първи сигнал','Пробив в клуба','Обратно в играта'],
     levelNames:['Разпознай капана','Провери фактите','Защити мрежата','Възстанови клуба'],
-    levelHints:['9 решения · 3 глави','6 новини · 10 проверки','6 връзки · ти решаваш','6 стъпки · един финал'],
+    levelHints:['30 решения · 3 глави','6 новини · 10 проверки','6 връзки · ти решаваш','6 стъпки · един финал'],
     locked:'Заключено',ready:'Влез в нивото',done:'Завършено',map:'ТВОЯТА ОПЕРАЦИЯ',
-    chapters:'Избери глава',chapterHint:'Три решения отключват следващата глава.',
+    chapters:'Избери глава',chapterHint:'Десет решения отключват следващата глава.',
     mission:'МИСИЯ',brief:'Как се играе?',briefText:'Прочети съобщението. Избери безопасното действие и виж защо. Първият отговор носи точки. Грешките са част от обучението.',
     keyboard:'Можеш да избираш и с клавишите 1, 2, 3.',
     profile:'Моят профил',loginEyebrow:'НЕ ПРОСТО УРОК. ТВОЯТА МИСИЯ.',
@@ -17,11 +17,11 @@ export const designText = {
     instructions:'Инструкции и правила',sourceNote:'За този източник',report:'Разгледай решенията',
   },
   en: {
-    chapterNames:['First signals','Club breach','Back in the game'],
+    chapterNames:['First signal','Club breach','Back in the game'],
     levelNames:['Spot the trap','Check the facts','Guard the network','Recover the club'],
-    levelHints:['9 decisions · 3 chapters','6 stories · 10 checks','6 connections · your call','6 steps · one finale'],
+    levelHints:['30 decisions · 3 chapters','6 stories · 10 checks','6 connections · your call','6 steps · one finale'],
     locked:'Locked',ready:'Enter level',done:'Completed',map:'YOUR OPERATION',
-    chapters:'Choose a chapter',chapterHint:'Three decisions unlock the next chapter.',
+    chapters:'Choose a chapter',chapterHint:'Ten decisions unlock the next chapter.',
     mission:'MISSION',brief:'How to play',briefText:'Read the message. Choose a safe action and discover why. Your first answer earns points. Mistakes are part of learning.',
     keyboard:'You can also choose with keys 1, 2, 3.',
     profile:'My profile',loginEyebrow:'NOT JUST A LESSON. YOUR MISSION.',
