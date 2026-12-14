@@ -1,3 +1,4 @@
+import { openTrial } from "./trial.js";
 import { designText, icon } from "./design.js";
 import { accountPanel } from "./accounts.js";
 import { createProgressPanel } from "./progress-panel.js";
@@ -51,7 +52,7 @@ function firstUnanswered() {
 }
 function connectionText() {
   if (errorKey === "failed") return t("failed");
-  if (!account) return lang === "bg" ? "Влез, за да играеш" : "Sign in to play";
+  if (!account) return lang === "bg" ? "Бърза игра без вход · Влез за цялата кампания" : "Quick play without an account · Sign in for the full campaign";
   if (!ready) return t("loading");
   return t(isLive ? "live" : "demo");
 }
@@ -351,7 +352,9 @@ $("next").addEventListener("click", () => {
   location.hash = id ? `mission/${id}` : "home";
 });
 
+$("try-game").onclick = () => openTrial(lang);
 window.addEventListener("keydown", (event) => {
+  if ($("trial").open) return;
   if (
     event.repeat ||
     event.ctrlKey ||

@@ -1,7 +1,7 @@
 import { el } from "./ui.js";
 import { designText, disclosure } from "./design.js";
 import { analyzeRisk } from "./risk.js";
-import { progressTranslations } from "./progress-translations.js";
+import { progressTranslations, riskText } from "./progress-translations.js";
 
 export function createProgressPanel(host, { load, restart, isBlocked }) {
   let lang = "bg",
@@ -65,7 +65,7 @@ export function createProgressPanel(host, { load, restart, isBlocked }) {
       copy.append(list);
     } else copy.append(el("p", t.good));
     copy.append(
-      fold("risk", d.riskHow, el("p", t.explain + " " + (risk.provisional ? t.provisional : ""))),
+      fold("risk", d.riskHow, el("p", riskText(risk,lang))),
     );
     const archive = el("div", "");
     if (historyError) archive.append(el("p", t.historyError, "error"), button(t.retry, refresh));

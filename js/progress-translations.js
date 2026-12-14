@@ -1,3 +1,13 @@
+export function riskText(risk, lang) {
+  const t = progressTranslations[lang];
+  if (!risk.answered) return t.explain;
+  const formula = lang === "bg"
+    ? "Трудност на сгрешените мисии ÷ трудност на всички решени мисии"
+    : "Weight of mistakes ÷ weight of all answered missions";
+  const calculation = `${risk.wrongWeight} ÷ ${risk.answeredWeight} × 100 ≈ ${risk.score}%`;
+  return [formula + " × 100.", calculation + ".", t.explain, risk.provisional ? t.provisional : ""].join(" ");
+}
+
 export const progressTranslations = {
   bg: {
     title: 'Твоят план за преговор', risk: 'Учебен риск',
