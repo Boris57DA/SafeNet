@@ -3,168 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080b1b" />
-    <meta
-      name="description"
-      content="SafeNet Academy — интерактивни мисии за безопасност в интернет."
-    />
-    <title>SafeNet Academy</title>
+    <meta name="theme-color" content="#f5f0e2" />
+    <title>SafeNet Academy · Radio 17</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/scene.css" />
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="skip">Към съдържанието</a>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="SafeNet Academy">
-        <img src="assets/mark.svg" alt="" width="42" height="46" />
-        <span>SafeNet<span class="brand-sub">ACADEMY</span></span>
-      </a>
-      <nav aria-label="Main" hidden>
-        <a href="#home" data-i18n="home">Начало</a
-        ><a href="#mission" data-i18n="missions">Мисии</a>
+      <a class="brand" href="#home"
+        ><img src="assets/mark.svg" width="46" height="46" alt="" />SafeNet <small>ACADEMY</small></a
+      >
+      <nav hidden>
+        <a href="#home" data-i18n="home"></a>
+        <a href="#mission" data-i18n="missions"></a>
+        <a href="#profile" id="profile-link"></a>
+        <a href="#admin" id="admin-link" hidden></a>
       </nav>
-      <button id="motion-toggle" type="button" aria-pressed="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop-bars" d="M8 5v14m8-14v14"/><path class="play-icon" d="M7 4v16l12-8z"/></svg>
-      </button>
       <div class="languages" role="group" aria-label="Language">
-        <button type="button" data-lang="bg" aria-pressed="true">BG</button
-        ><button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button data-lang="bg" aria-pressed="true">BG</button><button data-lang="en">EN</button>
       </div>
     </header>
     <main id="main">
-      <div class="player-bar">
-        <div class="connection" hidden>
-          <span class="connection-dot"></span><span id="connection-label"></span>
-        </div>
-        <section id="account"></section>
-      </div>
       <p id="error" class="error" role="alert" hidden></p>
-      <section id="home-view" aria-labelledby="home-title" hidden>
-        <div class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow" data-i18n="eyebrow">
-              ТВОЯТА ДИГИТАЛНА САМОЗАЩИТА
-            </p>
-            <h1 id="home-title" tabindex="-1">
-              <span data-i18n="hero1">В мрежата си.</span><br /><em
-                data-i18n="hero2"
-                >Бъди в безопасност.</em
-              >
-            </h1>
-            <p class="hero-description" data-i18n="intro">
-              Фалшива награда? Подозрителен чат? Разпознай капана, направи своя
-              избор и се научи да пазиш себе си онлайн.
-            </p>
-            <a class="button primary" href="#mission" id="hero-start" data-i18n="start"
-              >Започни мисия</a
-            >
-            <p class="small hero-note" data-i18n="heroNote">
-              Безопасни симулации. Истински полезни умения.
-            </p>
+      <div id="loading" class="loading">
+        <div class="record"></div>
+        <p>Radio 17</p>
+      </div>
+      <section id="account" hidden>
+        <div class="poster tilt">
+          <div class="cover"></div>
+          <div class="poster-top">
+            <span class="stamp">RADIO 17</span><span class="waves" aria-hidden="true"></span>
           </div>
-          <div class="hero-visual">
-            <div class="orbital-grid" aria-hidden="true"><i></i><i></i><i></i></div>
-            <button type="button" class="hero-orbit" id="hero-orbit">
-              <span class="orbit-core"><img src="assets/mark.svg" alt="" width="31" height="34">
-                <strong id="hero-orbit-count">0%</strong>
-                <span id="hero-orbit-label">0 от 30 мисии</span>
-                <span id="map-hint"></span>
-              </span>
-            </button>
+          <button id="cassette" type="button" aria-label="Чуй сигнала на Радио 17">
+            <span class="tape" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+              ><span class="face">
+                <span class="strip">A　/　RADIO 17　　 ▶</span>
+                <span class="spools"><b></b><b></b></span></span
+            ></span>
+          </button>
+          <div class="poster-text">
+            <span class="eyebrow" id="season"></span>
+            <h1 id="series-title"></h1>
+            <p id="series-copy"></p>
           </div>
         </div>
-        <div class="stats">
-          <div>
-            <strong id="points">0</strong
-            ><span data-i18n="points">събрани точки</span>
+        <div class="credentials">
+          <div class="tuner" aria-hidden="true">
+            <i></i><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span
+            ><span>108</span>
           </div>
-          <div>
-            <strong id="completed">0 / 30</strong
-            ><span data-i18n="completed">завършени мисии</span>
-          </div>
-          <div>
-            <strong id="level">01</strong
-            ><span data-i18n="level">твоето ниво</span>
-          </div>
-          <p data-i18n="progressNote">
-            Всяко добро решение е крачка към по-сигурен интернет.
-          </p>
+          <h2 id="login-title"></h2>
+          <p id="login-intro"></p>
+          <form id="login-form">
+            <label id="name-row" hidden
+              ><span data-auth="name"></span
+              ><input name="display" maxlength="64" autocomplete="name" disabled
+            /></label>
+            <label
+              ><span data-auth="email"></span
+              ><input
+                name="email"
+                placeholder="name@example.com"
+                type="email"
+                required
+                autocomplete="email"
+                maxlength="254"
+            /></label>
+            <label for="password" data-auth="password"></label>
+            <div class="pass">
+              <input
+                name="password"
+                placeholder="••••••••"
+                id="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                maxlength="128"
+              /><button type="button" id="reveal"></button>
+            </div>
+            <label id="repeat" hidden
+              ><span data-auth="repeat"></span
+              ><input name="repeat" type="password" disabled required autocomplete="new-password"
+            /></label>
+            <p id="auth-notice" role="status"></p>
+            <button type="submit" class="button primary" id="submit-auth"></button>
+          </form>
+          <p class="switch"><span id="auth-help"></span> <button id="switch-auth"></button></p>
         </div>
-        <section id="campaign" class="campaign-map" tabindex="-1"></section>
-        <div id="mission-cards" class="mission-grid" aria-live="polite"></div>
-        <section id="review-plan"></section>
-        <aside class="tip">
-          <span class="tip-icon">!</span>
-          <div>
-            <strong data-i18n="tipTitle">Пауза преди клик.</strong>
-            <p data-i18n="tipText">
-              Измамите често те карат да бързаш. Спри, провери източника и
-              потърси помощ, когато се съмняваш.
-            </p>
-          </div>
-        </aside>
       </section>
-      <section id="mission-view" aria-labelledby="mission-title" hidden>
-        <a class="back-link" href="#home" data-i18n="back"
-          >Обратно към началото</a
-        >
-        <div class="mission-toolbar"><span id="mission-step" class="eyebrow"></span><div id="mission-path" class="mission-path"></div></div>
-        <div class="mission-heading">
-          <div>
-            <p class="eyebrow" id="mission-category"></p>
-            <h1 id="mission-title" tabindex="-1"></h1>
-            <p id="mission-description"></p><details class="disclosure mission-brief"><summary id="mission-brief-title"></summary><p id="mission-brief-text"></p></details>
+      <section id="home-view" hidden>
+        <div class="feature">
+          <div class="feature-art tilt">
+            <div class="cover" id="art"></div>
+            <div class="poster-top"><span class="stamp">RADIO 17</span><span class="waves"></span></div>
+            <div class="poster-text">
+              <p class="eyebrow" id="home-kicker"></p>
+              <h1 id="home-title" tabindex="-1"></h1>
+              <p id="home-place"></p>
+            </div>
           </div>
-          <span class="pill" data-i18n="simulation">БЕЗОПАСНА СИМУЛАЦИЯ</span>
+          <div class="now">
+            <div class="topline">
+              <span class="eyebrow" id="now-label"></span><span id="points"></span>
+            </div>
+            <h2 id="current-title"></h2>
+            <p id="synopsis"></p>
+            <div class="topline"><span id="completed"></span><strong id="percent"></strong></div>
+            <progress id="progress" max="30" value="0"></progress>
+            <a class="button primary" href="#mission" id="hero-start"></a>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2 id="episodes-title"></h2>
+          <span>01 — 03</span>
+        </div>
+        <div id="episodes"></div>
+        <div id="mission-cards"></div>
+        <section id="campaign" class="campaign-map"></section>
+        <section id="review-plan"></section>
+        <div id="training"></div>
+      </section>
+      <section id="mission-view" hidden>
+        <a class="back-link" href="#home" data-i18n="back"></a>
+        <div class="mission-toolbar">
+          <span id="mission-step" class="eyebrow"></span>
+          <div id="mission-path"></div>
         </div>
         <div class="play-layout">
           <article class="simulation">
-            <header>
-              <div class="avatar" aria-hidden="true"></div>
-              <div>
-                <strong id="sender"></strong
-                ><span class="small" data-i18n="incoming"
-                  >Ново съобщение · сега</span
-                >
-              </div>
-              <span class="message-menu" aria-hidden="true">•••</span>
-            </header>
+            <div class="mission-still" id="still"><span class="stamp">FM 17</span></div>
             <div class="message-body">
-              <p id="message"></p>
-              <span id="fake-link" class="fake-link"></span>
+              <p class="eyebrow" id="mission-category"></p>
+              <h1 id="mission-title" tabindex="-1"></h1>
+              <p id="mission-description"></p>
+              <div class="telegram">
+                <strong id="sender"></strong>
+                <p id="message"></p>
+                <span id="fake-link"></span>
+              </div>
+              <p class="small" data-i18n="simulationNote"></p>
             </div>
-            <footer data-i18n="simulationNote">
-              Това е учебен пример. Показаните адреси не са активни връзки.
-            </footer>
           </article>
           <div class="decision">
-            <p class="eyebrow" data-i18n="yourMove">ТВОЯТ ХОД</p>
-            <h2 data-i18n="whatDo">Как ще постъпиш?</h2>
-            <p class="muted" data-i18n="chooseHint">
-              Избери най-безопасното действие.
-            </p>
-            <div id="choices" class="choices"></div><p id="keyboard-hint" class="small keyboard-hint"></p>
-            <div id="feedback" class="feedback" role="status" hidden></div>
-            <button
-              id="next"
-              class="button primary"
-              type="button"
-              data-i18n="next"
-              hidden
-            >
-              Следваща мисия
-            </button>
+            <p class="eyebrow" data-i18n="yourMove"></p>
+            <h2 data-i18n="whatDo"></h2>
+            <p class="muted" data-i18n="chooseHint"></p>
+            <div id="choices"></div>
+            <p id="keyboard-hint" class="small"></p>
+            <div id="feedback" role="status" hidden></div>
+            <button id="next" class="button primary" hidden></button>
             <p id="save-status" class="small" aria-live="polite"></p>
           </div>
         </div>
       </section>
       <section id="newsroom-view" hidden></section>
+      <section id="profile-view" hidden></section>
+      <section id="admin-view" hidden></section>
     </main>
-    <footer class="site-footer credits">
-      <span data-i18n="credits">SafeNet Academy · Борис и Кристиан</span>
-      <a href="https://github.com/Boris57DA/SafeNet" target="_blank" rel="noopener">GitHub ↗</a>
+    <footer class="credits">
+      <span data-i18n="credits">SafeNet Academy · Борис и Кристиан</span
+      ><a href="https://github.com/Boris57DA/SafeNet" target="_blank" rel="noopener">GitHub ↗</a>
     </footer>
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-message"></p>
+        <div class="desk-actions">
+          <button class="button" value="cancel" id="cancel" autofocus></button
+          ><button class="button danger" value="confirm" id="approve"></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="cinema" aria-labelledby="scene-name">
+      <video playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+      <div class="film-header"><span id="scene-name"></span><button id="audio"></button></div>
+      <p id="subtitles"></p>
+      <div id="film-meter"></div>
+      <button class="button" id="film-play" hidden></button>
+    </dialog>
+    <div id="arrival" hidden>
+      <div class="record"></div>
+      <span class="waves"></span><strong></strong>
+    </div>
     <script type="module" src="js/app.js"></script>
   </body>
 </html>

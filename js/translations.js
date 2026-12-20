@@ -47,7 +47,7 @@ export const translations = {
     failed:
       "Не успяхме да заредим данните. Провери връзката и настройките и презареди страницата.",
     saveFailed:
-      "Записът не успя. Изборът е запазен на екрана — натисни го отново, за да опиташ пак.",
+      "Няма потвърждение от сървъра. Провери връзката и опитай отново.",
     empty: "Няма мисии. Изпълни seed.sql в Supabase.",
     finish: "Към резултатите",
     completedLabel:
@@ -103,7 +103,7 @@ export const translations = {
     failed:
       "We could not load the data. Check your connection and configuration, then reload.",
     saveFailed:
-      "Saving failed. Your choice stays selected — click it again to retry.",
+      "No confirmation from the server. Check your connection and try again.",
     empty: "No missions available. Run seed.sql in Supabase.",
     finish: "View results",
     completedLabel:

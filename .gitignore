@@ -8,8 +8,13 @@ Thumbs.db
 # Local credentials; never commit or publish
 *.local.json
 *.local.md
+*.local.txt
+__pycache__/
 private/
 
 dist/
 .vercel/
 .netlify/
+TEST_ACCOUNTS*
+*PRIVATE*/
+SafeNet-secure/

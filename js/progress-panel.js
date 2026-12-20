@@ -65,9 +65,7 @@ export function createProgressPanel(host, { load, restart, isBlocked }) {
       }
       copy.append(list);
     } else copy.append(el("p", t.good));
-    copy.append(
-      fold("risk", d.riskHow, el("p", riskText(risk,lang))),
-    );
+    copy.append(fold("risk", d.riskHow, el("p", riskText(risk, lang))));
     const archive = el("div", "");
     if (historyError) archive.append(el("p", t.historyError, "error"), button(t.retry, refresh));
     else if (!history.length) archive.append(el("p", t.noHistory));
@@ -94,10 +92,11 @@ export function createProgressPanel(host, { load, restart, isBlocked }) {
       }
       archive.append(list, el("p", t.recent, "small"));
     }
-    copy.append(
-      fold("history", d.history + " · " + (historyError ? "!" : history.length), archive),
-    );
-    if (scenarios.length === missionIds.length && risk.answered === missionIds.length) {
+    copy.append(fold("history", d.history + " · " + (historyError ? "!" : history.length), archive));
+    if (
+      attempts.filter((a) => a.is_correct).length === missionIds.length &&
+      host.dataset.finished === "true"
+    ) {
       if (!confirming)
         copy.append(
           button(t.newRun, () => {
@@ -140,9 +139,7 @@ export function createProgressPanel(host, { load, restart, isBlocked }) {
     message = "saving";
     render();
     // ID на последния опит: повторена заявка няма да нулира нова кампания.
-    const last = [...attempts]
-      .sort((a, b) => a.attempted_at.localeCompare(b.attempted_at) || a.id.localeCompare(b.id))
-      .at(-1);
+    const last = attempts.find((a) => a.scenario_id === missionIds.at(-1));
     try {
       await restart(last.id);
       message = "saved";

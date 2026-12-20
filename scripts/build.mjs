@@ -13,6 +13,7 @@ for (const [directory, extension] of [
 ]) {
   await mkdir(join(output, directory));
   for (const entry of await readdir(join(root, directory), { withFileTypes: true })) {
+    if (["campaign-data.js", "demo-data.js", "new-missions.js"].includes(entry.name)) continue;
     if (entry.isFile() && entry.name.endsWith(extension) && !entry.name.includes(".local.")) {
       await copyFile(join(root, directory, entry.name), join(output, directory, entry.name));
     }
@@ -21,12 +22,24 @@ for (const [directory, extension] of [
 await mkdir(join(output, "assets"));
 for (const name of [
   "mark.svg",
-  "shield.svg",
-  "lock.svg",
   "manrope-cyrillic.woff2",
   "manrope-latin.woff2",
   "Manrope-LICENSE.txt",
 ]) {
   await copyFile(join(root, "assets", name), join(output, "assets", name));
 }
-console.log("Built dist/ with game files, graphics and fonts.");
+await mkdir(join(output, "films"));
+for (let i = 0; i < 33; i++) {
+  const name = String(i).padStart(2, "0") + ".mp4";
+  await copyFile(join(root, "films", name), join(output, "films", name));
+}
+for (let i = 0; i < 33; i++) {
+  if (i % 11 === 10) continue;
+  const name = "frame-" + i + ".jpg";
+  await copyFile(join(root, "films", name), join(output, "films", name));
+}
+for (let i = 0; i < 3; i++) {
+  const name = "cover-" + i + ".jpg";
+  await copyFile(join(root, "films", name), join(output, "films", name));
+}
+console.log("Built Radio 17, 33 films.");

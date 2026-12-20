@@ -21,7 +21,7 @@ export function analyzeRisk(scenarios, attempts) {
     if (!answer) continue;
     answered++;
     answeredWeight += weight;
-    if (!answer.is_correct) {
+    if (!answer.is_correct || answer.misses > 0) {
       wrongWeight += weight;
       review.push({ id, weight });
     }

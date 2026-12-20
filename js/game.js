@@ -9,11 +9,11 @@ export function missionNumber(id) {
   return missionIds.indexOf(id) + 1;
 }
 export function chapterOf(id) {
-  return chapters.findIndex(chapter => chapter.includes(id));
+  return chapters.findIndex((chapter) => chapter.includes(id));
 }
 
 export function hasAnswer(attempts, id) {
-  return attempts.some((attempt) => attempt.scenario_id === id);
+  return attempts.some((attempt) => attempt.scenario_id === id && attempt.is_correct === true);
 }
 
 export function summarize(attempts, total) {
@@ -21,7 +21,7 @@ export function summarize(attempts, total) {
   const completed = new Set();
   for (const attempt of attempts) {
     points += attempt.points_earned;
-    completed.add(attempt.scenario_id);
+    if (attempt.is_correct) completed.add(attempt.scenario_id);
   }
   return {
     points,
@@ -37,13 +37,26 @@ export function nextMission(scenarios, attempts, current) {
   return null;
 }
 
-// Нужен е отговор на всяка предишна глава, дори да е грешен.
+// Историята е линейна, включително между епизодите.
 export function unlocked(id, scenarios, attempts) {
-  const chapter = chapterOf(id);
-  for (const mission of scenarios) {
-    if (chapterOf(mission.id) < chapter && !hasAnswer(attempts, mission.id)) return false;
+  const index = missionIds.indexOf(id);
+  return (
+    index >= 0 &&
+    scenarios.some((s) => s.id === id) &&
+    missionIds.slice(0, index).every((n) => hasAnswer(attempts, n))
+  );
+}
+export function clipsRequired(solved) {
+  return Math.min(33, solved + Math.floor(solved / 10) + 1);
+}
+export function shuffled(rows) {
+  const copy = [...rows];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return true;
+  if (copy.length > 1 && copy.every((item, i) => item === rows[i])) copy.push(copy.shift());
+  return copy;
 }
 
 export function gradeDemo(choice) {

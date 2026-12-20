@@ -1,112 +1,172 @@
-// Визуалните ефекти са независими от отговорите и данните на играча.
 import { el } from "./ui.js";
+import { episodes, captions } from "./story.js";
+import { screen } from "./supabase-client.js";
 
+const $ = (id) => document.getElementById(id);
+const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+// Трите тона са същите, които се чуват във филмите.
+function playJingle() {
+  if (!window.AudioContext) return;
+  const audio = new AudioContext();
+  const start = audio.currentTime;
+  [659.26, 783.99, 587.33].forEach((frequency, i) => {
+    const osc = audio.createOscillator(),
+      gain = audio.createGain();
+    const t = start + 0.31 * i;
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.1, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + 1.12);
+  });
+  $("cassette").disabled = true;
+  $("cassette").classList.add("sounding");
+  setTimeout(() => {
+    audio.close();
+    $("cassette").disabled = false;
+    $("cassette").classList.remove("sounding");
+  }, 1850);
+}
 export function setupMotion() {
-  const page = document.documentElement;
-  const toggle = document.getElementById("motion-toggle");
-  const scene = document.getElementById("login-art");
-  const badge = scene.querySelector(".badge-spin");
-  const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  let paused = preference?.matches ?? false;
-  try {
-    const saved = localStorage.getItem("safenet.motion");
-    if (saved !== null) paused = saved === "off";
-  } catch {
-    /* Поверителен режим без локално съхранение. */
-  }
-
-  function applyMotion() {
-    page.classList.toggle("still", paused);
-    page.classList.toggle("motion-on", !paused);
-    toggle.setAttribute("aria-pressed", String(!paused));
-    scene.disabled = paused;
-    if (paused) {
-      badge.getAnimations?.().forEach((animation) => animation.cancel());
-      document.querySelectorAll(".spark").forEach((spark) => spark.remove());
-    }
-  }
-  applyMotion();
-  toggle.onclick = () => {
-    paused = !paused;
-    applyMotion();
-    try {
-      localStorage.setItem("safenet.motion", paused ? "off" : "on");
-    } catch {}
-  };
-  preference?.addEventListener("change", (event) => {
-    if (event.matches) {
-      paused = true;
-      applyMotion();
+  $("cassette").onclick = playJingle;
+  document.querySelectorAll(".waves").forEach((w) => {
+    for (let i = 0; i < 27; i++) {
+      const bar = el("i");
+      bar.style.setProperty("--i", i);
+      w.append(bar);
     }
   });
-
-  // Накланяме само елемента под показалеца. Докосването остава свободно за скрол.
-  const surfaces =
-    ".scene, .hero-visual, .mission-card:not(.locked), .level-node:not(.locked), .packet-visual, .space-scene, .recovery-actions button:enabled";
-  document.addEventListener("pointermove", (event) => {
-    if (paused || event.pointerType !== "mouse") return;
-    const target = event.target.closest(surfaces);
-    if (!target) return;
-    const rect = target.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    target.style.setProperty("--turn", (x - 0.5) * 16 + "deg");
-    target.style.setProperty("--tilt", (0.5 - y) * 12 + "deg");
-    target.style.setProperty("--shine", 100 * x + "% " + 100 * y + "%");
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || reduced()) return;
+    const card = e.target.closest(".tilt");
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--x", ((e.clientX - box.left) / box.width - 0.5) * 8 + "deg");
+    card.style.setProperty("--y", (0.5 - (e.clientY - box.top) / box.height) * 6 + "deg");
   });
-  document.addEventListener("pointerout", (event) => {
-    const target = event.target.closest(surfaces);
-    if (!target || target.contains(event.relatedTarget)) return;
-    for (const key of ["--turn", "--tilt", "--shine"]) target.style.removeProperty(key);
-  });
-
-  scene.onclick = () => {
-    if (paused || !badge.animate) return;
-    badge.animate([{ rotate: "y 0deg" }, { rotate: "y 360deg" }], {
-      duration: 1050,
-      easing: "cubic-bezier(.36,.04,.16,1)",
-    });
-    burst(scene);
-  };
-  for (const host of [scene, document.querySelector(".hero-visual")]) {
-    const space = el("span", "", "satellites");
-    space.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 4; i++) {
-      const holder = el("span", "", "satellite");
-      const cube = el("span", "", "cube");
-      for (let face = 0; face < 6; face++) cube.append(el("i"));
-      holder.append(cube);
-      space.append(holder);
+  document.addEventListener("pointerout", (e) => {
+    const card = e.target.closest(".tilt");
+    if (card && !card.contains(e.relatedTarget)) {
+      card.style.removeProperty("--x");
+      card.style.removeProperty("--y");
     }
-    host.append(space);
+  });
+}
+export function burst(target, large = false) {
+  if (!target || reduced() || !target.animate) return;
+  const rect = target.getBoundingClientRect();
+  for (let i = 0; i < (large ? 34 : 14); i++) {
+    const speck = el("i", "", "confetti");
+    speck.style.left = rect.left + rect.width / 2 + "px";
+    speck.style.top = Math.min(innerHeight - 80, rect.top + rect.height / 2) + "px";
+    document.body.append(speck);
+    const x = (Math.random() - 0.5) * (large ? 620 : 320);
+    const motion = speck.animate(
+      [
+        { transform: "scale(0)" },
+        { transform: "translate(" + x * 0.7 + "px,-90px) rotate(110deg)", opacity: 1, offset: 0.46 },
+        { transform: "translate(" + x + "px,60px) rotate(370deg)", opacity: 0 },
+      ],
+      { duration: 900 + Math.random() * 350 },
+    );
+    motion.onfinish = () => speck.remove();
   }
 }
 
-// Кратък ефект след потвърден ход. Частиците изчезват и се премахват от страницата.
-export function burst(target, large = false) {
-  if (!target || !target.animate || document.documentElement.classList.contains("still")) return;
-  const box = target.getBoundingClientRect();
-  const amount = large ? 36 : 16;
-  const centerY = Math.max(50, Math.min(window.innerHeight - 60, box.top + box.height / 2));
-  for (let i = 0; i < amount; i++) {
-    const spark = el("span", "", "spark");
-    spark.style.left = box.left + box.width / 2 + "px";
-    spark.style.top = centerY + "px";
-    spark.style.background = ["#6ef5ff", "#a9a2ff", "#fff", "#6781ff"][i % 4];
-    spark.setAttribute("aria-hidden", "true");
-    document.body.append(spark);
-    const angle = (2 * Math.PI * i) / amount;
-    const distance = (large ? 240 : 110) * (0.7 + Math.random());
-    const dx = Math.cos(angle) * distance;
-    const dy = Math.sin(angle) * distance * 0.65;
-    const animation = spark.animate(
-      [
-        { transform: "scale(.3)", opacity: 0 },
-        { opacity: 1, offset: 0.15 },
-        { transform: `translate(${dx}px,${dy}px) rotate(360deg)`, opacity: 0 },
-      ],
-      { duration: 650 + Math.random() * 400, easing: "ease-out" },
-    );
-    animation.onfinish = animation.oncancel = () => spark.remove();
+// Филмът заема страницата. Сървърът потвърждава края преди следващото решение.
+export async function playFilm(profile, lang) {
+  const id = profile.watched,
+    episode = Math.floor(id / 11);
+  const tr = (bg, en) => (lang === "bg" ? bg : en);
+  const box = $("cinema"),
+    video = box.querySelector("video"),
+    button = $("film-play");
+  const lines = captions[id][lang];
+  box.style.setProperty(
+    "--matte",
+    "url('" + new URL("films/cover-" + episode + ".jpg", location.href).href + "')",
+  );
+  const earned = profile.attempts[profile.solved - 1]?.points_earned;
+  $("scene-name").textContent =
+    (id % 11 ? tr("✓ Вярно", "✓ Correct") + (earned ? "  +" + earned + " XP" : "") + "  /  " : "") +
+    "0" +
+    (episode + 1) +
+    "  /  " +
+    episodes[episode][lang];
+  $("subtitles").textContent = lines[0];
+  $("film-meter").style.width = "0";
+  box.oncancel = (e) => e.preventDefault();
+  box.oncontextmenu = (e) => e.preventDefault();
+  video.muted = sessionStorage.getItem("radio.silent") === "yes";
+  video.volume = 0.6;
+  const sound = () => {
+    $("audio").textContent = video.muted ? tr("Включи звук", "Sound on") : tr("Изключи звук", "Mute");
+  };
+  $("audio").onclick = () => {
+    video.muted = !video.muted;
+    sessionStorage.setItem("radio.silent", video.muted ? "yes" : "no");
+    sound();
+  };
+  sound();
+  button.hidden = true;
+  box.showModal();
+  try {
+    await screen(profile.run, id, false);
+    await new Promise((resolve, reject) => {
+      const update = () => {
+        if (!video.duration) return;
+        if (!video.seeking) last = video.currentTime;
+        const part = video.currentTime / video.duration;
+        $("subtitles").textContent = lines[Math.min(3, Math.floor(part * 4))];
+        $("film-meter").style.width = part * 100 + "%";
+      };
+      const manual = () => {
+        if (!video.ended) {
+          button.textContent = tr("Пусни сцената ▶", "Play scene ▶");
+          button.hidden = false;
+        }
+      };
+      const play = async () => {
+        try {
+          await video.play();
+        } catch (e) {
+          if (e.name === "NotAllowedError") manual();
+          else reject(e);
+        }
+      };
+      button.onclick = play;
+      let last = 0;
+      video.onseeking = () => {
+        if (video.currentTime > last + 0.5) video.currentTime = last;
+      };
+      video.onplaying = () => {
+        button.hidden = true;
+      };
+      video.onpause = manual;
+      video.ontimeupdate = update;
+      video.onerror = () => reject(Error("film"));
+      video.onratechange = () => {
+        if (video.playbackRate !== 1) video.playbackRate = 1;
+      };
+      video.onended = resolve;
+      video.src = "films/" + String(id).padStart(2, "0") + ".mp4";
+      play();
+    });
+    profile.watched = await screen(profile.run, id, true);
+  } finally {
+    video.onseeking =
+      video.onratechange =
+      video.onpause =
+      video.onerror =
+      video.onended =
+      video.ontimeupdate =
+      video.onplaying =
+        null;
+    video.removeAttribute("src");
+    video.load();
+    box.close();
   }
 }

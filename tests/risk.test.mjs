@@ -36,3 +36,9 @@ test('all progress messages exist in both languages', () => {
   assert.deepEqual(Object.keys(progressTranslations.bg).sort(), Object.keys(progressTranslations.en).sort());
   for (const language of Object.values(progressTranslations)) assert.ok(Object.values(language).every(value => value.length > 0));
 });
+test("correction keeps the first mistake once, independent of retry count",()=>{
+ const solved=scenarios.map((m,i)=>({scenario_id:m.id,is_correct:true,misses:i===1?3:0}));
+ const r=analyzeRisk(scenarios,solved);
+ assert.deepEqual([r.score,r.band,r.answered,r.recommendedIds],[33,'medium',3,[2]]);
+ assert.equal(analyzeRisk(scenarios,[]).band,"unknown");
+});
