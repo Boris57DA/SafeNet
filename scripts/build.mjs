@@ -37,8 +37,10 @@ for (let i = 0; i < 33; i++) {
 }
 for (let i = 0; i < 33; i++) {
   if (i % 11 === 10) continue;
-  const name = "frame-" + i + ".jpg";
-  await copyFile(join(root, "films", name), join(output, "films", name));
+  for (const suffix of [".jpg", "-en.jpg"]) {
+    const name = "frame-" + i + suffix;
+    await copyFile(join(root, "films", name), join(output, "films", name));
+  }
 }
 for (let i = 0; i < 3; i++) {
   const name = "cover-" + i + ".jpg";

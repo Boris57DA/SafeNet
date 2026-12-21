@@ -1,3 +1,4 @@
+import { posts } from "./feed.js";
 import { el } from "./ui.js";
 import { episodes, captions } from "./story.js";
 import { screen } from "./supabase-client.js";
@@ -62,6 +63,16 @@ export async function playFilm(profile, lang, replayId) {
     video = box.querySelector("video"),
     button = $("film-play");
   const lines = captions[id][lang];
+  const starts = captions[id][lang + "Times"];
+  // Each episode ends with a separate finale, with no pending mission.
+  const post = id % 11 === 10 ? null : posts[id - episode];
+  const message = $("film-message");
+  message.hidden = true;
+  if (post) {
+    $("film-sender").textContent = post[0];
+    $("film-copy").textContent = tr(post[3], post[4]);
+  }
+  const revealAt = starts[4] + (starts[6] - starts[4]) * 0.16;
   box.style.setProperty(
     "--matte",
     "url('" + new URL("films/cover-" + episode + ".jpg", location.href).href + "')",
@@ -105,7 +116,11 @@ export async function playFilm(profile, lang, replayId) {
         if (!video.duration) return;
         if (!video.seeking) last = video.currentTime;
         const part = video.currentTime / video.duration;
-        $("subtitles").textContent = lines[Math.min(3, Math.floor(part * 4))];
+        message.hidden = !post || video.currentTime < revealAt;
+        // Each language has its own speech timing. Seeking back must also rewind the captions.
+        let line = 0;
+        while (line + 1 < lines.length && starts[line + 1] <= video.currentTime) line++;
+        if ($("subtitles").textContent !== lines[line]) $("subtitles").textContent = lines[line];
         $("film-meter").style.width = part * 100 + "%";
       };
       const manual = () => {
@@ -160,6 +175,7 @@ export async function playFilm(profile, lang, replayId) {
       video.ontimeupdate =
       video.onplaying =
         null;
+    message.hidden = true;
     video.removeAttribute("src");
     video.load();
     box.close();

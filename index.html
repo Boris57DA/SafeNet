@@ -131,7 +131,7 @@
         </div>
         <div class="play-layout">
           <article class="simulation">
-            <div class="mission-still" id="still"><span class="stamp">@comboteam</span></div>
+            <div class="mission-still" id="still" aria-hidden="true"></div>
             <div class="message-body">
               <p class="eyebrow" id="mission-category"></p>
               <h1 id="mission-title" tabindex="-1"></h1>
@@ -180,6 +180,7 @@
         <button id="restart-scene"></button><button id="audio"></button>
         <button id="close-scene" hidden></button></div></div>
       <p id="subtitles"></p>
+      <aside id="film-message" hidden><strong id="film-sender"></strong><span id="film-copy"></span></aside>
       <div id="film-meter"></div>
       <button class="button" id="film-play" hidden></button>
     </dialog>

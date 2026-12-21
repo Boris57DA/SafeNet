@@ -1558,7 +1558,30 @@ main > section:not([hidden]),
   flex-wrap: wrap;
 }
 #still {
-  background-position: center;
+  height: auto;
+  aspect-ratio: 2.45;
+  background-size: 105% auto;
+  background-position: 50% 20%;
+}
+#cinema #subtitles {
+  max-width: min(94%, 1080px);
+  line-height: 1.28;
+  margin: 0;
+}
+@media (min-aspect-ratio: 1/1) {
+  #cinema #subtitles {
+    bottom: 3%;
+    font-size: clamp(.88rem, min(2vw, 3.65vh), 1.75rem);
+    padding: .35em .65em;
+  }
+  #cinema .film-header { padding: min(2.5vh, 22px) 3vw; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #cinema #subtitles { font-size: clamp(.88rem, 4vw, 1.2rem); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #cinema .film-header { font-size: .68rem; padding: 5px 12px; }
+  #cinema .film-actions button { padding: 5px 9px; font-size: .7rem; }
 }
 .stats {
   display: grid;
@@ -1694,4 +1717,32 @@ main > section:not([hidden]),
   .mission-links .watch { font-size:.78rem; padding:.52rem .7rem; }
   #past-scenes { width: 100%; }
   .poster-text .watch { margin-top: .6rem; padding:.6rem .9rem; }
+}
+
+#film-message { display: none; }
+@media (orientation: portrait) and (min-height: 660px) {
+  #cinema[open] video { height: 56.25vw; top: calc(41% - 28.125vw); }
+  #cinema[open] .film-header { top: max(0px, 41% - 28.125vw - 106px); }
+  #cinema[open] #subtitles { top: calc(41% + 28.125vw + 10px); }
+  #film-message:not([hidden]) {
+    display: grid;
+    gap: .35rem;
+    position: absolute;
+    bottom: 3%;
+    width: min(91%, 570px);
+    max-height: 21%;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: .8rem 1rem;
+    background: #fff6e3;
+    color: #17232a;
+    font-size: clamp(.85rem, 3.8vw, 1.12rem);
+    line-height: 1.32;
+    animation: appear .28s ease-out;
+  }
+  #film-sender { color: #81352b; }
+}
+@media (orientation: portrait) and (min-aspect-ratio: 3/4) {
+  #cinema[open] #subtitles { font-size: min(2.2vh, 1.15rem); }
+  #film-message:not([hidden]) { max-height: 18%; bottom: 2%; }
 }

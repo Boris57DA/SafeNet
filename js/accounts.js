@@ -1,5 +1,6 @@
 import { renderPractice } from "./practice.js";
 import { authenticate, changeAuth, rpc, signOut } from "./supabase-client.js";
+import { captions } from "./story.js";
 import { el } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
@@ -50,7 +51,8 @@ function errorText(err) {
 let register = false;
 const form = $("login-form");
 export function renderLogin() {
-  $("preview").textContent = tr("▶ Виж началото · 24 сек.", "▶ Watch the opening · 24 sec");
+  const intro = captions[0][document.documentElement.lang + "Times"].at(-1);
+  $("preview").textContent = tr("▶ Виж началото · " + intro + " сек.", "▶ Watch the opening · " + intro + " sec");
   $("season").textContent = tr(
     "Интерактивен сериал  /  3 епизода",
     "Interactive series  /  3 episodes",

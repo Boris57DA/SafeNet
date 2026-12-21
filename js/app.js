@@ -222,12 +222,14 @@ function renderMission() {
     if (id === current) a.setAttribute("aria-current", "step");
     $("mission-path").append(a);
   });
-  $("still").style.backgroundImage = "url('films/frame-" + (missionNumber(current) - 1 + ep) + ".jpg')";
+  const sceneId = missionNumber(current) - 1 + ep;
+  const suffix = lang === "en" ? "-en" : "";
+  $("still").style.backgroundImage = "url('films/frame-" + sceneId + suffix + ".jpg')";
   $("repeat-scene").textContent = tr("↻ Виж сцената пак", "↻ Replay scene");
   $("mission-category").textContent =
     tr("Публикация № ", "Post ") + String(missionNumber(current)).padStart(2, "0");
   $("mission-title").textContent = local(s.title);
-  $("mission-description").textContent = captions[missionNumber(current) - 1 + ep][lang][3];
+  $("mission-description").textContent = captions[sceneId][lang][4];
   $("sender").textContent = s.sender;
   $("message").textContent = local(s.message);
   $("fake-link").textContent = s.fake_link;

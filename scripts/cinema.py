@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'films'
 OUT.mkdir(exist_ok=True)
 W,H=1280,720
-FPS=20
+FPS=16
 ink='#17232a'
 deep='#101e23'
 red='#ce4824'
@@ -176,7 +176,7 @@ def sound(path,dur,seed,e):
         track[k:k+len(t)]+=a*wave1*(1-np.exp(-t/atk))*np.exp(-3*t/l)*np.minimum(1,(l-t)*5)
     chords=([0,5,3,7,0,5],[0,-2,-5,-2,0,7],[0,5,7,12,5,0])[e]
     for b in range(0,dur,4):
-        root=base+chords[b//4]
+        root=base+chords[(b//4)%len(chords)]
         for j in [0,7,12,15 if e!=2 else 16]:note(b,root+j,5,.12,.43)
         for i in range(8):
             note(b+i*.5,root+[12,19,24,27 if e!=2 else 28,31][(seed+i*3+b)%5],1.7,.06 if i%2 else .11)
@@ -195,40 +195,6 @@ def sound(path,dur,seed,e):
     with wave.open(str(path),'wb') as w:
         w.setparams((1,2,sr,N,'NONE',''));w.writeframes((track.clip(-1,1)*23000).astype('<i2').tobytes())
 
-# Each row is a sequence of four shots, timed with the spoken lines.
-shots="""feed roof clip prize
-prize feed niki code
-code twin fake chat
-chat niki photo mira
-photo crown roof live
-live hearts mira crown
-code mira cut fake
-fake mira file code
-file niki crown vote
-vote chat cut fake
-chat cut timer feed
-niki code chat cash
-cash niki roof exe
-exe chat niki lock
-lock twin twin time
-time mira file edit
-edit timer roof wave
-wave mira wave code
-code login photo file
-file box crown live
-chat niki live score
-score box bill bill
-tram cake timer qr
-qr photo cake login
-login lock file timer
-file cut noise vote
-vote cake cake lock
-lock chat timer mira
-code niki chat file
-file chat niki mira
-feed time tram timer
-time niki twin prize
-fake chat cake party""".splitlines()
 def crown(q,x,y,r):
     q.polygon([(x+r*a,y+r*b) for a,b in [(-1,-.65),(-.44,-.15),(0,-.96),(.48,-.15),(1,-.65),(.75,.49),(-.76,.49)]],red,deep,3)
     q.line((x-r*.74,y+r*.24,x+r*.74,y+r*.24),gold,4)
@@ -367,49 +333,274 @@ def thread(e,id,kind,j):
         return im
     return frame
 
-def dub(folder,dur,id,language,music,out):
-    sr=24000
-    with wave.open(str(music)) as w:track=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)*.24
-    for part in range(4):
-        with wave.open(str(folder/f'{language}-{id}-{part}.wav')) as w:
-            samples=np.frombuffer(w.readframes(w.getnframes()),'<i2')
-            voice=np.interp(np.arange(0,len(samples),w.getframerate()/sr),np.arange(len(samples)),samples)
-        start=int((part*dur/4+.34)*sr)
-        assert len(voice)<sr*(dur/4-.4)
-        track[start:start+len(voice)]+=voice*.95
+# Film editing: time each shot to its recorded line. Keep the final post in view
+# for two beats so the viewer can read the original message before the decision.
+import json
+from voice import script
+from math import ceil
+BOARDS=[s.split('|') for s in (ROOT/'scripts/boards.txt').read_text(encoding='utf8').strip().splitlines()]
+SCRIPTS={lang:script(lang) for lang in ['bg','en']}
+SR=24000
+def duration_floor(i):
+    return 24 if i%11 in [0,10] else 20
+def plan(folder,i,lang):
+    voices=[np.load(folder/f'{lang}-{i}-{j}.npy') for j in range(6)]
+    length=[max(2.12,len(a)/SR+.32) for a in voices]
+    length[0]+=.21
+    length[-1]+=.45
+    seconds=max(24 if i==0 else duration_floor(i),ceil(sum(length)))
+    if seconds>30:
+        # Keep natural phrasing even in longer scenes. Trim only silence between sentences.
+        length=[max(1.95,len(a)/SR+.17) for a in voices]
+        length[-1]+=.25
+        seconds=max(30,ceil(sum(length)))
+    frames=[0]
+    for j in range(1,6):
+        frames.append(round(FPS*(sum(length[:j])+(seconds-sum(length))*j/6)))
+    frames.append(seconds*FPS)
+    return voices,frames,seconds
+
+def mix(out,folder,i,lang,voices,frames,seconds):
+    sound(out,seconds,i,i//11)
+    with wave.open(str(out)) as w:track=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)*.20
+    def ping(start,hz):
+        k=round(start*SR); t=np.arange(int(.46*SR))/SR
+        track[k:k+len(t)]+=1850*np.sin(2*pi*hz*t)*np.minimum(1,t*120)*np.exp(-9*t)
+    power=[]
+    for j,a in enumerate(voices):
+        left=frames[j]*SR//FPS
+        right=frames[j+1]*SR//FPS
+        start=left+min(int(.26*SR),(right-left-len(a))//2)
+        assert left<=start and start+len(a)<=right
+        if j==4 or (i==0 and j==1):
+            ping(left/SR,660);ping(left/SR+.09,880)
+        track[start:start+len(a)]+=a
+        rms=np.zeros(right-left);rms[start-left:start-left+len(a)]=a
+        power.extend(np.sqrt(np.mean(rms.reshape(-1,SR//FPS)**2,axis=1)))
     with wave.open(str(out),'wb') as w:
-        w.setparams((1,2,sr,0,'NONE',''));w.writeframes(track.clip(-32760,32760).astype('<i2').tobytes())
-def render(id):
-    e=id//11;dur=24 if id%11 in (0,10) else 20
-    folder=Path(sys.argv[1])/'audio'
+        w.setparams((1,2,SR,0,'NONE',''))
+        w.writeframes(track.clip(-32760,32760).astype('<i2').tobytes())
+    return power
+
+cream='#fff6e3'; moss='#175451'; plum='#81352b'
+def txt(q,point,s,n,c=ink):
+    q.text(point,s,font=font(n,True),fill=c,anchor='lm')
+@functools.lru_cache(None)
+def lines(text,width,max_size,max_lines):
+    for size in range(max_size,16,-1):
+        f=font(size,True);parts=['']
+        for word in text.split():
+            merged=(parts[-1]+' '+word).strip()
+            if f.getlength(merged)>width:parts.append(word)
+            else:parts[-1]=merged
+        if len(parts)<=max_lines and all(f.getlength(s)<=width for s in parts):return size,parts
+    raise ValueError(text)
+def paragraph(q,x,y,text,width=800,size=33,count=2,c=ink):
+    n,parts=lines(text,width,size,count)
+    for k,s in enumerate(parts):txt(q,(x,y+k*(n+6)),s,n,c)
+def avatar(q,x,y,name):
+    circ(q,x,y,24,moss if 'combo' in name else plum)
+    if 'combo' in name:
+        label(q,(x,y),chr(67),28,gold,True)
+    else:label(q,(x,y),name.strip('@')[0].upper(),23,cream,True)
+def bubble(q,x,y,who,s,w=645,bg=cream):
+    n,ls=lines(s,w-102,31,2)
+    rr(q,(x+6,y+9,x+w+6,y+114+(len(ls)-1)*(n+6)),23,(12,25,30,124))
+    rr(q,(x,y,x+w,y+105+(len(ls)-1)*(n+6)),23,bg)
+    avatar(q,x+42,y+51,who)
+    txt(q,(x+82,y+29),who,21,plum)
+    paragraph(q,x+82,y+70,s,w-102,31)
+def ease(t):
+    return 1-(1-min(1,max(t,0)))**3
+
+def insert(i,lang,post,kind,reply,action):
+    e=i//11
+    def tr(b,a):return b if lang=='bg' else a
+    # Public post, file preview, or an incoming message in the team conversation.
+    public=i in (0,1,2,4,5,8,12,19,30,31,32)
+    who,title,body=post
+    author='@combo.team' if i in (0,1,2) else '@niki' if i in (19,11,20) else '@comboteam'
+    if i==10:
+        author='@niki';who='@mira'
+        body=tr('Ники, защо го споделяш и ти? Нали щеше да го сваляш?', 'Niki, why did you share it too? I thought you wanted it taken down!')
+    if i==21:
+        who='@niki'
+        body=tr('Само три лева? Погледни името на магазина горе!', 'Just three coins? Look at the shop name at the top!')
+    if i==32:who='@rivals';body=reply;action=tr('Финалът • Целият клип','The Final • Full video')
+    if i==31:body=tr('Още 5000 монети! Влез през линка и потвърди паролата си.','Another 5,000 coins! Follow this link and confirm your password.')
+    if i==19:body=tr('Ето номера му. Звънете всички сега! 08•• ••• •••','Here is his number. Everyone call now! 08•• ••• •••')
+    if i in (0,1,2,10):kind='clip'
+    backdrop=city(e,i,'roof')(.65).filter(ImageFilter.GaussianBlur(9))
+    backdrop=Image.blend(backdrop,Image.new('RGB',(W,H),deep),.60)
+    miniature=thread(e,i,kind,0)
+    def frame(t):
+        im=backdrop.copy()
+        q=ImageDraw.Draw(im,'RGBA')
+        x=145; y=78+int(50*(1-ease(t*7)))
+        rr(q,(x+9,y+13,x+999,y+498),30,(0,0,0,62))
+        rr(q,(x,y,x+990,y+486),28,cream)
+        avatar(q,x+48,y+42,author)
+        txt(q,(x+85,y+42),author,30)
+        txt(q,(x+730,y+42),tr('ПУБЛИКАЦИЯ','NEW POST') if public else tr('ОТБОРЕН ЧАТ','TEAM CHAT'),23,moss)
+        rr(q,(x+16,y+81,x+974,y+281),14,ink)
+        crop=miniature(t).crop((375,176,905,497)).resize((330,200),Image.Resampling.BILINEAR)
+        im.paste(crop,(x+24,y+81))
+        cap=tr('„Купихме си финала!“','“We bought the final!”') if i in (0,1,2) else action
+        paragraph(q,x+380,y+136,cap,572,38,2,cream)
+        if i in (0,1,2,10,31,32):
+            q.polygon([(x+380,y+225),(x+380,y+249),(x+398,y+237)],gold)
+            stampTime='0:05' if i<3 or i==10 else '0:08'
+            txt(q,(x+381,y+239),'   '+stampTime,24,gold)
+            rr(q,(x+503,y+235,x+939,y+242),3,'#58736c')
+            rr(q,(x+503,y+235,x+504+434*min(1,t*1.35),y+242),3,gold)
+        else:
+            txt(q,(x+380,y+240),title,25,gold)
+        txt(q,(x+32,y+309),tr('Коментари','Comments') if public else tr('Ново съобщение','New message'),21,moss)
+        if public:txt(q,(x+794,y+309),'♥  '+str(int((890 if i<3 else 122)+110*t)),21,plum)
+        q.line((x+22,y+332,x+968,y+332),'#dacbb7',2)
+        if t<.16:
+            for a in range(3):circ(q,x+55+20*a,y+390+4*sin(50*t+a),5,moss)
+        else:
+            top=y+367+int(35*(1-ease((t-.16)*9)))
+            avatar(q,x+54,top+14,who)
+            txt(q,(x+93,top),who,23,plum)
+            paragraph(q,x+93,top+39,body,861,30,2)
+        return im
+    return frame
+
+def sequence(i,lang,post,frames,power):
+    e=i//11
+    board=BOARDS[i]
+    kinds=board[0].split()
+    action,reply,topic=board[1+(lang=='en')::2]
+    def tr(b,a):return b if lang=='bg' else a
+    for j,kind in enumerate(kinds[:4]):
+        actor,line=SCRIPTS[lang][i][j]
+        if actor in ('M','N') and kind not in ('clip','photo','cake'):
+            kind='mira' if actor=='M' else 'niki'
+        source=city(e,i,kind) if kind in ('roof','tram') else thread(e,i,kind,j)
+        N=frames[j+1]-frames[j]
+        if i==0 and j==1:source=city(e,i,'roof')
+        for k in range(N):
+            t=k/N
+            im=source(t);q=ImageDraw.Draw(im,'RGBA')
+            if kind in ('niki','mira','clip') and actor!='R':
+                # Animate jaw with the envelope of this particular language track.
+                x=640+int((t-.5)*[100,-120,48,-64][j])+int(4*sin(7*t))
+                y=324+int((1-ease(t*3))*105+7*sin(t*6))+int(5*sin(6*t))
+                h=min(10,power[frames[j]+k]/470)
+                q.ellipse((x-24,y+26,x+24,y+51),'#c48057' if kind=='mira' else '#f7be87')
+                q.ellipse((x-14,y+38-h*.55,x+14,y+40+h),deep)
+                if h>4:q.line((x-8,y+40+h*.55,x+7,y+40+h*.55),'#cd765e',3)
+            if i==0 and j==1:
+                # The player's empty outbox is shown behind Mira's question.
+                rr(q,(148,200,734,534),24,(17,31,34,136))
+                rr(q,(138,188,724,522),24,cream)
+                avatar(q,199,240,'@comboteam')
+                txt(q,(243,240),'@comboteam',32)
+                txt(q,(182,313),tr("Изпратени днес", "Sent today"),29,moss)
+                txt(q,(182,379),tr("Съобщения", "Messages"),31)
+                txt(q,(620,379),"0",36,plum)
+                q.line((182,415,678,415),"#dfcdb4",2)
+                txt(q,(182,460),tr("Публикации", "Posts"),31)
+                txt(q,(620,460),"0",36,plum)
+            if j==0:
+                a=122-int(850*(1-ease(t*6)))
+                n=lines(action,720,30,1)[0]
+                rr(q,(a,108,a+int(font(n,True).getlength(action))+50,166),14,cream)
+                txt(q,(a+25,137),action,n)
+            if i==2 and j in [1,2,3]:
+                for z,acct in enumerate(['@comboteam','@combo.team']):
+                    a=321+z*131
+                    rr(q,(231,a-92,1049,a+15),22,cream)
+                    avatar(q,298,a-37,acct)
+                    txt(q,(358,a-37),acct,46)
+                    if z and j==3:
+                        dot=358+font(46,True).getlength('@combo')+6
+                        q.arc((dot-17,a-47,dot+17,a-1),-70,-69+int(360*min(1,t*2)),red,5)
+            elif i==14 and j in (1,2,3):
+                bubble(q,165,155,'@mira',reply)
+                if j>=2:bubble(q,380,359,'@mira.',topic,680,'#ffdea6')
+            elif i==0 and j in [1,2]:
+                if j==1 and t>.38:
+                    bubble(q,544+int(742*(1-ease((t-.38)*6))),124,'@mira',reply,660)
+                if j==2:bubble(q,639,113,'@mira',reply,574)
+                if j==2:bubble(q,126,409,tr('Ти','You'),tr('Какъв клип? Нищо не съм изпращал!','What clip? I never sent anything!'),680,'#b7dfd1')
+            elif i==0 and j==3:
+                bubble(q,658,443,'@combo.team',tr('„Купихме си финала!“','“We bought the final!”'),550)
+            elif j==2 and actor=='R' and i not in (0,2):
+                if i==32:name='@rivals'
+                elif i in [3,20,28,31]:name='@niki'
+                elif i in [1,4,5,6,7,8,9,10,15,17,19,22,23,24,26,30]:name='@mira'
+                else:name=tr('Отборен чат','Team chat')
+                bubble(q,105-int(790*(1-ease(t*5))),380,name,reply,782)
+            if actor in ('M','N'):
+                name=tr('МИРА','MIRA') if actor=='M' else tr('НИКИ','NIKI')
+                rr(q,(106,235,307,292),16,deep)
+                txt(q,(124,264),name,23,gold)
+                for b in range(10):
+                    x=205+9*b; h=2+min(18,power[frames[j]+k]*abs(sin(t*15+b))*.003)
+                    q.line((x,263-h,x,263+h),cream,4)
+            if k<4 and j==0:q.rectangle((0,0,W,H),(10,18,21,200-k*50))
+            if j==3 and k==N-1:last=im
+            yield im
+    card=insert(i,lang,post,kinds[4],reply,topic)
+    count=frames[6]-frames[4]
+    for k in range(count):
+        im=card(k/count)
+        if k<5:
+            # Slide the incoming post over the previous shot.
+            shift=round((1-ease(k/5))*H)
+            im2=last.copy()
+            im2.paste(im,(0,shift));im=im2
+        if count-k<=4:ImageDraw.Draw(im,'RGBA').rectangle((0,0,W,H),(10,18,21,245-56*(count-k)))
+        yield im
+
+def post_data(i,lang,posts):
+    if i%11==10:
+        return ('@comboteam',('Край на епизода' if lang=='bg' else 'Episode ending'),BOARDS[i][5+(lang=='en')])
+    row=posts[i-i//11]
+    return (row[0],row[1+(lang=='en')],row[3+(lang=='en')])
+
+def render(task):
+    i,lang,post,folder=task
+    voices,frames,seconds=plan(folder,i,lang)
+    ff=imageio_ffmpeg.get_ffmpeg_exe()
+    dst=OUT/(f'{i:02}'+('-en' if lang=='en' else '')+'.mp4')
     with tempfile.TemporaryDirectory() as tmp:
-        tmp=Path(tmp);music=tmp/'score.wav'
-        sound(music,dur,id,e)
-        ff=imageio_ffmpeg.get_ffmpeg_exe()
-        p=subprocess.Popen([ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-threads','3','-crf','21','-pix_fmt','yuv420p',str(tmp/'raw.mp4')],stdin=subprocess.PIPE)
-        N=dur*FPS//4
-        for j,k in enumerate(shots[id].split()):
-            f=city(e,id,k) if k in ('roof','tram') else thread(e,id,k,j)
-            for i in range(N):
-                t=i/N
-                im=f(t)
-                q=ImageDraw.Draw(im,'RGBA')
-                for m in range(45):
-                    x=(m*211+182*t)%W;y=(m*147+(-97 if e!=1 else 965)*t)%H
-                    if e==1:q.line((x,y,x+3,y+17),(220,229,212,51),1)
-                    else:circ(q,x,y,1+m%3,(255,225,171,68))
-                if id%11==0 and j==[2,0,1][e] and i==N//2:im.save(OUT/f'cover-{e}.jpg',quality=94)
-                if id%11!=10 and j==3 and i==N*3//4:im.resize((896,504),Image.Resampling.LANCZOS).save(OUT/f'frame-{id}.jpg',quality=91)
-                a=min(i,N-i,6)/6
-                if a<1:q.rectangle((0,0,W,H),(10,18,21,int(255*(1-a))))
-                p.stdin.write(im.tobytes())
-        p.stdin.close()
-        if p.wait():raise RuntimeError('encode')
+        audio=Path(tmp)/'score.wav'
+        power=mix(audio,folder,i,lang,voices,frames,seconds)
+        args=[ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(FPS),'-i','-','-i',str(audio),'-c:v','libx264','-preset','veryfast','-threads','2','-crf','22','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart',str(dst)]
+        with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:
+            for n,im in enumerate(sequence(i,lang,post,frames,power)):
+                if n==frames[4]+int((frames[6]-frames[4])*.73) and i%11!=10:
+                    im.resize((896,504),Image.Resampling.LANCZOS).save(OUT/(f'frame-{i}'+('-en' if lang=='en' else '')+'.jpg'),quality=92)
+                proc.stdin.write(im.tobytes())
+        if proc.returncode or n+1!=frames[-1]:raise RuntimeError('Film render failed')
+    print(i,lang,seconds,dst.stat().st_size,flush=True)
+
+def subtitles(folder):
+    all_lines=[]
+    for i in range(33):
+        row={}
         for lang in ['bg','en']:
-            dub(folder,dur,id,lang,music,tmp/'dub.wav')
-            dst=OUT/(f'{id:02}'+('-en' if lang=='en' else '')+'.mp4')
-            subprocess.run([ff,'-v','error','-y','-i',str(tmp/'raw.mp4'),'-i',str(tmp/'dub.wav'),'-c:v','copy','-movflags','+faststart','-c:a','aac','-b:a','96k',str(dst)],check=True)
-    print(id,dst.stat().st_size,flush=True)
+            voices,frames,seconds=plan(folder,i,lang)
+            names={'M':'Мира' if lang=='bg' else 'Mira','N':'Ники' if lang=='bg' else 'Niki'}
+            row[lang]=[(names[r]+' · ' if r in names else '')+s for r,s in SCRIPTS[lang][i]]
+            row[lang+'Times']=[k/FPS for k in frames]
+        all_lines.append(row)
+    path=ROOT/'js/story.js'
+    header=path.read_text(encoding='utf8').split('export const captions =')[0]
+    header='// Времената съвпадат със записа на всяка реплика.\n'+header[header.index('export const episodes'):]
+    path.write_text(header+'export const captions = [\n'+',\n'.join('  '+json.dumps(x,ensure_ascii=False) for x in all_lines)+'\n];\n',encoding='utf8')
+
 if __name__=='__main__':
-    with concurrent.futures.ProcessPoolExecutor(3) as pool:
-        list(pool.map(render,map(int,sys.argv[2:]) if sys.argv[2:] else range(33)))
+    folder=Path(sys.argv[1])
+    posts=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {posts} from './js/feed.js'; console.log(JSON.stringify(posts))"],cwd=ROOT).decode())
+    if sys.argv[2:]==['--subtitles']:
+        subtitles(folder)
+    else:
+        ids=[int(n) for n in sys.argv[2:]] or list(range(33))
+        tasks=[(i,lang,post_data(i,lang,posts),folder) for i in ids for lang in ['bg','en']]
+        with concurrent.futures.ProcessPoolExecutor(3) as pool:list(pool.map(render,tasks))
+        if len(ids)==33:subtitles(folder)
