@@ -1,150 +1,65 @@
-// Четири реплики на сцена. Редът съвпада с четирите кадъра във всеки филм.
+// Четирите реплики съвпадат с четирите части на всяка сцена.
 export const episodes = [
   {
-    bg: "Първи сигнал",
-    en: "First signal",
-    place: ["Покривът на училището", "School rooftop"],
-    time: "16:17",
+    "bg": "Клипът",
+    "en": "The clip",
+    "place": [
+      "Груповият чат",
+      "Group chat"
+    ],
+    "time": "16:05"
   },
-  { bg: "Пробив в клуба", en: "Club breach", place: ["Студио 17", "Studio 17"], time: "22:40" },
   {
-    bg: "Обратно в играта",
-    en: "Back in play",
-    place: ["Последната спирка", "Last stop"],
-    time: "06:10",
+    "bg": "Две Мири",
+    "en": "Two Miras",
+    "place": [
+      "Лични съобщения",
+      "Direct messages"
+    ],
+    "time": "21:30"
   },
+  {
+    "bg": "Три вилички",
+    "en": "Three forks",
+    "place": [
+      "Денят на финала",
+      "Final day"
+    ],
+    "time": "08:15"
+  }
 ];
 export const captions = [
-  [
-    "Градът слуша Радио 17. Тази вечер зад пулта си ти.|Утре ще предаваме финала на училищния турнир.|Мира, капитанът ни, вдига ръка. „Чу ли това?“|Три къси тона. Някой раздава награди от наше име.",
-    "The city listens to Radio 17. Tonight you run the desk.|Tomorrow we broadcast the school tournament final.|Mira, our captain, signals for silence. “Hear that?”|Three short tones. Someone is offering prizes in our name.",
-  ],
-  [
-    "В играта няма награда. Сигналът ти стига до модераторите.|Мира записва адреса. В края му стои числото 17.|Касетофонът пак щраква. Същите три тона.|Този път „поддръжката“ иска кода ти за вход.",
-    "There is no prize. The moderators receive your report.|Mira notes the address. It ends in 17.|The recorder clicks. Those three tones again.|This time “support” wants your login code.",
-  ],
-  [
-    "Истинската поддръжка блокира фалшивия профил.|Но в чата някой вече е качил снимка на Ники.|Той е звукорежисьорът ни. Без него няма предаване.|„Не искам утре да се качвам в трамвая“, пише той.",
-    "Real support blocks the fake profile.|But someone has posted a photo of Niki in the chat.|He’s our sound engineer. No Niki, no show.|“I don’t want to get on the tram tomorrow,” he writes.",
-  ],
-  [
-    "Мира остава с Ники. Учителят помага да свалят снимката.|„Чакай. Този ъгъл го познавам.“|Ники разпознава стената на нашата зала.|Оригиналът е от тренировката. Какво още се вижда?",
-    "Mira stays with Niki. A teacher helps remove the photo.|“Wait. I know that angle.”|Niki recognises the wall of our studio.|The original came from practice. What else can you see?",
-  ],
-  [
-    "Заличаваш номерата. Отборът одобрява новия кадър.|Ники забелязва отражение в прозореца.|„Някой се опитва да разбере откъде предаваме.“|Вечерната тренировка продължава от дома ти.",
-    "You hide the numbers. The team approves the new shot.|Niki spots a reflection in the window.|“Someone’s trying to find out where we broadcast from.”|Evening practice continues from your home.",
-  ],
-  [
-    "В кадър остава само играта. Мястото е в тайна.|Зрителят изчезва. Появява се нов дарител.|Праща ни стикери с талисмана на Радио 17.|„Защо на една сова ѝ трябва микрофон?“, пита Мира.",
-    "Only the game stays on screen. Your location is safe.|The viewer vanishes. A new donor appears.|They send us stickers of the Radio 17 mascot.|“Why would an owl need a microphone?” asks Mira.",
-  ],
-  [
-    "Стикерите отиват в кошчето. Микрофонът остава наш.|Ники пуска стария запис на совата.|Трите тона ги има и там. Това е нашият стар джингъл!|Някой от стария клуб търси нов играч.",
-    "The stickers go in the bin. We keep the microphone.|Niki plays an old recording of the owl.|Those three tones are on it. It’s our old jingle!|Someone from the old club is recruiting a player.",
-  ],
-  [
-    "Ръководителят не познава този треньор.|Последното копие на джингъла е в библиотеката.|Сверявате записа с архива. Съвпада до секунда.|Библиотеката затваря. Пощата ти още е отворена.",
-    "The club leader has never heard of this coach.|The last copy of the jingle is in the library.|You compare the recordings. A perfect match.|The library is closing. Your email is still open.",
-  ],
-  [
-    "Излизаш от пощата. На бюрото намираш стар плакат.|Под совата има адрес на забравена анкета.|Точно там някога гласувахме за талисман.|Защо някой я изпраща отново днес?",
-    "You sign out. An old poster lies on the desk.|Under the owl is a link to a forgotten survey.|That’s where we voted on our mascot.|Why is someone sharing it again today?",
-  ],
-  [
-    "Организаторите спират анкетата. Никой не е искал адреси.|„Знам кой взе записа“, пише анонимен играч.|Получаваш карта с кръстче до последната спирка.|„Ела сам. Не казвай на Мира.“",
-    "The organisers close the survey. They never asked for addresses.|“I know who took the tape,” an anonymous player writes.|A map arrives with a cross at the last stop.|“Come alone. Don’t tell Mira.”",
-  ],
-  [
-    "Показваш поканата на учителя. Оставате заедно в студиото.|На картата Мира вижда нещо странно.|На тази спирка е старото студио на Радио 17.|Предавателят му светва. А от пет години няма ток.",
-    "You show the teacher. Everyone stays together at the studio.|Mira notices something odd on the map.|That stop was home to the old Radio 17 studio.|Its transmitter lights up. It’s had no power for five years.",
-  ],
-  [
-    "22:40. Над града се събира буря.|Ники чува гласа си в ефир. Но микрофонът е изключен.|Две програми се излъчват с едно и също име.|На телефона ти се появява съобщение от Ники.",
-    "10:40 pm. A storm gathers over the city.|Niki hears himself on air. His microphone is off.|Two broadcasts are running under the same name.|A message from Niki lights up your phone.",
-  ],
-  [
-    "Набираш Ники. Телефонът до теб звъни.|„Ваучер? Аз дори нямам интернет!“|Някой пише от профила му и на другите играчи.|В чата вече има файл за утрешния мач.",
-    "You call Niki. The phone beside you rings.|“A voucher? I’m not even online!”|Someone is messaging other players from his account.|A file for tomorrow’s match appears in the chat.",
-  ],
-  [
-    "Съдията потвърждава. За турнира не трябва програма.|Учителят предупреждава всички отбори.|Старият профил на клуба е заключен отвътре.|Мира предлага да отворите резервен канал.",
-    "The referee confirms no extra software is needed.|The teacher warns every team.|The old club account has been locked from inside.|Mira suggests setting up a backup channel.",
-  ],
-  [
-    "Резервният канал е защитен. Ники пуска кратък тест.|„Тук Радио 17. Чувате ли ни?“|Два отговора. И двата със снимката на Мира.|Единият мести финала с час по-рано.",
-    "The backup channel is secure. Niki runs a sound check.|“This is Radio 17. Can you hear us?”|Two replies. Both with Mira’s photo.|One moves the final an hour earlier.",
-  ],
-  [
-    "Календарът показва 18:00. Записваш часа на хартия.|Сутрешните маршрути на отборите са променени.|Мира се взира в списъка. „Тук има хора, които не познавам.“|Някой редактира файла в момента.",
-    "The calendar says 18:00. You write it down.|The teams’ morning routes have changed.|Mira studies the list. “I don’t know these people.”|Someone is editing the file right now.",
-  ],
-  [
-    "Заключваш папката. Историята на промените остава.|Първата промяна е точно в 16:17.|В този миг започна и фалшивата игра с награди.|От колоните се чува гласът на Мира. „Сменете сметката.“",
-    "You restrict the folder and preserve its history.|The first edit was at exactly 16:17.|That’s when the fake giveaway began.|Mira’s voice comes through the speakers. “Change the account.”",
-  ],
-  [
-    "Ръководителят спира превода. Ники връща лентата.|Една и съща капка дъжд се чува три пъти.|Гласът е сглобен от стари интервюта.|И някой току-що е поискал достъп до канала.",
-    "The club leader stops the payment. Niki rewinds.|The same raindrop can be heard three times.|The voice was pieced together from old interviews.|And someone just requested access to the channel.",
-  ],
-  [
-    "Отказваш входа. На екрана остават две активни устройства.|Нашият пулт и един стар таблет за гласуване.|На гърба му е залепена совата от анкетата.|Доброволец иска да качи новия плакат през него.",
-    "You reject the login. Two devices remain active.|Our desk and an old voting tablet.|The survey owl is stuck to its back.|A volunteer wants to upload the new poster through it.",
-  ],
-  [
-    "Даваш достъп само до плакатите. Таблетът е прибран.|За миг всичко утихва.|Ники включва резервната линия и прочита състава.|Сред коментарите проблясва истинският му номер.",
-    "You grant access only to posters. The tablet is put away.|For a moment all is quiet.|Niki switches to backup and reads the lineup.|His real number flashes in the comments.",
-  ],
-  [
-    "Номерът е скрит. Ники получава предупреждението ти насаме.|Мира вдига хартиения протокол пред камерата.|„Ние спечелихме с три на две.“|На таблото нулите не помръдват.",
-    "The number is hidden. Niki gets your private warning.|Mira holds the paper match record up to the camera.|“We won three to two.”|The scoreboard still reads zero.",
-  ],
-  [
-    "Съдията връща резултата. Но в историята няма чуждо име.|Всички промени са от една стара услуга за анкети.|Трамвай 17 потегля към депото. На стъклото има нов плакат.|Върху совата е залепен втори код.",
-    "The referee restores the score. No stranger appears in the log.|All edits came from an old survey service.|Tram 17 heads to the depot. A new poster is on its window.|A second code has been stuck over the owl.",
-  ],
-  [
-    "06:10. Първият трамвай пристига на крайната спирка.|С учителя и Мира проверявате старото студио.|Светлината идва от автоматичен ретранслатор.|Какво всъщност отваря кодът от плаката?",
-    "6:10 am. The first tram reaches the terminus.|You check the old studio with Mira and your teacher.|The light comes from an automatic relay.|Where does the code on the poster really lead?",
-  ],
-  [
-    "Организаторът сравнява адресите. Стикерът е подменен.|Сваляте го и сигнализирате на превозвача.|Вчера си отворил същата страница от пощата си.|В приложението още свети непозната сесия.",
-    "The organiser compares the links. The sticker is fake.|You remove it and alert the transit company.|Yesterday you opened the same page from your email.|An unfamiliar session is still active.",
-  ],
-  [
-    "Чуждата сесия изчезва. Връщате си достъпа до таблото.|„Имаме три списъка“, казва Мира.|Един е от вчера. Друг е дошъл преди минута.|Кой от тях е истинският състав?",
-    "The unknown session disappears. The scoreboard is yours again.|“We have three lists,” says Mira.|One is from yesterday. Another just arrived.|Which one is the real lineup?",
-  ],
-  [
-    "Връщаш провереното копие. Всички играчи са на линия.|Но един ред отново се променя сам.|Ники проследява промяната до старото гласуване.|Анкетата е затворена. Достъпът ѝ още работи.",
-    "You restore the verified copy. All players are present.|But one row changes by itself again.|Niki traces it to the old vote.|The poll is closed. Its access is still active.",
-  ],
-  [
-    "Прекъсваш връзката. За пръв път списъкът остава цял.|Копието на предаването замлъква.|Мира се опитва да изпрати програмата.|Пощата е заключена. Някой предлага услуга срещу пари.",
-    "You cut the link. At last the list stays intact.|The duplicate broadcast falls silent.|Mira tries to send out the programme.|The inbox is locked. Someone offers to fix it for a fee.",
-  ],
-  [
-    "Официалната поддръжка отваря пощата след проверка.|Вътре ви чака предупреждение от облака.|Същата парола е използвана на три места.|Преди да включите ефира, трябва да защитите и трите.",
-    "Official support verifies you and restores the mailbox.|A warning from cloud storage is waiting.|The same password was used in three places.|Before you go live, you need to secure all three.",
-  ],
-  [
-    "Всяка врата вече има различен ключ.|Ники сглобява записа от нощта.|„Ето я цялата история. Дори личните разговори.“|Съдията иска доказателство за промяната.",
-    "Each door now has its own key.|Niki pieces together last night’s recording.|“It’s all here. Even the private conversations.”|The referee asks for evidence of the change.",
-  ],
-  [
-    "Изпращаш само необходимия откъс. Оригиналът остава защитен.|Съдията потвърждава всички резултати.|От хълма идва пробният сигнал.|Остава една репетиция от мястото на зрител.",
-    "You share only the relevant extract. The original stays safe.|The referee confirms every score.|A test signal arrives from the hill.|One rehearsal left, from a spectator’s seat.",
-  ],
-  [
-    "На екрана се виждат само резултатите.|В кабината на Радио 17 сме готови.|Но на спирката вече чакат два отбора.|Старата публикация още показва грешен час.",
-    "Only the scores appear on screen.|Radio 17 is ready to go.|But two teams are already waiting at the stop.|The old announcement still shows the wrong time.",
-  ],
-  [
-    "Поправката стига до всички. Финалът остава в 18:00.|Последният отбор слиза от трамвая.|Ники вижда как фалшивият профил праща още една покана.|Остават секунди. Как предупреждаваш всички?",
-    "Everyone gets the correction. The final stays at 18:00.|The last team steps off the tram.|Niki sees the impostor send one more invitation.|Seconds to go. How do you warn everyone?",
-  ],
-  [
-    "Три къси тона. Този път ги пуска Ники.|„Тук Радио 17. Финалът започва!“|От отворените прозорци на трамвая се чува нашият глас.|Мира ти подава слушалките. „Следващият ефир е твой.“",
-    "Three short tones. This time Niki plays them.|“This is Radio 17. The final begins!”|Our voices drift through the open windows of the tram.|Mira hands you the headphones. “The next broadcast is yours.”",
-  ],
-].map(([bg, en]) => ({ bg: bg.split("|"), en: en.split("|") }));
+  ["Телефонът ти вибрира. Целият клас те търси.|Ти водиш страницата на отбора по видеоигри.|В новия клип Ники казва „Купихме си финала“.|А под него раздават награди от ваше име.","Your phone buzzes. The whole class wants you.|You run your school's gaming team page.|In a new clip, Niki says, “We bought the final.”|Someone is offering prizes in your name below it."],
+  ["Докладваш измамата. Линкът изчезва.|Но клипът вече има хиляда гледания.|Ники ти пише. „Виж кой го е качил.“|Преди да провериш, ти искат код за вход.","You report the scam. The link disappears.|But a thousand people have seen the clip.|Niki texts you. “Look who posted it.”|Before you can check, someone asks for a login code."],
+  ["Запазваш кода за себе си. Отваряш профила.|Вашата снимка. Вашето име. Една точка в повече.|Някой се представя за вас.|В чата вече се подиграват на Ники.","You keep the code and open the page.|Your photo. Your name. One extra dot.|Someone is pretending to be your team.|The group chat is already mocking Niki."],
+  ["Пишеш на Ники насаме. Той най-после отговаря.|„Казах го. Само че не за мача.“|Праща ти снимка от деня на записа.|Мира иска да я качи веднага.","You message Niki in private. He finally answers.|“I said it. But I didn't mean the match.”|He sends a photo from the day you filmed it.|Mira wants to post it right away."],
+  ["Скривате телефоните и питате всички за снимката.|В ъгъла се вижда червена хартиена корона.|Имаш същата вкъщи. Пускаш играта на живо.|Един зрител държи да види и улицата ти.","You hide the numbers and ask everyone first.|A red paper crown peeks out of the corner.|You have one at home. You stream your game.|A viewer insists on seeing your street too."],
+  ["Оставяш камерата върху играта. Зрителят млъква.|Някой лепи червени корони под всеки коментар.|Ники разпознава рисунката на Мира.|Получаваш покана да изтеглиш същите стикери.","You keep the game on screen. They go quiet.|Red crowns pop up under every comment.|Niki recognises Mira's drawing.|Someone offers you the same stickers."],
+  ["Отказваш достъп до микрофона. Мира звъни.|„Рисувах короната за един смешен клип.“|Значи някъде има и по-дълъг запис.|Непознат треньор обещава да ти го покаже.","You deny microphone access. Mira calls.|“I drew that crown for a funny video.”|Somewhere there's a longer version.|A stranger claiming to be a coach offers to show you."],
+  ["Треньорът е фалшив. Картата остава в джоба ти.|Мира си спомня къде сте снимали.|В библиотеката намирате старо писмо с прикачен клип.|Звънецът бие. Пощата ти още е отворена.","The coach is fake. You keep your student card.|Mira remembers where you filmed it.|At the library you find an old email attachment.|Closing time. Your inbox is still open."],
+  ["Излизаш от пощата и отваряш писмото на телефона.|Файлът е изтрит. Останала е само снимка.|На нея Ники носи короната.|Отдолу има анкета за талисман на отбора.","You sign out and check the email on your phone.|The video is gone. One picture remains.|Niki is wearing the crown.|Below it there's a poll for the team mascot."],
+  ["Организаторите потвърждават, че анкетата е затворена.|Веднага след това получаваш лично съобщение.|Виждаш кадър от края на изтрития клип.|Подателят иска да се видите насаме.","The organisers confirm the poll is closed.|A private message arrives seconds later.|It's a still from the missing ending.|The sender wants you to meet alone."],
+  ["Показваш чата на учителя. Оставате заедно в училище.|Увеличавате снимката. Оригиналът е осем секунди.|В мрежата се въртят само пет.|Тогава истинският профил на Ники споделя същата лъжа.","You show your teacher. You stay together at school.|You zoom in. The original lasts eight seconds.|The one going viral is only five.|Then Niki's real account shares the same lie."],
+  ["Ники е до теб. Телефонът му е на масата.|От негово име някой пише на целия отбор.|„Платете сега и ще изтрия клипа.“|На твоя екран се появява молба за ваучер.","Niki is beside you. His phone is on the table.|Someone is messaging the team as him.|“Pay now and I'll take the clip down.”|Your phone lights up with a request for a gift card."],
+  ["Звъниш на Ники. Вдига ти от съседния стол.|„Обещавам да ти върна точно нула лева.“|За пръв път днес се смее.|После всички получавате файл с името на финала.","You call Niki. He answers from the next chair.|“I promise to pay back all zero dollars.”|It's his first laugh all day.|Then everyone gets a file named after the final."],
+  ["Съдията потвърждава. За финала не трябва програма.|Предупреждаваш отбора да не отваря файла.|Ники започва да си връща профила.|Мира предлага защитена група за отбора.","The referee confirms there's no software to install.|You warn the team not to open the file.|Niki starts recovering his account.|Mira suggests a private group for the team."],
+  ["Групата е готова. Влизат двама души.|И двамата се казват Мира.|Едната знае за короната. Другата също.|Но посочват различен час за финала.","The group is ready. Two people want in.|Both of them are called Mira.|One knows about the crown. So does the other.|They disagree on when the final starts."],
+  ["Календарът потвърждава шест вечерта.|Истинската Мира ти маха от видеочата.|„Провери кой има достъп до снимките ни.“|Докато гледаш, някой мести файловете.","The calendar confirms six in the evening.|The real Mira waves on a video call.|“Check who can access our photos.”|Someone is moving files as you watch."],
+  ["Спираш чуждите промени и преглеждаш историята.|Оригиналът е изтрит вчера в четири и пет.|Точно тогава сте били на тренировка.|Пристига гласово съобщение от Мира.","You stop the edits and check the history.|Someone deleted the video yesterday at four oh five.|You were all at practice then.|A voice note arrives from Mira."],
+  ["Ръководителят не е искал никакви пари.|Мира чува записа и пуска свой стар клип.|Същите думи. Само че в друг ред.|Някой се опитва да влезе и в групата.","The club leader never asked for money.|Mira listens and plays an old video of hers.|Same words. Different order.|Someone is trying to sign into the group too."],
+  ["Отказваш входа. На екрана остава едно име.|Това е старият таблет на клуба.|С него сте снимали клипа с короната.|Днес таблетът е у човека с плакатите.","You deny access. One device stands out.|The club's old tablet.|You filmed the crown video on it.|Today the poster designer has it."],
+  ["Даваш му достъп само до плакатите.|Той намира снимка на Ники с малка кутия.|На капака има същата червена корона.|Ники я показва на живо. Чатът избухва.","You share only the poster folder.|He finds a photo of Niki holding a box.|There's a red crown on the lid.|Niki shows it live. The comments explode."],
+  ["Скриваш номера на Ники. Той спира за миг.|„Ако пак ще ме снимат, аз се отказвам.“|Преди да затвори, ти показва таблото.|Победата ви от вчера е изчезнала.","You hide Niki's number. He stops for a second.|“If they film me again, I quit.”|Before leaving, he shows you the scoreboard.|Yesterday's win has vanished."],
+  ["Съдията връща резултата. Три на две.|После ти подава хартиена кутия с червена корона.|Вътре има трохи и касова бележка за три лева.|Как се купува финал за три лева?","The referee restores the score. Three to two.|He hands you a paper box with a red crown.|Inside are crumbs and a receipt for three coins.|How do you buy a final for three coins?"],
+  ["Сутринта Мира носи същата кутия от сладкарницата.|На капака пише „Финал“. Така се казва тортата!|Трябват ви последните три секунди, за да го докажете.|На входа има нов код за достъп до клипа.","Mira brings the same box from the bakery next morning.|The Final. That's the name of the cake!|The last three seconds could prove it.|A new code at the entrance promises the video."],
+  ["Организаторът сваля фалшивия стикер от плаката.|Под него виждате снимка от рождения ден на Ники.|Тогава сте яли тортата след тренировка.|На телефона ти излиза предупреждение за чужд вход.","The organiser peels a fake sticker off the poster.|Underneath is a photo from Niki's birthday.|That's when you ate the cake after practice.|Your phone warns you of a strange login."],
+  ["Сменяш паролата и прекратяваш чуждата сесия.|Сега вече виждаш архива с рождените дни.|Три папки носят името на Ники.|Само една е отпреди изтриването.","You change the password and end the unfamiliar session.|The birthday archive is back.|Three folders have Niki's name.|Only one predates the deletion."],
+  ["Отваряш провереното копие в отделна папка.|Осем секунди. Файлът тръгва.|Точно преди края картината изчезва.|Старата анкета още има достъп до папката.","You restore the verified copy in a separate folder.|Eight seconds. The video starts.|Just before the ending, the picture vanishes.|That old poll can still edit the folder."],
+  ["Спираш достъпа на анкетата и пускаш клипа пак.|„Купихме си финала. С три вилички, моля!“|Ники размахва тортата. И тримата се смеете.|Но пощата на отбора е заключена.","You revoke access and try again.|“We bought the Final. Three forks, please!”|Niki waves the cake. You all burst out laughing.|But the team inbox is locked."],
+  ["С помощ от училището отваряте пощата.|Чака ви писмо от организаторите на турнира.|Имате един час да представите оригинала.|Мира признава, че повтаря една парола навсякъде.","With help from school you get back in.|A message from the tournament organisers awaits.|One hour to send the original.|Mira admits she uses one password everywhere."],
+  ["Трите профила вече имат различни пароли.|Ники пак пише в групата от свое име.|„Покажете им клипа. Само него, става ли?“|В папката има и лични разговори.","The three accounts now have different passwords.|Niki is back in control of his profile.|“Show them the video. Just that, okay?”|There are private conversations in the folder too."],
+  ["Съдията получава само записа и нужните дати.|След минута пристига отговор. „Играете довечера.“|Ники вдига палец. Още е в отбора.|Мира подготвя публикация с решението.","The referee receives just the clip and relevant dates.|A minute later he replies. “You're playing tonight.”|Niki gives a thumbs up. He's staying.|Mira prepares a post with the decision."],
+  ["Проверяваш страницата като зрител. Няма лични данни.|Има обаче един стар пост с грешен час.|Другият отбор вече пътува към залата.|Ако не разберат навреме, ще си тръгнат.","You check the page as a visitor. No personal details.|But an old post shows the wrong time.|The other team is on their way already.|They might leave before the match."],
+  ["И двата отбора потвърждават новината за часа.|Ники разрешава да качите целия клип.|Под него се появява профилът с излишната точка.|Пак предлага награди. Този път всички гледат теб.","Both teams confirm the time.|Niki agrees to share the whole video.|The account with the extra dot pops up again.|More prizes. This time everyone's looking at you."],
+  ["Предупреждаваш хората. Фалшивата страница е свалена.|Първият коментар под целия клип е от съперниците.|„Носим вилички. Вие носите ли тортата?“|Ники ти подава контролера. „Този финал ще си го спечелим.“","You warn everyone. The fake page comes down.|Your rivals leave the first comment under the full clip.|“We're bringing forks. Are you bringing the cake?”|Niki hands you the controller. “This final we'll win ourselves.”"]
+].map(([bg,en]) => ({bg:bg.split("|"),en:en.split("|")}));

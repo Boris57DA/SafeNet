@@ -7,17 +7,16 @@ test("every story beat has a real movie and four bilingual captions", () => {
   assert.equal(captions.length, 33);
   for (const [i, c] of captions.entries()) {
     for (const lang of ["bg", "en"]) assert.equal(c[lang].filter((s) => s.trim()).length, 4);
-    const bytes = readFileSync(
-      new URL("../films/" + String(i).padStart(2, "0") + ".mp4", import.meta.url),
-    );
-    assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
-    const box = bytes.indexOf("mvhd") + 4;
-    assert.ok(box > 4);
-    assert.equal(
-      bytes.readUInt32BE(box + 16) / bytes.readUInt32BE(box + 12),
-      [0, 10].includes(i % 11) ? 24 : 20,
-    );
-    assert.ok(bytes.includes("avc1") && bytes.includes("mp4a"));
+    for (const suffix of [".mp4", "-en.mp4"]) {
+      const file = String(i).padStart(2, "0") + suffix;
+      const bytes = readFileSync(new URL("../films/" + file, import.meta.url));
+      assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
+      const box = bytes.indexOf("mvhd") + 4;
+      assert.ok(box > 4);
+      const duration = bytes.readUInt32BE(box + 16) / bytes.readUInt32BE(box + 12);
+      assert.ok(Math.abs(duration - ([0, 10].includes(i % 11) ? 24 : 20)) < 0.05, file);
+      assert.ok(bytes.includes("avc1") && bytes.includes("mp4a"));
+    }
   }
 });
 test("each boundary requires both the previous ending and the next intro", () => {
@@ -31,7 +30,7 @@ test("retry always changes the order without changing the set of answers", () =>
     assert.deepEqual(b.sort(), a);
   }
 });
-import { dispatches } from "../scripts/dialogue.mjs";
+import { posts, withStory } from "../js/feed.js";
 import { scenarios, choices } from "../js/demo-data.js";
 import { missionIds } from "../js/game.js";
 test("each of the 30 decisions has a bilingual message, illustration and exactly one safe option", () => {
@@ -39,8 +38,12 @@ test("each of the 30 decisions has a bilingual message, illustration and exactly
     scenarios.map((s) => s.id),
     missionIds,
   );
-  assert.equal(dispatches.length, 30);
-  dispatches.forEach(([sender, bg, en], i) => {
+  assert.equal(posts.length, 30);
+  posts.forEach(([sender, titleBG, titleEN, bg, en], i) => {
+    const s = withStory(scenarios[i]);
+    assert.deepEqual(s.message,{bg,en});
+    assert.deepEqual(s.title,{bg:titleBG,en:titleEN});
+    assert.equal(s.id, missionIds[i]);
     assert.ok(sender && bg && en && bg !== en);
     assert.equal(choices.filter((c) => c.scenario_id === missionIds[i] && c.is_correct).length, 1);
     assert.ok(

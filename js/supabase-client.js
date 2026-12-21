@@ -1,3 +1,4 @@
+import { withStory } from "./feed.js";
 import { config } from "./config.js";
 export const isLive = Boolean(config.url && config.publicKey);
 let client;
@@ -52,7 +53,7 @@ export async function loadData() {
   if (rows?.length !== 30) throw Error("Missing episode");
   return {
     profile,
-    scenarios: rows.map((r) => r.scenario),
+    scenarios: rows.map((r) => withStory(r.scenario)),
     choices: rows.flatMap((r) => r.options),
     attempts: profile.attempts,
   };

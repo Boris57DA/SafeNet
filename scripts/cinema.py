@@ -20,9 +20,6 @@ palettes=[
  ['#426b73','#f3ac68','#ffe497','#c7865b','#946357','#61464a','#3e393e','#222931','#111e26'],
  ['#102235','#436876','#80a8a2','#526b75','#425868','#344958','#263746','#1b2b35','#0c1921'],
  ['#68878b','#efbc93','#fff1b1','#c78e76','#9e685c','#705158','#45404a','#31353e','#1c252c']]
-labels=['17 FM','5000','0 0 0 0 0 0','CHAT','PHOTO','LIVE','MIC','ID','LOG OUT','?','17',
-'OFF AIR','PIN','EXE','2FA','18:00','EDIT','AUDIO','LOGIN','POSTER','LIVE','0 : 0',
-'17 FM','QR','LOGIN','BACKUP','POLL','SOS','2FA','FILE','LIVE','18:00','ON AIR']
 @functools.lru_cache(None)
 def font(n,b=False):
     for path in (('C:/Windows/Fonts/arialbd.ttf' if b else 'C:/Windows/Fonts/consolab.ttf'),'/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'):
@@ -47,25 +44,6 @@ def pine(d,x,y,k,c):
         w=k*(.047+j*.018)
         h=y-k+j*k*.115
         d.polygon([(x,h),(x+w,h+.27*k),(x,h+.225*k),(x-w,h+.27*k)],c)
-def tower(d,x,y,h,c):
-    def p(i,j):return (x+i*h/300,y+j*h/300-h)
-    def line(a,b,w=2):d.line([p(*a),p(*b)],c,max(1,int(w*h/300)))
-    for s in (-1,1):
-        for j in range(6):
-            w=8+j*4
-            line((w*s,90+j*35),(s*(w+4),125+j*35),4)
-            line((w*s,90+j*35),(-s*(w+4),125+j*35))
-            line((w*s,90+j*35),(-s*w,90+j*35))
-        line((0,0),(s*8,90),3)
-        line((0,75),(s*134,300),1)
-        for j in range(3):line((0,24+j*11),(s*(11+j*5),24+j*11),3)
-    for yy in (86,143,224):
-        d.rectangle((*p(-28,yy),*p(28,yy+6)),c)
-        for a in range(-27,28,8):line((a,yy),(a,yy-9))
-        line((-28,yy-9),(28,yy-9))
-    d.pieslice((*p(8,94),*p(48,134)),35,218,c)
-    line((28,130),(28,143),5)
-    circ(d,*p(0,0),4,red)
 def house(d,x,y,w,h,c,lit,rng):
     d.rectangle((x,y,x+w,y+h),c)
     d.rectangle((x+w*.74,y,x+w,y+h),ink)
@@ -111,7 +89,6 @@ def city(e,seed,kind):
     for i in range(110):
         x=R.randrange(-250,250)
         pine(m,tx+x,447+int(abs(x)*.27),R.randrange(35,91),C[7])
-    tower(m,tx,423,324,C[7])
     house(m,tx-110,387,86,40,C[7],gold,R)
     m.polygon([(tx-120,388),(tx-81,370),(tx-27,370),(tx-11,388)],C[7])
     front,f=layer()
@@ -153,12 +130,6 @@ def city(e,seed,kind):
         stamp(im,mid,-122-63*t,-35)
         a=tx-122-63*t
         q=ImageDraw.Draw(im,'RGBA')
-        if sin(t*23)>.05:
-            circ(q,a,64,15,(255,61,24,46));circ(q,a,64,5,'#ffb35a')
-        if kind in ('broadcast','hero'):
-            for j in range(3):
-                u=(t*2+j/3)%1;r=40+u*268
-                for direction in (145,-35):q.arc((a-r,70-r,a+r,70+r),direction,direction+70,(255,245,199,int(175*(1-u))),3)
         for i in range(9):
             x=70+i*26+t*435;y=189+25*sin(i*.68+t*5)-t*94
             f=sin(33*t+i)*6
@@ -166,7 +137,7 @@ def city(e,seed,kind):
         stamp(im,front,-70-t*194,-35)
         if kind=='tram':stamp(im,car,-892+t*2160,243)
         if kind in ('hero','roof'):
-            # Reporter in a windbreaker and a loose red scarf, seen from behind.
+            # Player in a windbreaker and a loose red scarf, seen from behind.
             x=round(326-110*t); y=477
             q.polygon([(x-65,667),(x-25,y+27),(x+37,y+30),(x+68,668)],deep)
             q.polygon([(x-81,657),(x-65,487),(x-24,426),(x+14,409),(x+58,454),(x+79,592),(x+65,651)],'#18282d')
@@ -192,264 +163,6 @@ def city(e,seed,kind):
         return im
     return frame
 
-def desk(e,id,kind):
-    R=random.Random(137+id)
-    bg=gradient('#304849','#0f2027',(1540,850));d=ImageDraw.Draw(bg)
-    for j in range(520):
-        x=R.randrange(1540);y=R.randrange(850)
-        d.line((x,y,x+R.randrange(18,172),y),'#263a3c',1)
-    for x in range(0,1600,200):
-        d.line((x,0,x,850),'#15292d',4)
-        for y in (70,760):circ(d,x+14,y,6,deep,'#496061',2)
-    if kind=='radio':
-        rr(d,(172,96,1355,736),48,deep)
-        rr(d,(166,72,1349,710),40,'#b06138',deep,8)
-        rr(d,(190,91,1326,690),32,'#d7b384','#744029',6)
-        for x in (216,1290):
-            for y in (118,659):
-                circ(d,x,y,9,'#806044',deep,2);d.line((x-5,y+5,x+5,y-5),ink,3)
-        for x in range(243,399,11):
-            for y in range(147,555,12):circ(d,x,y,4,'#42352d')
-        rr(d,(435,132,1266,562),21,ink,'#a1825e',8)
-        rr(d,(478,190,1224,507),11,'#172523','#594531',6)
-        for x in (675,1029):
-            circ(d,x,353,144,deep,'#79704f',4)
-        rr(d,(240,585,404,636),7,ink)
-        label(d,(322,609),'RADIO  17',23)
-        for i in range(8):
-            x=480+i*68
-            rr(d,(x,592,x+57,651),5,deep)
-            rr(d,(x,582,x+57,638),5,red if i==0 else paper,ink,3)
-            d.line((x+4,626,x+52,626),'#947550',4)
-        for x in (1112,1220):
-            circ(d,x,616,43,'#554942',ink,5);circ(d,x,610,33,ink,'#988467',2)
-        label(d,(850,165),'S T E R E O   /   R E C O R D E R    •    %02d'%id,18)
-    elif kind=='signal':
-        rr(d,(220,70,1298,750),47,ink,'#84573c',14)
-        rr(d,(283,122,1076,649),62,'#142d30','#486053',9)
-        for x in range(339,1040,54):d.line((x,161,x,621),'#2d4d47')
-        for y in range(175,629,46):d.line((306,y,1055,y),'#2d4d47')
-        for y in (201,356,507):
-            circ(d,1180,y,57,deep,'#896849',6);circ(d,1180,y,44,'#33474a')
-            for n in range(17):
-                a=n*pi/10
-                d.line((1180+cos(a)*64,y+sin(a)*64,1180+cos(a)*70,y+sin(a)*70),paper,2)
-        label(d,(690,700),'17   /   S I G N A L    M O N I T O R',21)
-        label(d,(481,206),'CH. 17    |    REC %02d'%id,22,'#95c9a1')
-    elif kind=='phone':
-        for j in range(3):
-            photo,g=layer((396,443))
-            g.rectangle((0,0,395,441),paper)
-            g.rectangle((17,17,378,358),palettes[e][1])
-            for i in range(12):
-                h=R.randrange(40,158)
-                g.rectangle((17+i*30,358-h,47+i*30,358),palettes[e][5])
-            tower(g,186,306,254,ink)
-            label(g,(191,398),'FM  17     •     0%d'%(j+1),23,ink)
-            stamp(bg,photo.rotate(14-12*j,expand=True,resample=2),108+j*66,94+j*61)
-        for r in (124,115,91,70,42,38):
-            circ(d,1355,540,r,deep if r==124 else None,'#476164',5)
-        d.line((1352,541,1375,436),gold,10)
-        rr(d,(674,42,1081,790),52,deep,'#a78765',6)
-        rr(d,(699,72,1056,761),38,'#f3ddae')
-        rr(d,(798,69,950,94),10,deep)
-        d.line((717,201,1037,201),ink,3)
-        label(d,(878,156),'R A D I O   1 7',26,ink)
-        rr(d,(810,726,947,734),4,deep)
-    else:
-        rr(d,(150,42,1370,784),15,'#c7ad7d',deep,6)
-        for i in range(80):
-            x=R.uniform(185,1320);y=R.uniform(85,680)
-            d.rectangle((x,y,x+R.randrange(13,52),y+R.randrange(11,63)),'#b09a72')
-        for x in range(182,1368,42):d.line((x,57,x,756),'#b59e74')
-        for y in range(82,750,42):d.line((171,y,1349,y),'#b59e74')
-        d.line([(x,410+79*sin(x*.008)+42*cos(x*.021)) for x in range(163,1365)],'#5a8580',37)
-        for i in range(5):
-            pine(d,1090+38*i,274-16*(i%2),118,ink)
-        tower(d,1100,301,189,ink)
-        for x,y,s in ((406,251,'CLUB'),(658,568,'LINE  17'),(1049,364,'FM  17')):
-            rr(d,(x-77,y-57,x+77,y-20),4,ink);label(d,(x,y-38),s,20)
-        label(d,(430,128),'S E C T O R    %02d'%id,28,ink)
-        d.rectangle((865,574,1257,698),outline=ink,width=3)
-        label(d,(1061,633),labels[id],37,'#933d26')
-        for x in (188,1339):
-            for y in (80,741):circ(d,x,y,11,red,ink,3)
-    def frame(t):
-        im=bg.copy()
-        q=ImageDraw.Draw(im,'RGBA')
-        if kind=='radio':
-            for n,x in enumerate((675,1029)):
-                circ(q,x,353,119+(-1)**n*int(12-24*t),'#3f2d29')
-                circ(q,x,353,129,(194,216,197,58),'#c6ba98',4)
-                for j in range(5):
-                    a=t*10+2*pi*j/5
-                    circ(q,x+78*cos(a),353+78*sin(a),33,'#2b2c26','#9a8b6a',4)
-                    circ(q,x+108*cos(a+.44),353+108*sin(a+.44),5,paper)
-                circ(q,x,353,36,'#aa6039',deep,4)
-                circ(q,x,353,16,ink)
-            circ(q,1200,162,9,red if sin(t*30)>0 else '#692821')
-            q.line((1112,610,1112+24*cos(2*t-2),610+24*sin(2*t-2)),paper,5)
-        if kind=='signal':
-            for x in range(328,1037,3):
-                y=382+int(sin(.036*x+t*31)*sin(.009*x-t*7)*88+12*sin(.1*x+t*12)+18*sin(x*.4+t*40))
-                q.line((x,382,x,y),'#eaaa63' if e==1 else '#99c9a0',2)
-            x=330+int((t*2%1)*697)
-            q.line((x,165,x,590),paper,3)
-            for i in range(25):q.line((x-i,165,x-i,590),(255,237,157,86-i*3))
-            label(q,(690,553),labels[id][:int(1+t*28)],40,gold)
-            for y in (201,356,507):
-                a=y+sin(t*3)*1.3;q.line((1180,y,1180+cos(a)*40,y+sin(a)*40),paper,6)
-        if kind=='phone':
-            for i in range(3):
-                v=min(1,max(0,t*4-i*1.1))
-                if not v:continue
-                x=727+round((1-v)**2*180)+i%2*47;y=247+143*i
-                rr(q,(x,y,x+252,y+103),20,ink if i!=1 else '#aa442a')
-                if i==0:label(q,(x+126,y+52),labels[id],29 if len(labels[id])<10 else 23)
-                if i==1:
-                    for j in range(23):
-                        h=5+23*abs(sin(t*12+j)*sin(j*.32))
-                        q.line((x+19+10*j,y+52-h,x+19+10*j,y+52+h),paper,4)
-                if i==2:
-                    for j in range(3):circ(q,x+86+j*40,y+52+7*sin(t*24+j),8,gold)
-        if kind=='map':
-            points=[(406,251),(471,346),(565,357),(658,568),(837,474),(935,489),(1049,364)]
-            for i,(x,y) in enumerate(points):
-                if i>t*7:break
-                if i<6:
-                    x2,y2=points[i+1];v=min(1,t*7-i)
-                    q.line((x,y,x+v*(x2-x),y+v*(y2-y)),'#9b3525',6)
-                circ(q,x,y,11,red,ink,3)
-                circ(q,x,y,int(17+13*sin(t*16+i)),None,'#9f512f',2)
-        x=round(84+90*t);y=round(40+32*t)
-        return im.crop((x,y,x+W,y+H))
-    return frame
-
-# Light table, overhead tracking shot. Marks are drawn in the order the crew finds them.
-def evidence(e,id,kind):
-    R=random.Random(610+id)
-    bg=gradient('#574334','#1f2829',(1550,880))
-    d=ImageDraw.Draw(bg)
-    for x in range(0,1550,130):
-        d.line((x,0,x,880),deep,4)
-        for i in range(80):
-            y=R.randrange(875);a=x+R.randrange(125)
-            d.line((a,y,a,y+R.randrange(60,300)),R.choice(['#392f29','#4b3b32','#343532']))
-    # Contact sheets, inky registration marks and hinged brass clips.
-    for j in range(4):
-        s,g=layer((1090,586))
-        rr(g,(0,0,1089,585),16,['#726759','#90452e','#b28556','#ebd4ad'][j],deep,4)
-        if j==3:
-            for y in range(52,535,32):g.line((60,y,1018,y),'#cfbb9c')
-            for i in range(4):
-                x=55+(i%2)*977;y=48+(i//2)*491
-                circ(g,x,y,14,ink,'#c58448',3)
-            for x in range(100,1000,9):
-                g.line((x,540,x,540+(18 if x%5==0 else 8)),ink)
-            label(g,(831,96),'R A D I O   •   1 7',25,ink,True)
-            label(g,(834,140),'B %02d   /   %02d'%(e+1,id),23,'#8e4a32')
-            for n in range(5):
-                x=739+44*n
-                rr(g,(x,186,x+30,198),3,red if n<=(id%11)//2 else '#b69b74')
-        stamp(bg,s.rotate([7,-6,2,0][j],expand=True,resample=2),210 if j!=3 else 235,100 if j!=3 else 150)
-    for i in range(3):
-        x=175+i*34;y=319
-        rr(d,(x,y,x+18,y+192),8,['#97432b','#be7538','#172d31'][i],ink,2)
-        d.polygon([(x,y),(x+18,y),(x+9,y-38)],paper)
-        d.polygon([(x+5,y-21),(x+13,y-21),(x+9,y-38)],ink)
-    rr(d,(666,118,858,193),9,ink)
-    rr(d,(691,85,833,172),14,None,'#ad8862',10)
-    d.line((704,144,818,144),'#e1ba7f',5)
-    cx,cy=598,443
-    # A strip of field notes beside each object.
-    tag=['FM17','5000','••••••','NIKI','PHOTO','LIVE','MIC','ID','LOG OUT','POLL','17',
-        '22:40','NIKI ?','EXE','2FA','18:00','16:17','VOICE','SIGN IN','POSTER','LIVE','3 : 2',
-        '06:10','QR','LOGIN','BACKUP','POLL','SOS','2FA','FILE','LIVE','18:00','ON AIR'][id]
-    label(d,(1063,446),tag,42,ink,True)
-    for i in range(55):
-        x=942+i*4
-        d.line((x,539,x,539+R.randint(28,59)),ink,1+i%3)
-    if id in (6,9,18,23,26):
-        # The owl logo. The forged sticker peels away from the original in part three.
-        circ(d,cx,cy,177,ink,'#af643c',8)
-        d.polygon([(458,319),(537,356),(664,356),(738,319),(707,450),(703,518),(598,596),(493,518),(489,451)],'#bc5c32')
-        for x in (536,660):
-            circ(d,x,425,66,paper,gold,6)
-            circ(d,x,425,39,ink);circ(d,x-13,410,11,paper)
-        d.polygon([(578,482),(618,482),(598,522)],gold)
-        for j in range(4):
-            x=535+j*32
-            d.arc((x,518,x+27,538),0,180,ink,5)
-    elif id in (5,8,13,16,19,24,25,27,29,30):
-        rr(d,(361,296,828,567),18,ink,'#95603e',6)
-        rr(d,(381,316,808,541),7,'#335457')
-        d.polygon([(361,567),(828,567),(880,611),(313,611)],'#354448')
-        rr(d,(312,608,881,624),5,deep)
-        for i in range(8):
-            x=389+i*52
-            d.line((x,588,x+33,588),gold,5)
-    elif id in (1,2,7,12,14,22,28):
-        rr(d,(371,313,836,580),29,'#315457',ink,6)
-        d.rectangle((373,355,833,402),ink)
-        label(d,(693,480),'17 / FM',39,paper,True)
-        rr(d,(414,429,513,514),12,gold,deep,3)
-        for i in range(3):d.line((423,449+i*21,503,449+i*21),ink,3)
-        rr(d,(447,450,481,492),7,gold,deep,3)
-        for j in range(11):circ(d,433+j*31,545,5,paper)
-    else:
-        rr(d,(371,290,823,601),25,deep,'#9b694c',8)
-        rr(d,(396,313,798,505),12,'#293c3d')
-        d.line((404,410,789,410),'#5a6660',2)
-        for x in (425,772):circ(d,x,555,23,'#966445',paper,3)
-        label(d,(595,553),'RADIO  17',22)
-    def frame(t):
-        im=bg.copy()
-        q=ImageDraw.Draw(im,'RGBA')
-        t2=min(1,max(0,(t-.15)*1.7))
-        if id in (6,9,18,23,26):
-            if id==23:
-                x=451-int(350*t2**2); y=308-int(285*t2)
-                rr(q,(x,y,x+291,y+291),8,paper,deep,2)
-                # Deliberately non-scannable prop.
-                for i in range(16):
-                    for j in range(16):
-                        if (i*j+2*i+j**2)%5<2:q.rectangle((x+18+i*16,y+18+j*16,x+33+i*16,y+33+j*16),ink)
-            else:
-                for x in (536,660):
-                    h=int(64*max(0,sin(t*16))**38)
-                    if h:q.ellipse((x-52,425-h,x+52,425+h),'#b85530')
-        elif id in (5,8,13,16,19,24,25,27,29,30):
-            for i in range(5):
-                y=341+i*33
-                circ(q,410,y,6,gold if t2*5>i else '#819689')
-                q.line((430,y,431+int((210+65*cos(i+id))*min(1,max(0,t*8-i))),y),paper,8)
-            rr(q,(453,509,733,518),4,deep)
-            rr(q,(453,509,454+int(277*t2),518),4,gold)
-            label(q,(753,427),str(int(t2*100))+'%',21)
-        elif id in (1,2,7,12,14,22,28):
-            x=int(256+755*t2)
-            for i in range(16):q.line((x+i,280,x+i,603),(255,237,192,185-i*11),2)
-            if t>.68:
-                circ(q,795,546,58,'#36534a',paper,5)
-                q.line((765,544,787,566,823,521),gold,10)
-        else:
-            if id in (15,21,31):
-                label(q,(597,403),('0 : 0' if id==21 else '17:00') if t<.44 else tag,78,paper,True)
-            else:
-                for i in range(65):
-                    x=409+i*6;h=7+55*abs(sin(t*11+i*.5)*cos(i*.1-t*6))
-                    q.line((x,407-h,x,407+h),gold if i<t*65 else '#557a77',4)
-        if t>.41:
-            q.arc((913,375,1221,515),-152,-151+int(383*min(1,(t-.41)*2.5)),red,7)
-        # Camera drift with a diagonal strip of window light.
-        x=round(246+270*t)
-        for j in range(3):
-            a=x+j*416
-            q.polygon([(a,0),(a+209,0),(a-108,880),(a-317,880)],(250,220,155,15))
-        x=round(93+91*t);y=round(54+42*t)
-        return im.crop((x,y,x+1280,y+720))
-    return frame
-
 def sound(path,dur,seed,e):
     sr=24000;N=dur*sr
     rng=np.random.default_rng(seed)
@@ -468,7 +181,7 @@ def sound(path,dur,seed,e):
         for i in range(8):
             note(b+i*.5,root+[12,19,24,27 if e!=2 else 28,31][(seed+i*3+b)%5],1.7,.06 if i%2 else .11)
             if i%2==0:note(b+i*.5,root-8,.32,.16)
-    # Three notes identify Radio 17, even before the crew recognises the recording.
+    # Three notes mark a new notification.
     if seed in (0,1,6,7,10,11,17,21,26,32):
         for j,key in enumerate((76,79,74)):
             note(1.0+.31*j,key,1.35,.17,.009)
@@ -482,48 +195,221 @@ def sound(path,dur,seed,e):
     with wave.open(str(path),'wb') as w:
         w.setparams((1,2,sr,N,'NONE',''));w.writeframes((track.clip(-1,1)*23000).astype('<i2').tobytes())
 
-shots=['hero tram roof radio','phone signal radio roof','signal phone map tram','roof phone radio hero','map roof phone tram','roof broadcast phone signal','phone radio signal map','tram phone map roof','map signal tram hero','radio phone map tram','tram map roof broadcast',
-'roof radio signal hero','phone tram roof radio','signal radio phone map','radio roof signal broadcast','map tram phone hero','phone signal map roof','radio phone signal tram','signal phone roof map','map phone tram radio','roof signal radio phone','signal map tram roof',
-'tram hero map signal','map phone roof tram','phone radio signal hero','radio map signal roof','signal phone map tram','tram phone radio roof','radio signal roof phone','map radio phone hero','roof signal broadcast tram','phone tram map broadcast','radio roof tram broadcast']
-def stills():
-    # One different clue per playable decision, including the three episode openers.
-    for i in range(33):
-        if i%11==10:continue
-        e=i//11
-        if i%11==0:im=city(e,i,['hero','roof','tram'][e])(.46)
-        elif i in (4,6,9,13,15,16,19,23,25,26,28,30):im=evidence(e,i,'evidence')(.71)
-        else:im=desk(e,i,['signal','phone','radio','map'][i%4])(.74)
-        im.resize((896,504),Image.Resampling.LANCZOS).save(OUT/f'frame-{i}.jpg',quality=91)
+# Each row is a sequence of four shots, timed with the spoken lines.
+shots="""feed roof clip prize
+prize feed niki code
+code twin fake chat
+chat niki photo mira
+photo crown roof live
+live hearts mira crown
+code mira cut fake
+fake mira file code
+file niki crown vote
+vote chat cut fake
+chat cut timer feed
+niki code chat cash
+cash niki roof exe
+exe chat niki lock
+lock twin twin time
+time mira file edit
+edit timer roof wave
+wave mira wave code
+code login photo file
+file box crown live
+chat niki live score
+score box bill bill
+tram cake timer qr
+qr photo cake login
+login lock file timer
+file cut noise vote
+vote cake cake lock
+lock chat timer mira
+code niki chat file
+file chat niki mira
+feed time tram timer
+time niki twin prize
+fake chat cake party""".splitlines()
+def crown(q,x,y,r):
+    q.polygon([(x+r*a,y+r*b) for a,b in [(-1,-.65),(-.44,-.15),(0,-.96),(.48,-.15),(1,-.65),(.75,.49),(-.76,.49)]],red,deep,3)
+    q.line((x-r*.74,y+r*.24,x+r*.74,y+r*.24),gold,4)
+    circ(q,x,y-r*.87,5,gold)
+def face(q,x,y,t,mira=False,happy=False):
+    x+=int(4*sin(7*t));y+=int(5*sin(6*t))
+    hair='#532e27' if mira else '#172233'
+    skin='#c48057' if mira else '#f7be87'
+    if mira:rr(q,(x-95,y-96,x+94,y+121),79,hair)
+    rr(q,(x-144,y+68,x+144,y+170),70,red if mira else '#245466')
+    rr(q,(x-31,y+38,x+31,y+91),19,'#a85b3e')
+    circ(q,x-70,y,15,skin);circ(q,x+70,y,15,skin)
+    rr(q,(x-73,y-94,x+73,y+71),61,skin)
+    q.arc((x-77,y-100,x+74,y+78),11,84,'#dd8854',6)
+    q.pieslice((x-80,y-110,x+80,y+30),175,352,hair)
+    q.polygon([(x-74,y-33),(x+50,y-88),(x-28,y-20),(x-23,y-38),(x-69,y-2)],hair)
+    if not mira:
+        for i in range(5):circ(q,x-53+25*i,y-75-13*sin(i),30,hair)
+    for dx in (-32,32):
+        a=x+dx; b=y+1
+        if abs(t-.54)<.022:q.line((a-10,b,a+10,b),deep,4)
+        else:
+            circ(q,a,b,11,paper);circ(q,a+3*sin(t*9),b,8,deep);circ(q,a+4,b-3,2,paper)
+        q.line((a-12,b-18,a+12,b-19+(1 if dx<0 else -1)*(0 if happy else 6)),hair,5)
+    q.line((x+1,y+5,x-3,y+21,x+5,y+22),'#9d5739',3)
+    if happy:q.chord((x-20,y+19,x+20,y+49),4,176,deep)
+    else:q.arc((x-14,y+35,x+14,y+53),192,353,hair,4)
+    for dx in (-46,46):q.line((x+dx,y+92,x+dx*.74,y+142),paper,4)
+def thread(e,id,kind,j):
+    C=palettes[e]
+    bg=gradient(C[0],C[6],(1280,720))
+    q=ImageDraw.Draw(bg,'RGBA')
+    for i in range(42):
+        x=(i*313+id*57)%1280;y=(i*71)%720
+        circ(q,x,y,40+(i%6)*16,(254,227,174,10))
+    for k in range(-4,19):q.line((k*95,0,k*95-460,720),(248,224,195,18),2)
+    for k in range(3):
+        q.polygon([(70+478*k,0),(253+478*k,0),(-57+478*k,720),(-240+478*k,720)],(255,235,191,15))
+    def frame(t):
+        im=bg.copy(); q=ImageDraw.Draw(im,'RGBA')
+        u=min(1,t*3);ease=1-(1-u)**3
+        x=640+int((t-.5)*[100,-120,48,-64][j])
+        y=330+int((1-ease)*105+7*sin(t*6))
+        for i in range(8):
+            a=90+(i*79)%221 if i%2 else 995+(i*47)%221
+            b=((i*203+id*33)-t*156)%890-70
+            circ(q,a,b,29,(10,28,40,130))
+            label(q,(a,b),['#','@','+','...'][i%4],27,gold)
+        rr(q,(x-289,y-215,x+319,y+265),39,(9,24,30,93))
+        rr(q,(x-305,y-240,x+305,y+240),38,deep,'#dbc497',4)
+        rr(q,(x-285,y-221,x+285,y+220),24,'#fcf0d7')
+        nick='@combo.team' if kind in ('fake','prize','exe','cash','code') else '@comboteam'
+        if kind in ('niki','clip','live'):nick='@niki'
+        if kind in ('mira','wave'):nick='@mira'
+        circ(q,x-239,y-183,22,ink)
+        label(q,(x-239,y-182),nick[1].upper(),23,gold,True)
+        q.text((x-198,y-196),nick,font=font(25,True),fill=ink)
+        label(q,(x+229,y-190),'...',35,ink,True)
+        rr(q,(x-270,y-147,x+270,y+165),14,C[5])
+        for a in range(7):
+            q.line((x-242,y-115+a*40,x+242,y-115+a*40),(255,255,255,25),2)
+        if kind in ('niki','mira','clip','photo','live','fake','noise'):
+            face(q,x,y-6,t,kind=='mira',id in [12,29,31] or kind=='photo')
+            if kind=='photo':crown(q,x+165,y-26,65)
+            if kind=='fake' and t>.34:
+                q.line((x-120,y-108,x+120,y+115),red,17)
+                q.line((x-120,y+115,x+120,y-108),red,17)
+                circ(q,x-118,y-181,12,None,red,4)
+            if kind in ('clip','noise','live'):
+                rr(q,(x-244,y-126,x-137,y-83),9,red)
+                label(q,(x-190,y-104),'LIVE' if kind=='live' else '0:05',24,paper,True)
+                if kind=='noise':
+                    for k in range(15):
+                        a=y-130+int(270*((t*3+k*.065)%1))
+                        q.rectangle((x-248,a,x+248,a+8),(13,36,47,193))
+        elif kind in ('cake','box','crown','bill','party'):
+            if kind in ('cake','party'):
+                for h,c in [(84,ink),(70,'#872f21'),(46,'#db7844'),(34,'#692d28'),(18,'#d99b60'),(8,'#773025'),(0,paper)]:
+                    q.ellipse((x-126,y+h-38,x+126,y+h+40),c)
+                for k in range(7):circ(q,x-90+30*k,y+int(19*sin(k*1.1)),12,red)
+                crown(q,x,y-60+8*cos(t*9),53)
+                for k in range(3):
+                    a=x+157+k*33;b=y+20-18*sin(t*10+k)
+                    q.line((a,b,a,b+88),paper,6)
+                    for dx in [-9,0,9]:q.line((a+dx,b-40,a+dx,b,a,b+8),paper,4)
+            elif kind=='bill':
+                rr(q,(x-123,y-121,x+123,y+132),6,paper)
+                for k in range(6):q.line((x-96,y-88+k*15,x+91-(k%2)*76,y-88+k*15),ink,4)
+                label(q,(x,y+60),'3.00',55,ink,True)
+                q.arc((x-102,y+10,x+102,y+113),-70,int(-69+360*t),red,6)
+            elif kind=='box':
+                rr(q,(x-162,y-64,x+162,y+118),5,paper)
+                rr(q,(x-177,y-86,x+177,y-40),6,gold)
+                crown(q,x,y+55,58)
+            else:crown(q,x,y+23+10*sin(t*9),131)
+        elif kind in ('twin','chat','feed','hearts','vote','file','edit'):
+            rows={'twin':['@mira','@mira.','?'],'chat':['@niki','@mira','@comboteam'],'feed':['@comboteam','@combo.team','@niki'],'hearts':['+ 19','+ 257','+ 1000'],'vote':['A   46%','B   54%','?'],'edit':['16:00','16:05','--:--'],'file':['IMG_04','VID_05','VID_08']}[kind]
+            for k,txt in enumerate(rows):
+                v=max(0,min(1,(t-.14*k)*5))
+                if not v:continue
+                a=x+int((1-v)**3*105)+(-1)**k*26;b=y-80+89*k
+                rr(q,(a-196,b-34,a+196,b+34),17,gold if k==1 else paper)
+                circ(q,a-154,b,20,red if k==1 else ink)
+                label(q,(a-154,b),str(k+1),21,paper)
+                label(q,(a+13,b),txt,31,ink,True)
+        elif kind in ('wave','cut','timer'):
+            for k in range(66):
+                a=x-228+k*7;h=int(7+52*abs(cos(k*.31)*sin(t*12+k*.17)))
+                q.line((a,y-28-h,a,y-28+h),gold if k<66*t else paper,4)
+            q.line((x-228+458*t,y-120,x-228+458*t,y+50),red,6)
+            label(q,(x,y+103),'0:05   /   0:08' if kind!='wave' else '@mira   0:08',37,paper)
+        elif kind=='qr':
+            rr(q,(x-130,y-120,x+130,y+140),8,paper)
+            r=random.Random(938)
+            for a in range(19):
+                for b in range(19):
+                    if r.random()<.54:q.rectangle((x-113+a*12,y-104+b*12,x-103+a*12,y-94+b*12),ink)
+            q.line((x-148,y-115+240*t,x+148,y-115+240*t),red,6)
+        else:
+            tag={'prize':'+ 5000','code':'* * * * * *','cash':'€ ?','lock':'2FA','login':'?','time':'18:00' if t>.5 else '17:00','score':'3 : 2' if t>.5 else '0 : 0','exe':'.EXE'}[kind]
+            circ(q,x,y+8,137,deep)
+            q.arc((x-133,y-125,x+133,y+141),-90,-89+358*t,gold,7)
+            label(q,(x,y+13),tag,42 if kind=='code' else 56,paper,True)
+        rr(q,(x-241,y+186,x+236,y+194),4,'#c8b397')
+        rr(q,(x-241,y+186,x-239+475*t,y+194),4,red)
+        if kind in ('feed','live','chat','hearts','cake','party','prize','photo'):
+            for k in range(7):
+                v=(t+k/7)%1; a=x+322+50*sin(k+v*5);b=y+216-v*420
+                c=red if k%2 else gold
+                circ(q,a-9,b,11,c);circ(q,a+9,b,11,c)
+                q.polygon([(a-19,b+4),(a+19,b+4),(a,b+25)],c)
+        if kind=='party':
+            for k in range(100):
+                a=(k*177+t*145)%1280;b=(k*213+t*803)%720
+                q.line((a,b,a+11*cos(k+12*t),b+9),[red,paper,gold][k%3],6)
+        return im
+    return frame
+
+def dub(folder,dur,id,language,music,out):
+    sr=24000
+    with wave.open(str(music)) as w:track=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)*.24
+    for part in range(4):
+        with wave.open(str(folder/f'{language}-{id}-{part}.wav')) as w:
+            samples=np.frombuffer(w.readframes(w.getnframes()),'<i2')
+            voice=np.interp(np.arange(0,len(samples),w.getframerate()/sr),np.arange(len(samples)),samples)
+        start=int((part*dur/4+.34)*sr)
+        assert len(voice)<sr*(dur/4-.4)
+        track[start:start+len(voice)]+=voice*.95
+    with wave.open(str(out),'wb') as w:
+        w.setparams((1,2,sr,0,'NONE',''));w.writeframes(track.clip(-32760,32760).astype('<i2').tobytes())
 def render(id):
     e=id//11;dur=24 if id%11 in (0,10) else 20
-    dst=OUT/f'{id:02}.mp4'
+    folder=Path(sys.argv[1])/'audio'
     with tempfile.TemporaryDirectory() as tmp:
-        audio=Path(tmp)/'track.wav'
-        sound(audio,dur,id,e)
-        p=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(FPS),'-i','-','-i',str(audio),'-c:v','libx264','-preset','veryfast','-threads','3','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','80k',str(dst)],stdin=subprocess.PIPE)
+        tmp=Path(tmp);music=tmp/'score.wav'
+        sound(music,dur,id,e)
+        ff=imageio_ffmpeg.get_ffmpeg_exe()
+        p=subprocess.Popen([ff,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-threads','3','-crf','21','-pix_fmt','yuv420p',str(tmp/'raw.mp4')],stdin=subprocess.PIPE)
         N=dur*FPS//4
-        sequence=shots[id].split()
-        inserts=[None,0,1,1,0,2,1,1,0,1,1,None,0,2,0,2,1,2,0,1,0,0,None,1,1,0,1,2,0,1,1,0,None]
-        if inserts[id]!=None:sequence[inserts[id]]='evidence'
-        for j,k in enumerate(sequence):
-            f=(evidence if k=='evidence' else desk if k in ('phone','map','signal','radio') else city)(e,id,k)
+        for j,k in enumerate(shots[id].split()):
+            f=city(e,id,k) if k in ('roof','tram') else thread(e,id,k,j)
             for i in range(N):
                 t=i/N
                 im=f(t)
                 q=ImageDraw.Draw(im,'RGBA')
-                for m in range(56):
+                for m in range(45):
                     x=(m*211+182*t)%W;y=(m*147+(-97 if e!=1 else 965)*t)%H
                     if e==1:q.line((x,y,x+3,y+17),(220,229,212,51),1)
                     else:circ(q,x,y,1+m%3,(255,225,171,68))
-                if id%11==0 and j==0 and i==26:im.save(OUT/f'cover-{e}.jpg',quality=94)
-                a=min(i,N-i,9)/9
+                if id%11==0 and j==[2,0,1][e] and i==N//2:im.save(OUT/f'cover-{e}.jpg',quality=94)
+                if id%11!=10 and j==3 and i==N*3//4:im.resize((896,504),Image.Resampling.LANCZOS).save(OUT/f'frame-{id}.jpg',quality=91)
+                a=min(i,N-i,6)/6
                 if a<1:q.rectangle((0,0,W,H),(10,18,21,int(255*(1-a))))
                 p.stdin.write(im.tobytes())
         p.stdin.close()
         if p.wait():raise RuntimeError('encode')
+        for lang in ['bg','en']:
+            dub(folder,dur,id,lang,music,tmp/'dub.wav')
+            dst=OUT/(f'{id:02}'+('-en' if lang=='en' else '')+'.mp4')
+            subprocess.run([ff,'-v','error','-y','-i',str(tmp/'raw.mp4'),'-i',str(tmp/'dub.wav'),'-c:v','copy','-movflags','+faststart','-c:a','aac','-b:a','96k',str(dst)],check=True)
     print(id,dst.stat().st_size,flush=True)
 if __name__=='__main__':
-    stills()
-    if '--stills' in sys.argv:sys.exit(0)
-    with concurrent.futures.ProcessPoolExecutor(4) as pool:
-        list(pool.map(render,map(int,sys.argv[1:]) if sys.argv[1:] else range(33)))
+    with concurrent.futures.ProcessPoolExecutor(3) as pool:
+        list(pool.map(render,map(int,sys.argv[2:]) if sys.argv[2:] else range(33)))

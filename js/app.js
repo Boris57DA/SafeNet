@@ -66,6 +66,7 @@ function showError(msg) {
 }
 function chrome() {
   document.documentElement.lang = lang;
+  document.title = "SafeNet Academy · " + tr("Липсват 3 секунди", "Three Seconds Missing");
   document
     .querySelectorAll("[data-lang]")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
@@ -85,13 +86,13 @@ function renderHome() {
     stats = summarize(data.attempts, 30);
   const finalScene = profile.watched % 11 === 10 && n === (ep + 1) * 10;
   $("home-kicker").textContent =
-    tr("Последният ефир · Епизод ", "The Last Broadcast · Episode ") + (ep + 1);
+    tr("Липсват 3 секунди · Епизод ", "Three Seconds Missing · Episode ") + (ep + 1);
   $("home-title").textContent = episode[lang];
   $("home-place").textContent = episode.time + "    /    " + tr(...episode.place);
   $("art").style.backgroundImage = cover(ep);
   $("now-label").textContent = finished()
-    ? tr("След ефира", "After the broadcast")
-    : tr("На смяна", "On duty");
+    ? tr("След финала", "After the final")
+    : tr("Твоят ход", "Your move");
   $("points").textContent = stats.points + " XP";
   $("current-title").textContent = finished()
     ? d.levelNames[newsroom.level() - 1]
@@ -100,22 +101,22 @@ function renderHome() {
       : local(data.scenarios[n].title);
   $("synopsis").textContent = finished()
     ? tr(
-        "Ефирът е спасен. Провери новините и помогни на клуба да се възстанови.",
-        "The broadcast is safe. Verify the news and help the club recover.",
+        "Отборът е отново заедно. Провери новините и помогни на клуба да се възстанови.",
+        "The team is back together. Verify the news and help the club recover.",
       )
     : tr(
         ...[
           [
-            "Първият ти ефир започва с фалшива награда. Открий кой е взел записа на радиото.",
-            "Your first broadcast begins with a fake prize. Find out who took the recording.",
+            "Ники уж признава, че сте купили финала. Открий оригиналния клип, преди целият клас да му повярва.",
+            "Niki seems to admit you bought the final. Find the original before the whole class believes it.",
           ],
           [
-            "Двама капитани, един глас и подменено табло. Проследи промените до източника им.",
-            "Two captains, one voice and a false score. Trace the edits to their source.",
+            "Два профила имат снимката на Мира. Разбери на кого можеш да вярваш и кой има достъп до клипа.",
+            "Two accounts have Mira’s picture. Find out who to trust and who can access the video.",
           ],
           [
-            "Последният трамвай носи улика. Върни контрола върху предаването преди финала.",
-            "The last tram carries a clue. Take back the broadcast before the final.",
+            "Касова бележка за три лева променя всичко. Върни липсващите секунди, преди Ники да напусне отбора.",
+            "A tiny receipt changes everything. Recover the missing seconds before Niki quits the team.",
           ],
         ][ep],
       );
@@ -170,8 +171,20 @@ function renderHome() {
     );
     $("mission-cards").append(item);
   }
+  // Избор само от завършените сцени в избрания епизод.
+  const list = $("past-scenes");
+  const start = chapter * 11;
+  list.replaceChildren();
+  for (let i = start; i < Math.min(start + 11, profile.watched); i++) {
+    const title = i === start ? tr("Начало", "Opening") : local(data.scenarios[chapter * 10 + i - start - 1].title);
+    list.add(new Option(String(i - start + 1).padStart(2, "0") + " · " + title, String(i)));
+  }
+  $("archive").hidden = !list.length;
+  list.selectedIndex = list.length - 1;
+  $("archive-name").textContent = tr("Гледани сцени", "Watched scenes");
+  $("watch-again").textContent = tr("↻ Гледай пак", "↻ Replay");
   const map = $("campaign");
-  map.replaceChildren(el("h2", tr("След ефира", "After the broadcast")));
+  map.replaceChildren(el("h2", tr("След финала", "After the final")));
   const levels = el("div", "", "level-map");
   for (let i = 1; i <= 3; i++) {
     const btn = el("a", "", "level-node tilt");
@@ -210,11 +223,12 @@ function renderMission() {
     $("mission-path").append(a);
   });
   $("still").style.backgroundImage = "url('films/frame-" + (missionNumber(current) - 1 + ep) + ".jpg')";
+  $("repeat-scene").textContent = tr("↻ Виж сцената пак", "↻ Replay scene");
   $("mission-category").textContent =
-    tr("Запис № ", "Tape ") + String(missionNumber(current)).padStart(2, "0");
+    tr("Публикация № ", "Post ") + String(missionNumber(current)).padStart(2, "0");
   $("mission-title").textContent = local(s.title);
   $("mission-description").textContent = captions[missionNumber(current) - 1 + ep][lang][3];
-  $("sender").textContent = s.sender === "SafeNet Club" ? "Radio 17" : s.sender;
+  $("sender").textContent = s.sender;
   $("message").textContent = local(s.message);
   $("fake-link").textContent = s.fake_link;
   $("choices").replaceChildren();
@@ -288,6 +302,24 @@ async function answer(choice) {
     await runScene();
   } else $("next").scrollIntoView({ block: "nearest" });
 }
+// Повторението не извиква fm_screen, не подава отговор и не пренарежда бутоните.
+async function replayScene(id) {
+  if (playing || busy || accountBusy()) return;
+  const before = location.hash;
+  playing = true;
+  try {
+    await playFilm(profile, lang, id);
+  } catch {
+    showError(tr("Не успяхме да пуснем сцената. Провери връзката.", "Cannot play the scene. Check your connection."));
+  } finally {
+    playing = false;
+    if (location.hash !== before) route();
+  }
+}
+$("preview").onclick = () => replayScene(0);
+$("watch-again").onclick = () => replayScene(Number($("past-scenes").value));
+$("repeat-scene").onclick = () => replayScene(missionNumber(current) - 1 + chapterOf(current));
+
 async function runScene() {
   if (playing) return;
   playing = true;

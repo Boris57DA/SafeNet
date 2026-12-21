@@ -22,3 +22,10 @@
 - Използвахме [OpenAI Codex](https://openai.com/codex/) за разработката и документацията, ReportLab за PDF, Artifact Tool за презентацията и qrcode за QR кода. Снимките са от приложението. Снимката на профила е с временна, вече премахната регистрация. Административните снимки са от изолирания преглед с измислени данни.
 
 Собственият код на SafeNet Academy е под [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.html), копие в LICENSE. Този лиценз не отменя условията на библиотеките, шрифтовете и външните източници.
+
+
+## Озвучаване на „Липсват 3 секунди“
+
+Текстът е написан за играта. Записите са синтезирани локално с [Piper 1.5.0](https://github.com/OHF-Voice/piper1-gpl) чрез [Dimitar](https://huggingface.co/rhasspy/piper-voices/blob/main/bg/bg_BG/dimitar/medium/MODEL_CARD) за български (данни CC0) и [LJSpeech](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) за английски (обществено достояние). Моделите се използват само при създаване на файловете.
+
+За повторно генериране поставете двата модела с техните .onnx.json конфигурации в отделна директория извън хранилището. В среда с Python 3.12, piper-tts 1.5.0, Pillow, numpy, imageio-ffmpeg и Node.js изпълнете `python scripts/voice.py PATH` и след това `python scripts/cinema.py PATH`, където PATH е директорията с гласовете. Първата команда създава звука в PATH/audio, а втората записва филмите и изображенията във films.

@@ -417,7 +417,7 @@ input:focus {
   line-height: 0.98;
   text-shadow: 0 2px 6px #101e2344;
 }
-.poster-text p:last-child {
+.poster-text p:last-child, .poster-text #series-copy {
   max-width: 440px;
   font-size: 1rem;
   color: #fff4db;
@@ -1346,7 +1346,7 @@ main > section:not([hidden]),
     font-size: clamp(2rem, 7.6vw, 3rem);
     margin: 7px 0;
   }
-  .poster-text p:last-child {
+  .poster-text p:last-child, .poster-text #series-copy {
     font-size: 0.85rem;
     line-height: 1.35;
   }
@@ -1521,142 +1521,6 @@ main > section:not([hidden]),
     animation: none !important;
   }
 }
-/* Касетата е бутон със собствен джингъл. Лицето и четирите стени имат обща перспектива. */
-#cassette {
-  position: absolute;
-  top: 21%;
-  left: 10%;
-  width: 166px;
-  height: 104px;
-  perspective: 580px;
-  cursor: pointer;
-  transform: rotate(-9deg);
-  filter: drop-shadow(5px 16px 10px #16232366);
-}
-.tape {
-  display: block;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: float-tape 6s ease-in-out infinite alternate;
-}
-.tape > i,
-.face {
-  position: absolute;
-  inset: 0;
-  background: #142421;
-  border-radius: 4px;
-}
-.tape > i:nth-child(1),
-.tape > i:nth-child(2) {
-  height: 13px;
-  top: calc(50% - 6.5px);
-  transform: rotateX(-90deg) translateZ(51px);
-  background: #263438;
-}
-.tape > i:nth-child(2) {
-  transform: rotateX(90deg) translateZ(51px);
-  background: #596968;
-}
-.tape > i:nth-child(3),
-.tape > i:nth-child(4) {
-  width: 13px;
-  left: calc(50% - 6.5px);
-  transform: rotateY(-90deg) translateZ(82px);
-}
-.tape > i:nth-child(4) {
-  transform: rotateY(90deg) translateZ(82px);
-  background: #364d4d;
-}
-.face {
-  transform: translateZ(6px);
-  border: 4px double #50615b;
-  background: linear-gradient(125deg, #2c4240, #15242a);
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  align-content: start;
-  padding: 7px;
-}
-.strip {
-  width: 100%;
-  padding: 5px 0;
-  font: 700 10px var(--mono);
-  letter-spacing: 1px;
-  color: var(--ink);
-  background: #f9e1b5;
-  border-bottom: 5px solid #d6532e;
-}
-.spools {
-  width: 100%;
-  height: 39px;
-  border: 4px solid #f9e1b5;
-  border-top: 0;
-  background: linear-gradient(90deg, #f9e1b5 7%, #172329 8% 92%, #f9e1b5 93%);
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-}
-.spools b {
-  border-radius: 100%;
-  width: 24px;
-  height: 24px;
-  border: 4px dashed #e2d4b8;
-  background: #432822;
-  animation: spin 4s linear infinite;
-}
-#cassette.sounding b {
-  animation-duration: 0.4s;
-}
-#cassette:hover .face {
-  filter: brightness(1.13);
-}
-.face:after {
-  content: "";
-  width: 74%;
-  height: 14px;
-  background:
-    radial-gradient(circle at 20% 60%, #0b1115 3px, transparent 4px),
-    radial-gradient(circle at 80% 60%, #0b1115 3px, transparent 4px), #485757;
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-  margin-top: 5px;
-}
-@keyframes float-tape {
-  from {
-    transform: rotateY(17deg) rotateX(-15deg) translateY(-4px);
-  }
-  to {
-    transform: rotateY(-21deg) rotateX(18deg) translateY(9px);
-  }
-}
-@media (max-width: 980px) {
-  #cassette {
-    scale: 0.77;
-    transform-origin: top left;
-    top: 22%;
-  }
-}
-@media (max-width: 760px) {
-  #cassette {
-    scale: 0.48;
-    top: 23%;
-    left: 7%;
-  }
-  .poster .waves {
-    width: 80px;
-    overflow: hidden;
-  }
-}
-@media (max-width: 400px) {
-  #cassette {
-    top: 23%;
-    scale: 0.41;
-  }
-  .poster-text .eyebrow {
-    font-size: 0.64rem;
-  }
-}
 @media (max-aspect-ratio: 1/1) {
   #cinema[open]:before {
     content: "";
@@ -1682,9 +1546,6 @@ main > section:not([hidden]),
   }
 }
 @media (max-width: 345px) {
-  #cassette {
-    display: none;
-  }
   .waves {
     max-width: 70px;
     overflow: hidden;
@@ -1798,4 +1659,39 @@ main > section:not([hidden]),
   .practice .section-title {
     flex-wrap: wrap;
   }
+}
+
+.poster:after, .feature-art:after {
+  background: linear-gradient(#101e235c,transparent 19%,#101e2311 32%,#101e23e8 70%,#101e23);
+}
+.poster-text .watch, .film-actions button, .mission-links .watch {
+  padding: .65rem 1rem;
+  border-radius: 2rem;
+  font: 700 .88rem Manrope,sans-serif;
+  letter-spacing: normal;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.poster-text .watch { margin-top: 1.2rem; background: var(--cream); color: var(--ink); }
+.mission-links, #archive, .film-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.mission-links .back-link { margin: 0; }
+.mission-links { margin: 1rem 0; }
+#archive { margin: 1.6rem 0; border-top: 1px solid var(--line); padding-top: 1.3rem; }
+#archive-name { font-weight: 750; margin-right: auto; }
+#past-scenes { width: auto; max-width: 100%; padding: .8rem 1rem; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; }
+.film-header { gap: .8rem; flex-wrap: wrap; }
+.film-actions button, #cinema #audio { color: white; background: #0c2026bb; }
+.film-actions button:hover, #cinema #audio:hover, .watch:hover { background: var(--gold); color: var(--ink); }
+@media (max-width:760px) {
+  #account .poster { height: auto; min-height: 390px; gap: 130px; }
+  #account .poster .cover { background-position: center 15%; background-size: auto 76%; background-repeat:no-repeat; }
+  #account .poster:after { background: linear-gradient(#101e2377, transparent 20%, #101e2322 34%, #101e23f5 65%); }
+  #series-copy { margin-bottom: .35rem; }
+  #archive select { min-width: 0; }
+  .film-header { padding: .8rem; font-size: .73rem; justify-content: center; }
+  .film-actions { gap: .4rem; justify-content: center; }
+  .film-actions button, #cinema #audio { font-size:.75rem; padding:.55rem .65rem; }
+  .mission-links .watch { font-size:.78rem; padding:.52rem .7rem; }
+  #past-scenes { width: 100%; }
+  .poster-text .watch { margin-top: .6rem; padding:.6rem .9rem; }
 }

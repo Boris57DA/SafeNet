@@ -50,23 +50,23 @@ function errorText(err) {
 let register = false;
 const form = $("login-form");
 export function renderLogin() {
-  $("cassette").setAttribute("aria-label", tr("Чуй сигнала на Радио 17", "Play the Radio 17 jingle"));
+  $("preview").textContent = tr("▶ Виж началото · 24 сек.", "▶ Watch the opening · 24 sec");
   $("season").textContent = tr(
     "Интерактивен сериал  /  3 епизода",
     "Interactive series  /  3 episodes",
   );
-  $("series-title").textContent = tr("Последният ефир", "The Last Broadcast");
+  $("series-title").textContent = tr("Липсват 3 секунди", "Three Seconds Missing");
   $("series-copy").textContent = tr(
-    "Някой излъчва с гласа на нашия водещ. А микрофонът му е изключен.",
-    "Someone is broadcasting in our host’s voice. His microphone is off.",
+    "„Купихме си финала.“ След пет секунди видео всички мислят, че Ники е измамник. Какво има в изрязаната част?",
+    "“We bought the final.” Five seconds of video made Niki look like a cheat. What was cut out?",
   );
   $("login-title").textContent = register
     ? tr("Нов профил", "Join the crew")
     : tr("Добре дошъл", "Welcome back");
   $("login-intro").textContent = register
     ? tr(
-        "Създай акаунт за първата си смяна в Радио 17.",
-        "Create an account for your first shift at Radio 17.",
+        "Създай профил, за да запазиш всяка разгадана следа.",
+        "Create an account to save every clue you uncover.",
       )
     : tr("Влез, за да продължиш историята си.", "Sign in to continue the story.");
   const labels = {
@@ -151,7 +151,7 @@ export function arrival() {
   view.querySelector("strong").textContent =
     type === "join"
       ? tr("Добре дошъл в екипа!", "Welcome to the crew!")
-      : tr("Отново в ефир", "Back on air");
+      : tr("Отново в отбора", "Back on the team");
   view.hidden = false;
   setTimeout(() => {
     view.hidden = true;

@@ -5,33 +5,7 @@ import { screen } from "./supabase-client.js";
 const $ = (id) => document.getElementById(id);
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
-// Трите тона са същите, които се чуват във филмите.
-function playJingle() {
-  if (!window.AudioContext) return;
-  const audio = new AudioContext();
-  const start = audio.currentTime;
-  [659.26, 783.99, 587.33].forEach((frequency, i) => {
-    const osc = audio.createOscillator(),
-      gain = audio.createGain();
-    const t = start + 0.31 * i;
-    osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(0.1, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + 1.12);
-  });
-  $("cassette").disabled = true;
-  $("cassette").classList.add("sounding");
-  setTimeout(() => {
-    audio.close();
-    $("cassette").disabled = false;
-    $("cassette").classList.remove("sounding");
-  }, 1850);
-}
 export function setupMotion() {
-  $("cassette").onclick = playJingle;
   document.querySelectorAll(".waves").forEach((w) => {
     for (let i = 0; i < 27; i++) {
       const bar = el("i");
@@ -77,9 +51,12 @@ export function burst(target, large = false) {
 }
 
 // Филмът заема страницата. Сървърът потвърждава края преди следващото решение.
-export async function playFilm(profile, lang) {
-  const id = profile.watched,
-    episode = Math.floor(id / 11);
+export async function playFilm(profile, lang, replayId) {
+  const replay = replayId !== undefined;
+  const id = replay ? replayId : profile.watched;
+  if (!Number.isInteger(id) || id < 0 || !captions[id]) throw Error("Invalid scene");
+  if (replay && id >= (profile?.watched ?? 1)) throw Error("Locked scene");
+  const episode = Math.floor(id / 11);
   const tr = (bg, en) => (lang === "bg" ? bg : en);
   const box = $("cinema"),
     video = box.querySelector("video"),
@@ -89,19 +66,27 @@ export async function playFilm(profile, lang) {
     "--matte",
     "url('" + new URL("films/cover-" + episode + ".jpg", location.href).href + "')",
   );
-  const earned = profile.attempts[profile.solved - 1]?.points_earned;
+  const earned = replay ? 0 : profile.attempts[profile.solved - 1]?.points_earned;
   $("scene-name").textContent =
-    (id % 11 ? tr("✓ Вярно", "✓ Correct") + (earned ? "  +" + earned + " XP" : "") + "  /  " : "") +
+    (!replay && id % 11 ? tr("✓ Вярно", "✓ Correct") + (earned ? "  +" + earned + " XP" : "") + "  /  " : "") +
     "0" +
     (episode + 1) +
     "  /  " +
     episodes[episode][lang];
   $("subtitles").textContent = lines[0];
   $("film-meter").style.width = "0";
-  box.oncancel = (e) => e.preventDefault();
+  const close = $("close-scene"), restart = $("restart-scene");
+  close.hidden = !replay;
+  close.textContent = tr("Затвори", "Close");
+  restart.textContent = tr("↻ Отначало", "↻ Restart");
+  restart.disabled = true;
+  box.oncancel = (event) => {
+    event.preventDefault();
+    if (replay) close.click();
+  };
   box.oncontextmenu = (e) => e.preventDefault();
   video.muted = sessionStorage.getItem("radio.silent") === "yes";
-  video.volume = 0.6;
+  video.volume = 0.94;
   const sound = () => {
     $("audio").textContent = video.muted ? tr("Включи звук", "Sound on") : tr("Изключи звук", "Mute");
   };
@@ -114,7 +99,7 @@ export async function playFilm(profile, lang) {
   button.hidden = true;
   box.showModal();
   try {
-    await screen(profile.run, id, false);
+    if (!replay) await screen(profile.run, id, false);
     await new Promise((resolve, reject) => {
       const update = () => {
         if (!video.duration) return;
@@ -138,11 +123,19 @@ export async function playFilm(profile, lang) {
         }
       };
       button.onclick = play;
+      if (replay) close.onclick = () => resolve();
       let last = 0;
+      restart.onclick = () => {
+        last = 0;
+        video.currentTime = 0;
+        update();
+        play();
+      };
       video.onseeking = () => {
         if (video.currentTime > last + 0.5) video.currentTime = last;
       };
       video.onplaying = () => {
+        restart.disabled = false;
         button.hidden = true;
       };
       video.onpause = manual;
@@ -152,11 +145,13 @@ export async function playFilm(profile, lang) {
         if (video.playbackRate !== 1) video.playbackRate = 1;
       };
       video.onended = resolve;
-      video.src = "films/" + String(id).padStart(2, "0") + ".mp4";
+      video.src = "films/" + String(id).padStart(2, "0") + (lang === "en" ? "-en" : "") + ".mp4";
       play();
     });
-    profile.watched = await screen(profile.run, id, true);
+    restart.disabled = true;
+    if (!replay) profile.watched = await screen(profile.run, id, true);
   } finally {
+    button.onclick = close.onclick = restart.onclick = $("audio").onclick = null;
     video.onseeking =
       video.onratechange =
       video.onpause =

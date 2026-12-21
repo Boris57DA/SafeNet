@@ -30,8 +30,10 @@ for (const name of [
 }
 await mkdir(join(output, "films"));
 for (let i = 0; i < 33; i++) {
-  const name = String(i).padStart(2, "0") + ".mp4";
-  await copyFile(join(root, "films", name), join(output, "films", name));
+  for (const suffix of [".mp4", "-en.mp4"]) {
+    const name = String(i).padStart(2, "0") + suffix;
+    await copyFile(join(root, "films", name), join(output, "films", name));
+  }
 }
 for (let i = 0; i < 33; i++) {
   if (i % 11 === 10) continue;
@@ -42,4 +44,4 @@ for (let i = 0; i < 3; i++) {
   const name = "cover-" + i + ".jpg";
   await copyFile(join(root, "films", name), join(output, "films", name));
 }
-console.log("Built Radio 17, 33 films.");
+console.log("Built Three Seconds Missing, 33 films in BG and EN.");

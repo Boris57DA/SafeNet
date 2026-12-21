@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f0e2" />
-    <title>SafeNet Academy · Radio 17</title>
+    <title>SafeNet Academy · Липсват 3 секунди</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -28,33 +28,22 @@
       <p id="error" class="error" role="alert" hidden></p>
       <div id="loading" class="loading">
         <div class="record"></div>
-        <p>Radio 17</p>
+        <p>@comboteam</p>
       </div>
       <section id="account" hidden>
         <div class="poster tilt">
           <div class="cover"></div>
           <div class="poster-top">
-            <span class="stamp">RADIO 17</span><span class="waves" aria-hidden="true"></span>
+            <span class="stamp">@comboteam</span><span class="waves" aria-hidden="true"></span>
           </div>
-          <button id="cassette" type="button" aria-label="Чуй сигнала на Радио 17">
-            <span class="tape" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i
-              ><span class="face">
-                <span class="strip">A　/　RADIO 17　　 ▶</span>
-                <span class="spools"><b></b><b></b></span></span
-            ></span>
-          </button>
           <div class="poster-text">
             <span class="eyebrow" id="season"></span>
             <h1 id="series-title"></h1>
             <p id="series-copy"></p>
+            <button type="button" class="watch" id="preview"></button>
           </div>
         </div>
         <div class="credentials">
-          <div class="tuner" aria-hidden="true">
-            <i></i><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span
-            ><span>108</span>
-          </div>
           <h2 id="login-title"></h2>
           <p id="login-intro"></p>
           <form id="login-form">
@@ -98,7 +87,7 @@
         <div class="feature">
           <div class="feature-art tilt">
             <div class="cover" id="art"></div>
-            <div class="poster-top"><span class="stamp">RADIO 17</span><span class="waves"></span></div>
+            <div class="poster-top"><span class="stamp">@comboteam</span><span class="waves"></span></div>
             <div class="poster-text">
               <p class="eyebrow" id="home-kicker"></p>
               <h1 id="home-title" tabindex="-1"></h1>
@@ -122,19 +111,27 @@
         </div>
         <div id="episodes"></div>
         <div id="mission-cards"></div>
+        <div id="archive" hidden>
+          <label for="past-scenes" id="archive-name"></label>
+          <select id="past-scenes"></select>
+          <button class="button" id="watch-again"></button>
+        </div>
         <section id="campaign" class="campaign-map"></section>
         <section id="review-plan"></section>
         <div id="training"></div>
       </section>
       <section id="mission-view" hidden>
-        <a class="back-link" href="#home" data-i18n="back"></a>
+        <div class="topline mission-links">
+          <a class="back-link" href="#home" data-i18n="back"></a>
+          <button class="watch" id="repeat-scene"></button>
+        </div>
         <div class="mission-toolbar">
           <span id="mission-step" class="eyebrow"></span>
           <div id="mission-path"></div>
         </div>
         <div class="play-layout">
           <article class="simulation">
-            <div class="mission-still" id="still"><span class="stamp">FM 17</span></div>
+            <div class="mission-still" id="still"><span class="stamp">@comboteam</span></div>
             <div class="message-body">
               <p class="eyebrow" id="mission-category"></p>
               <h1 id="mission-title" tabindex="-1"></h1>
@@ -179,7 +176,9 @@
     </dialog>
     <dialog id="cinema" aria-labelledby="scene-name">
       <video playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
-      <div class="film-header"><span id="scene-name"></span><button id="audio"></button></div>
+      <div class="film-header"><span id="scene-name"></span><div class="film-actions">
+        <button id="restart-scene"></button><button id="audio"></button>
+        <button id="close-scene" hidden></button></div></div>
       <p id="subtitles"></p>
       <div id="film-meter"></div>
       <button class="button" id="film-play" hidden></button>

@@ -1,0 +1,40 @@
+import { missionNumber } from "./game.js";
+// Само авторът и текстът в публикацията се сменят. Номерата и оценяването остават в базата.
+export const posts = [
+  ["@combo.team","Награда под клипа","A prize in the comments","Спечели 5000 монети! Влез през линка и потвърди паролата си до десет минути.","You won 5,000 coins! Sign in via this link and confirm your password within ten minutes."],
+  ["@support_4821","Шест цифри","Six digits","Можем да свалим клипа. Прати ни кода от съобщението на телефона си веднага.","We can take down the clip. Send us the code from your phone right now."],
+  ["@combo.team","Мишена в чата","Targeted in chat","Вижте физиономията на Ники! Разпратете снимката на целия клас. Утре няма да смее да дойде.","Look at Niki's face! Share the screenshot with the whole class. He won't dare come tomorrow."],
+  ["@mira","На заден план","In the background","Зад Ники се четат телефоните на отбора. Ако кача снимката, всички ще ни повярват. Още не съм питала другите. Как да постъпя?","You can read the team's phone numbers behind Niki. This photo could clear us. I haven't asked the others. What should I do?"],
+  ["@zoom_in","Покажи ми прозореца","Show me the window","Завърти камерата към прозореца и ще позная къде живееш. Хайде, само за секунда!","Point the camera out the window. I bet I can guess where you live. Just for a second!"],
+  ["@crown_pack","Червената корона","The red crown","Ползвай стикерите на отбора безплатно. Разреши достъп до микрофона и контактите, за да започнеш.","Get free team stickers. Give us access to your microphone and contacts to get started."],
+  ["@pro_coach","Услуга срещу снимка","A photo for a favour","Ще ти дам клипа и място в отбора. Снимай ученическата си карта от двете страни и я прати тук.","I'll give you the clip and a spot on the team. Send photos of both sides of your student card here."],
+  ["PC 04","Последният звънец","Closing bell","Библиотеката затваря. Пощата ти е отворена на общия компютър и браузърът предлага да запомни паролата.","The library is closing. Your inbox is open on a shared computer. The browser offers to save your password."],
+  ["@crown_vote","Глас за короната","Vote for the crown","Да стане ли короната наш талисман? За да гласуваш, попълни трите си имена, дата на раждане и домашен адрес.","Should the crown be our mascot? Enter your full name, birth date and home address to vote."],
+  ["@no_name","Само ти и аз","Just us","Имам целия клип. Ела сам зад залата след залез. Не казвай на никого. Изтрий чата.","I have the full clip. Meet me alone behind the gym after dark. Tell nobody. Delete the chat."],
+  ["@niki","От името на Ники","In Niki's name","Купи ми ваучер и прати кода тук. Ще ти върна парите утре. Не ми звъни!","Buy a gift card and send the code here. I'll pay you back tomorrow. Don't call me!"],
+  ["@combo.team","Файл за финала","A file for the final","За да участвате утре, пуснете Final.exe. Ако получите предупреждение, изключете антивирусната за малко.","Run Final.exe to play tomorrow. If you see a warning, turn off your antivirus for a moment."],
+  ["@mira","Група само за нас","Team members only","Ще направя нов профил за групата, докато си върнем стария. Как да защитя входа?","I'm setting up a new account for the group until we recover the old one. How do I secure it?"],
+  ["@mira  /  @mira.","Еднакви снимки","Matching pictures","Едната Мира твърди, че финалът е в 17:00. Другата казва 18:00. Кой час да публикуваш?","One Mira says the final is at 5 pm. The other says 6 pm. Which time should you post?"],
+  ["@comboteam","Кой изтри клипа?","Who deleted the clip?","Всеки с линка може да редактира папката със снимките. Имената на файловете се променят пред очите ти.","Anyone with the link can edit the photo folder. File names are changing before your eyes."],
+  ["@mira · 00:08","Чужди думи","Words out of order","Чуваш гласа на Мира. „Преведете таксите за турнира по новата сметка. Не занимавайте ръководителя.“","You hear Mira's voice. “Send the tournament fees to this new account. Don't bother the club leader.”"],
+  ["@comboteam","Някой иска да влезе","Sign-in request","Получаваш заявка за одобрение на вход. В момента никой от отбора не влиза в профила.","You get a sign-in approval prompt. Nobody on the team is signing in."],
+  ["@pixel","Само за минута","Just a minute","Трябва да кача новия плакат. Дай ми права на администратор за целия профил само за минута!","I need to upload a poster. Make me an admin of the entire account for just a minute!"],
+  ["@no_name","Номерът на Ники","Niki's number","Зрител публикува личния телефон на Ники и приканва всички да звънят едновременно. Ти управляваш чата.","A viewer posts Niki's private number and asks everyone to call at once. You moderate the chat."],
+  ["@niki","Изчезналата победа","The missing win","Таблото показва 0:0, а в подписания протокол пише 3:2. Кой резултат да споделим?","The scoreboard says 0–0. The signed match sheet says 3–2. Which result do we post?"],
+  ["@combo.team","Стикер върху плаката","A sticker on the poster","Нов QR код покрива стария. Страницата обещава целия клип, ако въведеш имейла и паролата си.","A new QR code covers the old one. The page promises the full video if you enter your email and password."],
+  ["@comboteam","Нощен посетител","Overnight visitor","Някой е отворил профила ти от чужд компютър през нощта. Сесията още е активна.","Someone opened your account from an unfamiliar computer last night. The session is still active."],
+  ["@mira","Осем секунди","Eight seconds","Кое копие да отворим? Имаме проверен архив от 16:00 преди изтриването, файл от полунощ и копие от непознат.","Which copy should we open? A verified 4 pm backup before the deletion, a midnight file or a copy from a stranger?"],
+  ["@niki","Старата анкета","The old poll","Помниш ли анкетата за короната? Сайтът още може да редактира файловете ни, макар да не го ползваме.","Remember the crown poll? Its site can still edit our files, even though we stopped using it."],
+  ["@fast_help","Заключена поща","Locked out","Ще отключа пощата ви срещу малка такса. Пратете ми кода за възстановяване на лично.","I'll unlock your inbox for a small fee. Send me your recovery code in private."],
+  ["@mira","Една парола за всичко","One password everywhere","Ползвах една парола за пощата, облака и профила на отбора. Някой вече я знае. Как да защитим и трите?","I used one password for email, cloud storage and our team account. Someone knows it. How do we protect all three?"],
+  ["@niki","Само клипа, моля","Just the clip, please","Съдията иска доказателство и точните часове. До оригинала има снимки на личните чатове на отбора.","The referee needs proof and timestamps. Private chat screenshots sit next to the original."],
+  ["@mira","През очите на зрител","A visitor's view","Виждам резултата и телефоните в панела. Как да проверя дали другите виждат само резултата?","I see the score and phone numbers in the dashboard. How can I check visitors only see the score?"],
+  ["@mira","Часът е грешен","The wrong time","Наш стар пост за 17:00 още се споделя. Съдията потвърди 18:00. Как да стигне поправката до отборите?","Our old 5 pm post is still circulating. The referee confirmed 6 pm. How do we get the correction to the teams?"],
+  ["@combo.team","Последният коментар","One last comment","Под целия клип се появява познатият линк за пароли. Как ще предупредиш хората, без да разпространиш измамата?","The password-stealing link appears under the full clip. How can you warn everyone without spreading the scam?"]
+];
+export function withStory(scenario) {
+  const i = missionNumber(scenario.id) - 1;
+  const [sender, titleBG, titleEN, bg, en] = posts[i];
+  return { ...scenario, sender, title: { bg: titleBG, en: titleEN }, message: { bg, en },
+    fake_link: i === 0 ? "https://combo-prize.invalid/claim" : "" };
+}
